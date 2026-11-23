@@ -7,8 +7,6 @@ import type {
 
 import { cookie } from '@siberiacancode/playwright';
 
-export * from './caseids';
-
 export interface CaseStep {
   action: string | string[];
   comments?: string | string[];
@@ -27,7 +25,6 @@ export type TestCaseState = 'NeedsWork' | 'NotReady' | 'Ready';
 export interface TestCase {
   automation?: { references: Automation[] };
   description?: string | string[];
-  id: string;
   name: string;
   parameters?: Array<Record<string, boolean | number | string | null>>;
   postconditions?: CaseStep[];
@@ -39,6 +36,29 @@ export interface TestCase {
 
 export const createTestCases = <const T extends TestCase[]>(testCases: T): T => testCases;
 
+type MergedCase<T extends TestCase> = T & { id: string };
+type MergedCases<T extends readonly (readonly TestCase[])[]> = {
+  [Name in T[number][number]['name']]: Extract<MergedCase<T[number][number]>, { name: Name }>;
+};
+
+export const mergeCases = <const T extends readonly (readonly TestCase[])[]>(
+  ...groups: T
+): MergedCases<T> => {
+  const names = new Set<string>();
+
+  const entries = groups.flat().map((testCase, index) => {
+    if (names.has(testCase.name)) {
+      throw new Error(`duplicate test case name "${testCase.name}"`);
+    }
+
+    names.add(testCase.name);
+
+    return [testCase.name, { ...testCase, id: String(index + 1) }];
+  });
+
+  return Object.fromEntries(entries) as MergedCases<T>;
+};
+
 export const createPreconditions = <const T extends Record<string, CaseStep>>(
   preconditions: T
 ): T => preconditions;
@@ -49,11 +69,11 @@ export interface CreateTestCaseMockParams extends Omit<MockServerComponent, 'con
   cookieName?: string;
 }
 
-export const TEST_CASE_COOKIE_NAME = 'test-case';
+export const DEFAULT_TEST_CASE_COOKIE_NAME = 'test-case';
 
 export const createTestCaseMock = ({
   caseId,
-  cookieName = TEST_CASE_COOKIE_NAME,
+  cookieName = DEFAULT_TEST_CASE_COOKIE_NAME,
   configs,
   baseUrl = '/api/tester',
   name = `case/${caseId}`,
@@ -85,7 +105,11 @@ export const createTestCaseMock = ({
   interceptors
 });
 
-export const setTestCase = async (page: Page, caseId: string, cookieName = TEST_CASE_COOKIE_NAME) =>
+export const setTestCase = async (
+  page: Page,
+  caseId: string,
+  cookieName = DEFAULT_TEST_CASE_COOKIE_NAME
+) =>
   cookie.setItem(page, cookieName, caseId, {
     domain: 'localhost',
     path: '/'

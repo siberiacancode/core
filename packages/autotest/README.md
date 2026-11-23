@@ -15,7 +15,6 @@ import { createTestCases } from '@siberiacancode/autotest';
 
 export const cases = createTestCases([
   {
-    id: '1',
     name: 'Авторизация пользователя',
     priority: 'High',
     state: 'Ready',
@@ -25,6 +24,20 @@ export const cases = createTestCases([
 ```
 
 `createTestCases` and `createPreconditions` validate the shape without widening keys and literal values.
+
+`mergeCases` объединяет группы кейсов в объект с ключами по именам. Функция назначает ID
+по порядку, начиная с `1`, и выбрасывает ошибку при повторении имени:
+
+```ts
+import { createTestCases, mergeCases } from '@siberiacancode/autotest';
+
+const casesByName = mergeCases(
+  createTestCases([{ name: 'Авторизация пользователя', steps: [] }]),
+  createTestCases([{ name: 'Профиль пользователя', steps: [] }])
+);
+const authCase = casesByName['Авторизация пользователя'];
+// authCase.id === '1'
+```
 
 ## Test case runtime
 
@@ -43,31 +56,10 @@ export default createTestCaseMock({
 Set the same cookie in Playwright before opening the tested page:
 
 ```ts
-import { testCase } from '@siberiacancode/autotest';
+import { setTestCase } from '@siberiacancode/autotest';
 
-await testCase(page, '42', 'project-test-case');
+await setTestCase(page, '42', 'project-test-case');
 ```
 
-The cookie name is optional. Both helpers use the exported `TEST_CASE_COOKIE_NAME` string
+The cookie name is optional. Both helpers use the exported `DEFAULT_TEST_CASE_COOKIE_NAME` string
 (`test-case`) by default.
-
-## CLI
-
-```bash
-autotest caseids
-```
-
-The command finds cases declared through `createTestCases`, assigns stable numeric string IDs and writes `CASE_IDS`.
-
-| flag                      | default               | description                                      |
-| ------------------------- | --------------------- | ------------------------------------------------ |
-| `-i, --input`             | `tests/testcases`     | directory containing test cases                  |
-| `-o, --output`            | `tests/case-ids.ts`   | generated case ID constants file                 |
-| `-r, --references`        | `tests`               | directory where renamed references are updated   |
-| `-x, --exclude`           | `regress`             | directories excluded relative to `input`         |
-| `--function-name`         | `createTestCases`     | test-case factory function name                  |
-| `-n, --name`              | `CASE_IDS`            | generated case IDs constant name                 |
-| `--last-id-name`          | `LAST_CASE_ID`        | last assigned ID constant name                   |
-| `--no-update-references`  | —                     | do not update renamed `CASE_IDS.*` references    |
-
-Existing IDs and `LAST_CASE_ID` are preserved, so deleted IDs are not reused.

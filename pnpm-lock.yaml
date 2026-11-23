@@ -90,18 +90,6 @@ importers:
       '@siberiacancode/playwright':
         specifier: workspace:^
         version: link:../../tools/playwright
-      picocolors:
-        specifier: ^1.1.1
-        version: 1.1.1
-      prettier:
-        specifier: ^3.9.6
-        version: 3.9.6
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-      yargs:
-        specifier: ^18.1.0
-        version: 18.1.0
     devDependencies:
       '@playwright/test':
         specifier: ^1.62.1
@@ -115,15 +103,6 @@ importers:
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
-      '@siberiacancode/vitest':
-        specifier: 2.5.0
-        version: 2.5.0(jsdom@30.0.1)(vitest@4.1.10)
-      '@types/node':
-        specifier: ^26.2.0
-        version: 26.2.0
-      '@types/yargs':
-        specifier: ^17.0.35
-        version: 17.0.35
       mock-config-server:
         specifier: 5.0.0-beta.6
         version: 5.0.0-beta.6
