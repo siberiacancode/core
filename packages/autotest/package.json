@@ -1,7 +1,7 @@
 {
   "name": "@siberiacancode/autotest",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Typed test cases and automation utilities",
   "author": {
     "name": "SIBERIA CAN CODE 🧊",
@@ -59,13 +59,13 @@
     "mock-config-server": ">=5.0.0-beta.6 <6"
   },
   "dependencies": {
-    "@siberiacancode/playwright": "workspace:^"
+    "@siberiacancode/playwright": "1.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",
     "@siberiacancode/eslint": "2.18.1",
     "@siberiacancode/prettier": "1.9.0",
     "@siberiacancode/tsconfig": "1.2.0",
-    "mock-config-server": "5.0.0-beta.6"
+    "mock-config-server": "5.0.0-beta.7"
   }
 }

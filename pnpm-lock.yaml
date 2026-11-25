@@ -88,15 +88,15 @@ importers:
   packages/autotest:
     dependencies:
       '@siberiacancode/playwright':
-        specifier: workspace:^
-        version: link:../../tools/playwright
+        specifier: 1.0.0
+        version: 1.0.0(@playwright/test@1.62.1)
     devDependencies:
       '@playwright/test':
         specifier: ^1.62.1
         version: 1.62.1
       '@siberiacancode/eslint':
         specifier: 2.18.1
-        version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.9.6)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.10)
+        version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.9.10)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@5.0.1)
       '@siberiacancode/prettier':
         specifier: 1.9.0
         version: 1.9.0(prettier@3.9.6)
@@ -104,8 +104,8 @@ importers:
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
       mock-config-server:
-        specifier: 5.0.0-beta.6
-        version: 5.0.0-beta.6
+        specifier: 5.0.0-beta.7
+        version: 5.0.0-beta.7
 
   packages/fetches:
     devDependencies:
@@ -2127,6 +2127,12 @@ packages:
   '@siberiacancode/fetches@1.14.1':
     resolution: {integrity: sha512-JXoBRg3/MfgzUr5tMOpM83uL91lfxLtsuWyYDlRfUjHTCU7DsxNBe7net6CSJR6gi8Qgovu923zIC13KK0Xc+A==}
 
+  '@siberiacancode/playwright@1.0.0':
+    resolution: {integrity: sha512-7+2H1SI3mshdeax40+gLJQt6y7LkSD336YLKcO0S0pVF15/zrqbuzcst/PkqAiX5s1V23gqHP0e6m6HDkiEJFg==}
+    hasBin: true
+    peerDependencies:
+      '@playwright/test': '>=1.45.0'
+
   '@siberiacancode/prettier@1.6.1':
     resolution: {integrity: sha512-HKPTpvTQjqYDj6pfFr4cY5ivx7rJRQDOV72nGGspEM8gq0yHqDnN75BvdtE7f5ay0gm+Fm6XOm82VWrCKaF0Yg==}
     peerDependencies:
@@ -2806,6 +2812,9 @@ packages:
     resolution: {integrity: sha512-KwIVkfFfJSSzBmZhDGuTmkhWqTdyB5oNVzzznBJbBZ5bZtHiqSrcugRF0RKJKT4Ss3d7ZrcjnlFVDlQNmtWfWw==}
     engines: {node: '>=14'}
 
+  append-field@1.0.0:
+    resolution: {integrity: sha512-klpgFSWLW1ZEs8svjfb7g4qWY0YS5imI82dTg+QahUvJ8YqAY0P10Uk8tTyh9ZGuYEZEMaeJYCF5BFuX552hsw==}
+
   are-docs-informative@0.0.2:
     resolution: {integrity: sha512-ixiS0nLNNG5jNQzgZJNoUpBKdo9yTYZMGJ+QgT2jmjR7G7+QHRCc4v6LQ3NgE7EBJq+o0ams3waJwkrlBom8Ig==}
     engines: {node: '>=14'}
@@ -2959,6 +2968,10 @@ packages:
   bundle-name@4.1.0:
     resolution: {integrity: sha512-tjwM5exMg6BGRI+kNmTntNsvdZS1X8BFYS6tnJ2hdH0kVxM6/eVZ2xy+FqStSWvYmtfFMDLIxurorHwDKfDz5Q==}
     engines: {node: '>=18'}
+
+  busboy@1.6.0:
+    resolution: {integrity: sha512-8SFQbg/0hQ9xy3UNTB0YEnsNBbWfhf7RtnzpL7TkBiTBRfrQ9Fxcnz7VJsleJpyp6rVLvXiuORqjlHi5q+PYuA==}
+    engines: {node: '>=10.16.0'}
 
   bytes@3.1.2:
     resolution: {integrity: sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==}
@@ -5055,8 +5068,8 @@ packages:
   mlly@1.8.1:
     resolution: {integrity: sha512-SnL6sNutTwRWWR/vcmCYHSADjiEesp5TGQQ0pXyLhW5IoeibRlF/CbSLailbB3CNqJUk9cVJ9dUDnbD7GrcHBQ==}
 
-  mock-config-server@5.0.0-beta.6:
-    resolution: {integrity: sha512-HfUGaeBtf7RQNIfFyCCJIuL7996giehT8PxCF0H3+J0LklJHO6gY+mEutFdv2mw6GZVQ2aIQlrGh+TQbaj0/nw==}
+  mock-config-server@5.0.0-beta.7:
+    resolution: {integrity: sha512-rovNyCl7aruRrFqnPKEoM6E2x2PuoGPSCtpKdBBaPXzF3+qwVqo3c95YCc2OJZa8RT3BB2R9QsP4BvPpri7WEg==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -5068,6 +5081,10 @@ packages:
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
+
+  multer@2.5.0:
+    resolution: {integrity: sha512-BsqOzYGVq49JcW2IzoSAxeKYRevb+dGGPPWleOR8Lrlk4igwxu1/9pwSXlByhCb7MVZDrNJFC0IBP5/O5nLYRw==}
+    engines: {node: '>= 10.16.0'}
 
   nanoid@3.3.11:
     resolution: {integrity: sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w==}
@@ -5701,10 +5718,6 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  side-channel-list@1.0.0:
-    resolution: {integrity: sha512-FCLHtRD/gnpCiCHEiJLOwdmFP+wzCmDEkc9y7NsYxeF4u7Btsn1ZuwgwJGxImImHicJArLP4R0yX4c2KCrMrTA==}
-    engines: {node: '>= 0.4'}
-
   side-channel-list@1.0.1:
     resolution: {integrity: sha512-mjn/0bi/oUURjc5Xl7IaWi/OJJJumuoJFQJfDDyO46+hBWsfaVM65TBHq2eoZBhzl9EchxOijpkbRC8SVBQU0w==}
     engines: {node: '>= 0.4'}
@@ -5715,10 +5728,6 @@ packages:
 
   side-channel-weakmap@1.0.2:
     resolution: {integrity: sha512-WPS/HvHQTYnHisLo9McqBHOJk2FkHO/tlpvldyrnem4aeQp4hai3gythswg6p01oSoTl58rcpiFAjF2br2Ak2A==}
-    engines: {node: '>= 0.4'}
-
-  side-channel@1.1.0:
-    resolution: {integrity: sha512-ZX99e6tRweoUXqR+VBrslhda51Nh5MTQwou5tnUDgbtyM0dBgmhEDtWGP/xbKn6hqfPRHujUNwz5fy/wbbhnpw==}
     engines: {node: '>= 0.4'}
 
   side-channel@1.1.1:
@@ -5799,6 +5808,10 @@ packages:
         optional: true
       vite-plus:
         optional: true
+
+  streamsearch@1.1.0:
+    resolution: {integrity: sha512-Mcc5wHehp9aXz1ax6bZUyY5afg9u2rv5cqQI3mRrYkGC8rW2hM02jWuwjtL++LS5qinSyhj2QfLyNsuc+VsExg==}
+    engines: {node: '>=10.0.0'}
 
   string-ts@2.3.1:
     resolution: {integrity: sha512-xSJq+BS52SaFFAVxuStmx6n5aYZU571uYUnUrPXkPFCfdHyZMMlbP2v2Wx5sNBnAVzq/2+0+mcBLBa3Xa5ubYw==}
@@ -6540,12 +6553,15 @@ packages:
 
   yuku-ast@0.8.5:
     resolution: {integrity: sha512-Ez2CI2BnPK/if0tVI7jB9UUDSNibcChjJDEPEKuWPJNRkbvzSoAQrSqpKtdzl8qTPp4ftVb87f/jx5HIKOieQw==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-codegen@0.8.5:
     resolution: {integrity: sha512-+vhgTZyRxyl8eqjvt/6SfTpMW6Jn4+WYd1v7uJqfFFZja21HRsF3s9o3yhexdO3u5EnOm164b3gPv2llQQf6HA==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-parser@0.8.5:
     resolution: {integrity: sha512-t843J9IdYYpcDaW7o3aDPXpTM72FsvkIDYEHtigyGFCvC3EhiIaSGM5WVNZl3lxTv1Dfis6IW3S/yBsBIaCiWw==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   zod-validation-error@4.0.2:
     resolution: {integrity: sha512-Q6/nZLe6jxuU80qb/4uJ4t5v2VEZ44lzQjPDhYJNztRQ4wyWc6VF3D3Kb/fAuPetZQnhS3hnajCf9CsWesghLQ==}
@@ -8321,49 +8337,6 @@ snapshots:
       - typescript
       - vitest
 
-  '@siberiacancode/eslint@2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.9.6)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.10)':
-    dependencies:
-      '@antfu/eslint-config': 9.2.0(@eslint-react/eslint-plugin@5.18.2(eslint@10.8.0(jiti@2.7.0))(typescript@6.0.3))(@next/eslint-plugin-next@16.3.0(eslint@10.8.0(jiti@2.7.0)))(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.41)(eslint-plugin-jsx-a11y@6.10.2(eslint@10.8.0(jiti@2.7.0)))(eslint-plugin-react-refresh@0.5.3(eslint@10.8.0(jiti@2.7.0)))(eslint@10.8.0(jiti@2.7.0))(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.10)
-      '@eslint-react/eslint-plugin': 5.18.2(eslint@10.8.0(jiti@2.7.0))(typescript@6.0.3)
-      '@next/eslint-plugin-next': 16.3.0(eslint@10.8.0(jiti@2.7.0))
-      '@types/eslint-plugin-jsx-a11y': 6.10.1(jiti@2.7.0)
-      '@vue/compiler-sfc': 3.5.41
-      eslint: 10.8.0(jiti@2.7.0)
-      eslint-flat-config-utils: 3.2.0
-      eslint-plugin-better-tailwindcss: 4.7.0(@eslint/css@1.3.0)(eslint@10.8.0(jiti@2.7.0))(tailwindcss@4.2.1)(typescript@6.0.3)
-      eslint-plugin-jsx-a11y: 6.10.2(eslint@10.8.0(jiti@2.7.0))
-      eslint-plugin-playwright: 2.11.0(eslint@10.8.0(jiti@2.7.0))
-      eslint-plugin-react-hooks: 7.1.1(eslint@10.8.0(jiti@2.7.0))
-      eslint-plugin-react-refresh: 0.5.3(eslint@10.8.0(jiti@2.7.0))
-      eslint-plugin-storybook: 10.5.8(eslint@10.8.0(jiti@2.7.0))(storybook@10.5.8(@types/react@19.2.18)(prettier@3.9.6)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(typescript@6.0.3)
-    transitivePeerDependencies:
-      - '@angular-eslint/eslint-plugin'
-      - '@angular-eslint/eslint-plugin-template'
-      - '@angular-eslint/template-parser'
-      - '@eslint/css'
-      - '@eslint/json'
-      - '@prettier/plugin-xml'
-      - '@typescript-eslint/typescript-estree'
-      - '@typescript-eslint/utils'
-      - '@unocss/eslint-plugin'
-      - astro-eslint-parser
-      - eslint-plugin-astro
-      - eslint-plugin-format
-      - eslint-plugin-solid
-      - eslint-plugin-svelte
-      - eslint-plugin-vuejs-accessibility
-      - jiti
-      - oxlint
-      - prettier-plugin-astro
-      - prettier-plugin-slidev
-      - storybook
-      - supports-color
-      - svelte-eslint-parser
-      - tailwindcss
-      - ts-declaration-location
-      - typescript
-      - vitest
-
   '@siberiacancode/eslint@2.19.1(jiti@2.7.0)(tailwindcss@4.2.1)(typescript@6.0.3)':
     dependencies:
       '@antfu/eslint-config': 10.0.0(@eslint-react/eslint-plugin@5.28.8(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3))(@next/eslint-plugin-next@16.4.5(eslint@10.14.0(jiti@2.7.0)))(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.45)(eslint-plugin-jsx-a11y@6.10.2(eslint@10.14.0(jiti@2.7.0)))(eslint-plugin-react-refresh@0.5.7(eslint@10.14.0(jiti@2.7.0)))(eslint@10.14.0(jiti@2.7.0))(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@5.0.1)
@@ -8410,6 +8383,13 @@ snapshots:
       - vitest
 
   '@siberiacancode/fetches@1.14.1': {}
+
+  '@siberiacancode/playwright@1.0.0(@playwright/test@1.62.1)':
+    dependencies:
+      '@playwright/test': 1.62.1
+      dotenv: 17.4.2
+      es-toolkit: 1.51.0
+      yargs: 18.1.0
 
   '@siberiacancode/prettier@1.6.1(prettier@3.9.6)':
     dependencies:
@@ -9412,6 +9392,8 @@ snapshots:
 
   ansis@4.5.0: {}
 
+  append-field@1.0.0: {}
+
   are-docs-informative@0.0.2: {}
 
   are-docs-informative@0.1.1: {}
@@ -9591,6 +9573,10 @@ snapshots:
   bundle-name@4.1.0:
     dependencies:
       run-applescript: 7.1.0
+
+  busboy@1.6.0:
+    dependencies:
+      streamsearch: 1.1.0
 
   bytes@3.1.2: {}
 
@@ -10835,16 +10821,6 @@ snapshots:
       - supports-color
       - typescript
 
-  eslint-plugin-storybook@10.5.8(eslint@10.8.0(jiti@2.7.0))(storybook@10.5.8(@types/react@19.2.18)(prettier@3.9.6)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(typescript@6.0.3):
-    dependencies:
-      '@typescript-eslint/types': 8.66.0
-      '@typescript-eslint/utils': 8.66.0(eslint@10.8.0(jiti@2.7.0))(typescript@6.0.3)
-      eslint: 10.8.0(jiti@2.7.0)
-      storybook: 10.5.8(@types/react@19.2.18)(prettier@3.9.6)(react-dom@19.2.6(react@19.2.8))(react@19.2.8)
-    transitivePeerDependencies:
-      - supports-color
-      - typescript
-
   eslint-plugin-storybook@10.6.6(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
       '@typescript-eslint/types': 8.70.0
@@ -11623,7 +11599,7 @@ snapshots:
     dependencies:
       es-errors: 1.3.0
       hasown: 2.0.2
-      side-channel: 1.1.0
+      side-channel: 1.1.1
 
   interpret@1.4.0: {}
 
@@ -12501,7 +12477,7 @@ snapshots:
       pkg-types: 1.3.1
       ufo: 1.6.3
 
-  mock-config-server@5.0.0-beta.6:
+  mock-config-server@5.0.0-beta.7:
     dependencies:
       '@types/body-parser': 1.19.6
       '@types/express': 4.17.25
@@ -12516,6 +12492,7 @@ snapshots:
       express-urlrewrite: 2.0.3
       flat: 6.0.1
       graphql: 16.14.2
+      multer: 2.5.0
       please-upgrade-node: 3.2.0
       prompts: 2.4.2
       ws: 8.21.2
@@ -12531,6 +12508,12 @@ snapshots:
   ms@2.0.0: {}
 
   ms@2.1.3: {}
+
+  multer@2.5.0:
+    dependencies:
+      append-field: 1.0.0
+      busboy: 1.6.0
+      type-is: 1.6.18
 
   nanoid@3.3.11: {}
 
@@ -13253,11 +13236,6 @@ snapshots:
       minimist: 1.2.8
       shelljs: 0.9.2
 
-  side-channel-list@1.0.0:
-    dependencies:
-      es-errors: 1.3.0
-      object-inspect: 1.13.4
-
   side-channel-list@1.0.1:
     dependencies:
       es-errors: 1.3.0
@@ -13277,14 +13255,6 @@ snapshots:
       get-intrinsic: 1.3.0
       object-inspect: 1.13.4
       side-channel-map: 1.0.1
-
-  side-channel@1.1.0:
-    dependencies:
-      es-errors: 1.3.0
-      object-inspect: 1.13.4
-      side-channel-list: 1.0.0
-      side-channel-map: 1.0.1
-      side-channel-weakmap: 1.0.2
 
   side-channel@1.1.1:
     dependencies:
@@ -13367,33 +13337,7 @@ snapshots:
       - react-dom
       - utf-8-validate
 
-  storybook@10.5.8(@types/react@19.2.18)(prettier@3.9.6)(react-dom@19.2.6(react@19.2.8))(react@19.2.8):
-    dependencies:
-      '@storybook/global': 5.0.0
-      '@storybook/icons': 2.0.2(react-dom@19.2.6(react@19.2.8))(react@19.2.8)
-      '@testing-library/dom': 10.4.1
-      '@testing-library/jest-dom': 6.9.1
-      '@testing-library/user-event': 14.6.1(@testing-library/dom@10.4.1)
-      '@vitest/expect': 3.2.4
-      '@vitest/spy': 3.2.4
-      '@webcontainer/env': 1.1.1
-      esbuild: 0.27.3
-      jsonc-parser: 3.3.1
-      open: 10.2.0
-      oxc-parser: 0.127.0
-      oxc-resolver: 11.20.0
-      recast: 0.23.11
-      semver: 7.8.6
-      use-sync-external-store: 1.6.0(react@19.2.8)
-      ws: 8.21.2
-    optionalDependencies:
-      '@types/react': 19.2.18
-      prettier: 3.9.6
-    transitivePeerDependencies:
-      - bufferutil
-      - react
-      - react-dom
-      - utf-8-validate
+  streamsearch@1.1.0: {}
 
   string-ts@2.3.1: {}
 
