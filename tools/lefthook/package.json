@@ -1,7 +1,7 @@
 {
   "name": "@siberiacancode/lefthook",
   "type": "module",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "lefthook config and shared git hooks",
   "author": {
     "name": "SIBERIA CAN CODE 🧊",
