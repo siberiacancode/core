@@ -43,7 +43,7 @@
     "typescript": "^6.0.3",
     "lefthook": "^2.1.10",
     "oxfmt": "^0.81.0",
-    "@siberiacancode/oxfmt": "1.0.0"
+    "@siberiacancode/oxfmt": "1.0.1"
   },
   "pnpm": {
     "overrides": {

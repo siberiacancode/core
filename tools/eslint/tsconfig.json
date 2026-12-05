@@ -4,6 +4,6 @@
   "compilerOptions": {
     "target": "ESNext"
   },
-  "include": ["src"],
+  "include": ["src", "tsdown.config.ts"],
   "exclude": ["dist", "node_modules"]
 }

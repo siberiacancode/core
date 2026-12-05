@@ -425,9 +425,10 @@ describe('Response interceptors', () => {
   it('Should return data from failure callback', async () => {
     const api = fetches.create();
 
-    api.interceptors.response.use(undefined, (error) => {
-      return { ...error.response, data: { recovered: true } } as typeof error.response;
-    });
+    api.interceptors.response.use(
+      undefined,
+      (error) => ({ ...error.response, data: { recovered: true } }) as typeof error.response
+    );
 
     mockedFetch.mockResolvedValueOnce(
       createMockResponse({ err: 'x' }, { status: 500, statusText: 'Error' })

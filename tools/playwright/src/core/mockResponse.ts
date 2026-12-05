@@ -9,7 +9,7 @@ type RouteOptions = NonNullable<Parameters<Page['route']>[2]>;
 
 interface MockResponseOptions<Body> extends Omit<FulfillOptions, 'body' | 'json' | 'path'> {
   body?: Body;
-  path: RegExp | string;
+  path: string | RegExp;
 }
 
 const isJsonBody = (body: unknown): boolean => isPlainObject(body) || Array.isArray(body);

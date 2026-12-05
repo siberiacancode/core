@@ -109,7 +109,7 @@ export const getFakerValue = (propName: string, schema: IR.SchemaObject): ts.Exp
 
   if (schema.type === 'enum' && schema.items?.length) {
     const [firstItem] = schema.items;
-    if (typeof firstItem.const !== 'undefined') {
+    if (firstItem.const !== undefined) {
       const value = firstItem.const;
       if (typeof value === 'string') return ts.factory.createStringLiteral(value);
       if (typeof value === 'number') return ts.factory.createNumericLiteral(String(value));

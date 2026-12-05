@@ -80,13 +80,13 @@
     "@faker-js/faker": "^10.5.0",
     "@siberiacancode/eslint": "2.18.1",
     "@siberiacancode/fetches": "^1.14.1",
+    "@siberiacancode/oxfmt": "1.0.1",
     "@siberiacancode/tsconfig": "1.2.0",
     "@siberiacancode/vitest": "2.5.0",
     "@tanstack/react-query": "^5.101.4",
     "@types/node": "^26.2.0",
     "@types/yargs": "^17.0.35",
     "axios": "^1.19.0",
-    "ofetch": "^1.5.1",
-    "@siberiacancode/oxfmt": "1.0.0"
+    "ofetch": "^1.5.1"
   }
 }

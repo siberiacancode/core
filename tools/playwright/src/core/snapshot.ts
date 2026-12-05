@@ -5,7 +5,7 @@ import { expect } from '@playwright/test';
 const DEFAULT_VIEWPORT_WIDTH = 420;
 
 interface SnapshotOptions extends PageAssertionsToHaveScreenshotOptions {
-  locator?: Locator | string;
+  locator?: string | Locator;
 }
 
 export const snapshot = async (

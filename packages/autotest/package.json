@@ -64,8 +64,8 @@
   "devDependencies": {
     "@playwright/test": "^1.62.1",
     "@siberiacancode/eslint": "2.18.1",
+    "@siberiacancode/oxfmt": "1.0.1",
     "@siberiacancode/tsconfig": "1.2.0",
-    "mock-config-server": "5.0.0-beta.7",
-    "@siberiacancode/oxfmt": "1.0.0"
+    "mock-config-server": "5.0.0-beta.7"
   }
 }

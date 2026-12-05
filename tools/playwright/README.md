@@ -11,8 +11,8 @@ npm install @siberiacancode/playwright
 ## Usage
 
 ```ts
-import { mockResponse, snapshot, waitResponse } from '@siberiacancode/playwright';
 import { test } from '@playwright/test';
+import { mockResponse, snapshot, waitResponse } from '@siberiacancode/playwright';
 
 test('home page', async ({ page }) => {
   await mockResponse(page, { path: '/api/user', body: { id: 1 } });

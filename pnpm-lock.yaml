@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       lefthook:
         specifier: ^2.1.10
         version: 2.1.10
@@ -73,8 +73,8 @@ importers:
         specifier: ^1.14.1
         version: 1.14.1
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@5.9.3)
@@ -104,8 +104,8 @@ importers:
         specifier: 2.18.1
         version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.10.2)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@5.0.1)
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
@@ -119,8 +119,8 @@ importers:
         specifier: 2.18.1
         version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.10.2)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.10)
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
@@ -156,8 +156,8 @@ importers:
         specifier: 2.18.1
         version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.10.2)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.10)
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
@@ -180,8 +180,8 @@ importers:
         specifier: 2.18.1
         version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.10.2)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@5.0.1)
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
@@ -235,8 +235,8 @@ importers:
         version: 10.6.6(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3)
     devDependencies:
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
@@ -254,8 +254,8 @@ importers:
         specifier: '*'
         version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.10.2)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@5.0.1)
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       shx:
         specifier: 0.4.0
         version: 0.4.0
@@ -288,9 +288,12 @@ importers:
       '@playwright/test':
         specifier: ^1.54.2
         version: 1.62.1
+      '@siberiacancode/eslint':
+        specifier: 2.19.1
+        version: 2.19.1(jiti@2.7.0)(tailwindcss@4.2.1)(typescript@6.0.3)
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@types/node':
         specifier: ^26.4.0
         version: 26.4.0
@@ -314,8 +317,8 @@ importers:
         specifier: 2.19.1
         version: 2.19.1(jiti@2.7.0)(tailwindcss@4.2.1)(typescript@6.0.3)
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
@@ -336,8 +339,8 @@ importers:
         version: 7.0.1(stylelint@16.26.1(typescript@6.0.3))
     devDependencies:
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
 
   tools/tsconfig:
     dependencies:
@@ -361,8 +364,8 @@ importers:
         specifier: 2.18.1
         version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.72.1(typescript@6.0.3))(@typescript-eslint/utils@8.72.1(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.10.2)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@6.0.3))(typescript@6.0.3)(vitest@5.0.1)
       '@siberiacancode/oxfmt':
-        specifier: 1.0.0
-        version: 1.0.0(oxfmt@0.81.0)
+        specifier: 1.0.1
+        version: 1.0.1(oxfmt@0.81.0)
       '@siberiacancode/tsconfig':
         specifier: 1.2.0
         version: 1.2.0(typescript@6.0.3)
@@ -2145,10 +2148,10 @@ packages:
   '@siberiacancode/fetches@1.14.1':
     resolution: {integrity: sha512-JXoBRg3/MfgzUr5tMOpM83uL91lfxLtsuWyYDlRfUjHTCU7DsxNBe7net6CSJR6gi8Qgovu923zIC13KK0Xc+A==}
 
-  '@siberiacancode/oxfmt@1.0.0':
-    resolution: {integrity: sha512-+IHgLqKd0CTPugVC9SnXfNnPy4wGKDiIcmX51QP1AuPQNooxsvjJD5BIjtMKzK30k3zqbYyOrVZMf8lYrc2+Sw==}
+  '@siberiacancode/oxfmt@1.0.1':
+    resolution: {integrity: sha512-UV7EI4DXtPsm8AfecO4P1urCL07zT5xanppUxqs7n8IC4HO9x+dc05bGvS4dfsv14JohWxAeLCea1btq9PsvZA==}
     peerDependencies:
-      oxfmt: ^0.78.0
+      oxfmt: ^0.81.0
 
   '@siberiacancode/playwright@1.0.0':
     resolution: {integrity: sha512-7+2H1SI3mshdeax40+gLJQt6y7LkSD336YLKcO0S0pVF15/zrqbuzcst/PkqAiX5s1V23gqHP0e6m6HDkiEJFg==}
@@ -8592,7 +8595,7 @@ snapshots:
 
   '@siberiacancode/fetches@1.14.1': {}
 
-  '@siberiacancode/oxfmt@1.0.0(oxfmt@0.81.0)':
+  '@siberiacancode/oxfmt@1.0.1(oxfmt@0.81.0)':
     dependencies:
       oxfmt: 0.81.0
 

@@ -7,6 +7,7 @@ import type { DockerOptions } from '@/bin/helpers';
 import { dockerExec, loadEnv, parseMount, run } from '@/bin/helpers';
 
 interface TestArgv {
+  '--'?: string[];
   configs?: string[];
   container: string;
   dockerfile: string;
@@ -14,7 +15,6 @@ interface TestArgv {
   image: string;
   local: boolean;
   mount: string[];
-  '--'?: string[];
 }
 
 const playwright = (configs: string[], passthrough: string[], env: NodeJS.ProcessEnv) => {

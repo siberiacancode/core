@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@siberiacancode/eslint": "*",
-    "shx": "0.4.0",
-    "@siberiacancode/oxfmt": "1.0.0"
+    "@siberiacancode/oxfmt": "1.0.1",
+    "shx": "0.4.0"
   }
 }

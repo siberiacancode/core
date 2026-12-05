@@ -2,8 +2,9 @@ import type { Page, Response } from '@playwright/test';
 
 import { isMatch } from 'es-toolkit/compat';
 
-import { getRouteRegexp } from '../utils/helpers';
 import type { RequestMethod } from '../utils/constants';
+
+import { getRouteRegexp } from '../utils/helpers';
 
 type WaitForResponseOptions = NonNullable<Parameters<Page['waitForResponse']>[1]>;
 
@@ -13,7 +14,7 @@ interface WaitResponseOptions<Body> {
   /** Anchor the string `path` to the start of the URL as well. */
   exact?: boolean;
   method?: RequestMethod;
-  path: RegExp | string;
+  path: string | RegExp;
   status?: number;
 }
 

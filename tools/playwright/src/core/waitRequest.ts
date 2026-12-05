@@ -2,8 +2,9 @@ import type { Page, Request } from '@playwright/test';
 
 import { isMatch } from 'es-toolkit/compat';
 
-import { getRouteRegexp } from '../utils/helpers';
 import type { RequestMethod } from '../utils/constants';
+
+import { getRouteRegexp } from '../utils/helpers';
 
 type WaitForRequestOptions = NonNullable<Parameters<Page['waitForRequest']>[1]>;
 
@@ -12,7 +13,7 @@ interface WaitRequestOptions<Body> {
   exact?: boolean;
   headers?: Record<string, string>;
   method?: RequestMethod;
-  path: RegExp | string;
+  path: string | RegExp;
   query?: Record<string, number | string>;
 }
 

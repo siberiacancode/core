@@ -1,7 +1,8 @@
 import type { Page, Request } from '@playwright/test';
 
-import { HTTP_METHODS } from '../utils/constants';
 import type { RequestMethod } from '../utils/constants';
+
+import { HTTP_METHODS } from '../utils/constants';
 import { getRouteRegexp } from '../utils/helpers';
 
 // re-exported for backwards compatibility
@@ -12,7 +13,7 @@ interface TrackRequestsOptions {
   /** Anchor the string `path` to the start of the URL as well. */
   exact?: boolean;
   methods?: RequestMethod[];
-  path: RegExp | string;
+  path: string | RegExp;
 }
 
 /**

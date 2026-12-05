@@ -1,15 +1,15 @@
 {
   "compilerOptions": {
     "target": "esnext",
+    "lib": ["esnext", "dom", "dom.iterable"],
     "module": "esnext",
     "moduleResolution": "bundler",
-    "lib": ["esnext", "dom", "dom.iterable"],
+    "paths": { "@/*": ["./*"] },
+    "types": ["node"],
     "strict": true,
-    "skipLibCheck": true,
     "noEmit": true,
     "esModuleInterop": true,
-    "paths": { "@/*": ["./*"] },
-    "types": ["node"]
+    "skipLibCheck": true
   },
   "include": ["src", "bin"],
   "exclude": ["node_modules", "dist"]

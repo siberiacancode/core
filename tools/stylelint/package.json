@@ -41,6 +41,6 @@
     "stylelint-order": "^7.0.0"
   },
   "devDependencies": {
-    "@siberiacancode/oxfmt": "1.0.0"
+    "@siberiacancode/oxfmt": "1.0.1"
   }
 }

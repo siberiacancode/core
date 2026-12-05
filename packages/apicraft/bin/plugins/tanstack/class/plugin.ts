@@ -83,7 +83,9 @@ export const classHandler: TanstackPlugin['Handler'] = ({ plugin }) => {
   const imports: ts.ImportDeclaration[] = [
     // import type { UseSuspenseQueryOptions, UseQueryOptions, UseMutationOptions, DefaultError } from '@tanstack/react-query';
     getTanstackTypeImport([
-      ...['UseSuspenseQueryOptions', 'UseQueryOptions', 'UseMutationOptions'],
+      'UseSuspenseQueryOptions',
+      'UseQueryOptions',
+      'UseMutationOptions',
       ...(hasDefaultError ? [DEFAULT_REQUEST_ERROR_TYPE_NAME] : [])
     ]),
     // import { useQuery, useMutation, queryOptions, useSuspenseQuery } from '@tanstack/react-query';

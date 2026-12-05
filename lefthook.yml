@@ -7,62 +7,62 @@ pre-commit:
     - name: apicraft
       root: packages/apicraft/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: fetches
       root: packages/fetches/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: yandex-metrika
       root: packages/yandex-metrika/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: autotest
       root: packages/autotest/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: testids
       root: packages/testids/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     # ── tools ─────────────────────────────────────────────────────────────
     - name: eslint
       root: tools/eslint/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: playwright
       root: tools/playwright/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: prettier
       root: tools/prettier/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: oxfmt
       root: tools/oxfmt/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: vitest
       root: tools/vitest/
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && pnpm run type
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files} && ./node_modules/.bin/tsc --noEmit
       stage_fixed: true
 
     - name: lefthook

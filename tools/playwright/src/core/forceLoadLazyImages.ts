@@ -5,10 +5,7 @@ interface ForceLoadLazyImagesOptions {
   wait?: boolean;
 }
 
-export const forceLoadLazyImages = (
-  page: Page,
-  { wait = true }: ForceLoadLazyImagesOptions = {}
-) =>
+export const forceLoadLazyImages = (page: Page, { wait = true }: ForceLoadLazyImagesOptions = {}) =>
   page.evaluate(async (wait) => {
     const images = document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]');
     images.forEach((image) => image.setAttribute('loading', 'eager'));

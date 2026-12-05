@@ -57,9 +57,9 @@
   },
   "devDependencies": {
     "@siberiacancode/eslint": "2.18.1",
+    "@siberiacancode/oxfmt": "1.0.1",
     "@siberiacancode/tsconfig": "1.2.0",
     "@types/react": "^19.2.18",
-    "react": "^19.2.8",
-    "@siberiacancode/oxfmt": "1.0.0"
+    "react": "^19.2.8"
   }
 }
