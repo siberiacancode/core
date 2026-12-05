@@ -25,11 +25,11 @@
   ],
   "main": "index.js",
   "scripts": {
-    "format": "prettier --write .",
+    "format": "oxfmt .",
     "pretty": "pnpm format"
   },
   "lint-staged": {
-    "*.js": "prettier --write"
+    "*.js": "oxfmt --write"
   },
   "peerDependencies": {
     "stylelint": "^16.26.1"
@@ -41,6 +41,6 @@
     "stylelint-order": "^7.0.0"
   },
   "devDependencies": {
-    "@siberiacancode/prettier": "*"
+    "@siberiacancode/oxfmt": "1.0.0"
   }
 }

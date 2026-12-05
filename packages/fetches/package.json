@@ -49,14 +49,14 @@
     "lint": "eslint . --fix",
     "lint-inspector": "npx @eslint/config-inspector",
     "type": "tsc --noEmit",
-    "format": "prettier --write .",
+    "format": "oxfmt .",
     "pretty": "pnpm type && pnpm lint && pnpm format"
   },
   "devDependencies": {
     "@siberiacancode/eslint": "2.18.1",
-    "@siberiacancode/prettier": "1.9.0",
     "@siberiacancode/tsconfig": "1.2.0",
     "@siberiacancode/vitest": "2.5.0",
-    "vitest": "4.1.10"
+    "vitest": "4.1.10",
+    "@siberiacancode/oxfmt": "1.0.0"
   }
 }

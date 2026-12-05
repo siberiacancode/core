@@ -45,17 +45,18 @@
     "lint": "eslint . --fix",
     "lint-inspector": "npx @eslint/config-inspector",
     "type": "tsc --noEmit",
-    "format": "prettier --write .",
+    "format": "oxfmt .",
     "pretty": "pnpm type && pnpm lint && pnpm format"
   },
   "peerDependencies": {
     "prettier": "^3.9.10"
   },
   "dependencies": {
-    "prettier": "^3.9.10"
+    "prettier": "^3.10.2"
   },
   "devDependencies": {
     "@siberiacancode/eslint": "2.19.1",
-    "@siberiacancode/tsconfig": "1.2.0"
+    "@siberiacancode/tsconfig": "1.2.0",
+    "@siberiacancode/oxfmt": "1.0.0"
   }
 }

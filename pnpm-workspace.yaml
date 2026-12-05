@@ -4,12 +4,12 @@ packages:
 publicHoistPattern:
   - eslint
   - prettier
+  - oxfmt
   - vitest
 allowBuilds:
   esbuild: true
   lefthook: true
 minimumReleaseAgeExclude:
-  - '@siberiacancode/prettier@1.8.0 || 1.9.0'
   - '@eslint-react/ast@5.18.2 || 5.20.0'
   - '@eslint-react/core@5.18.2 || 5.20.0'
   - '@eslint-react/eslint-plugin@5.18.2 || 5.20.0'

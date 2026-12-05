@@ -9,7 +9,7 @@
 #
 #   pre-commit:
 #     jobs:
-#       - name: eslint
+#       - name: linter
 #         skip: true
 
 assert_lefthook_installed: true
@@ -20,13 +20,13 @@ commit-msg:
       run: bash node_modules/@siberiacancode/lefthook/dist/hooks/commit-msg.sh {1}
 
 pre-commit:
-  parallel: true
+  parallel: false
   jobs:
     - name: linter
       glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-      run: npx eslint --fix {staged_files}
+      run: npx eslint --fix {staged_files} && npx oxfmt --write {staged_files}
       stage_fixed: true
     - name: format
-      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,md,yml,yaml,css,scss,html}'
-      run: npx prettier --write --ignore-unknown {staged_files}
+      glob: '*.{json,jsonc,md,yml,yaml,css,scss,html}'
+      run: npx oxfmt --write {staged_files}
       stage_fixed: true

@@ -1,7 +1,7 @@
 {
   "name": "@siberiacancode/oxfmt",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "oxfmt config",
   "author": {
     "name": "SIBERIA CAN CODE 🧊",
@@ -45,14 +45,14 @@
     "build": "tsdown",
     "lint": "eslint . --fix",
     "type": "tsc --noEmit",
-    "format": "oxfmt",
+    "format": "oxfmt .",
     "pretty": "pnpm type && pnpm lint && pnpm format"
   },
   "peerDependencies": {
-    "oxfmt": "^0.78.0"
+    "oxfmt": "^0.81.0"
   },
   "dependencies": {
-    "oxfmt": "^0.78.0"
+    "oxfmt": "^0.81.0"
   },
   "devDependencies": {
     "@siberiacancode/eslint": "2.19.1",

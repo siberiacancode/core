@@ -39,18 +39,19 @@
     "build": "shx rm -rf dist && shx mkdir -p dist/hooks && shx cp lefthook.yml dist/lefthook.yml && shx cp -r src/hooks/. dist/hooks && shx chmod +x dist/hooks/*.sh",
     "lint": "eslint . --fix",
     "lint-inspector": "npx @eslint/config-inspector",
-    "format": "prettier --write .",
+    "format": "oxfmt .",
     "pretty": "pnpm lint && pnpm format"
   },
   "peerDependencies": {
-    "lefthook": "^2.1.10"
+    "lefthook": "^2.1.10",
+    "oxfmt": "^0.81.0"
   },
   "dependencies": {
-    "lefthook": "^2.1.10"
+    "oxfmt": "^0.81.0"
   },
   "devDependencies": {
     "@siberiacancode/eslint": "*",
-    "@siberiacancode/prettier": "*",
-    "shx": "0.4.0"
+    "shx": "0.4.0",
+    "@siberiacancode/oxfmt": "1.0.0"
   }
 }
