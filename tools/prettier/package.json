@@ -49,9 +49,6 @@
     "pretty": "pnpm type && pnpm lint && pnpm format"
   },
   "peerDependencies": {
-    "prettier": "^3.9.10"
-  },
-  "dependencies": {
     "prettier": "^3.10.2"
   },
   "devDependencies": {

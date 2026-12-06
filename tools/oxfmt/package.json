@@ -51,9 +51,6 @@
   "peerDependencies": {
     "oxfmt": "^0.81.0"
   },
-  "dependencies": {
-    "oxfmt": "^0.81.0"
-  },
   "devDependencies": {
     "@siberiacancode/eslint": "2.19.1",
     "@siberiacancode/tsconfig": "1.2.0"

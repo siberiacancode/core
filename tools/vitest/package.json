@@ -1,7 +1,7 @@
 {
   "name": "@siberiacancode/vitest",
   "type": "module",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "vitest config",
   "author": {
     "name": "SIBERIA CAN CODE 🧊",
@@ -51,14 +51,9 @@
     "pretty": "pnpm type && pnpm lint && pnpm format"
   },
   "peerDependencies": {
-    "@vitest/coverage-v8": "5.0.1",
-    "jsdom": "30.0.1",
-    "vitest": "5.0.1"
-  },
-  "dependencies": {
-    "@vitest/coverage-v8": "5.0.1",
-    "jsdom": "30.0.1",
-    "vitest": "5.0.1"
+    "@vitest/coverage-v8": "^5.0.0",
+    "jsdom": "^30.0.1",
+    "vitest": "^5.0.0"
   },
   "devDependencies": {
     "@siberiacancode/eslint": "2.18.1",

@@ -210,7 +210,7 @@ importers:
         specifier: 3.5.45
         version: 3.5.45
       eslint:
-        specifier: 10.16.0
+        specifier: ^10.16.0
         version: 10.16.0(jiti@2.7.0)
       eslint-flat-config-utils:
         specifier: 3.2.0
@@ -310,7 +310,7 @@ importers:
   tools/prettier:
     dependencies:
       prettier:
-        specifier: ^3.10.2
+        specifier: ^3.9.10
         version: 3.10.2
     devDependencies:
       '@siberiacancode/eslint':
@@ -351,13 +351,13 @@ importers:
   tools/vitest:
     dependencies:
       '@vitest/coverage-v8':
-        specifier: 5.0.1
+        specifier: ^5.0.0
         version: 5.0.1(vitest@5.0.1)
       jsdom:
-        specifier: 30.0.1
+        specifier: ^30.0.1
         version: 30.0.1
       vitest:
-        specifier: 5.0.1
+        specifier: ^5.0.0
         version: 5.0.1(@types/node@26.4.0)(@vitest/coverage-v8@5.0.1)(jsdom@30.0.1)(vite@8.2.1(@types/node@26.4.0)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       '@siberiacancode/eslint':
