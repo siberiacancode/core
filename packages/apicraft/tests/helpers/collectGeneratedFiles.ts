@@ -17,7 +17,7 @@ export const collectGeneratedFiles = async (folderPath: string) => {
         continue;
       }
 
-      const relativePath = nodePath.relative(folderPath, fullPath);
+      const relativePath = nodePath.relative(folderPath, fullPath).split(nodePath.sep).join('/');
       files[relativePath] = await nodeFs.promises.readFile(fullPath, 'utf8');
     }
   };
