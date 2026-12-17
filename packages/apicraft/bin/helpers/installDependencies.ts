@@ -6,10 +6,12 @@ export type Dependency =
   | '@siberiacancode/fetches'
   | '@tanstack/react-query'
   | 'axios'
-  | 'ofetch';
+  | 'ofetch'
+  | 'zod';
 
 export const dependencyVersionsMap: Record<Dependency, string> = {
   axios: '^1.13.6',
+  zod: '^4.3.6',
   ofetch: '^1.5.1',
   '@siberiacancode/fetches': '^1.14.1',
   '@tanstack/react-query': '^5.90.21',

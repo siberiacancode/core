@@ -1,5 +1,4 @@
 import type { PluginContext } from '../../engine/types';
-import type { RuntimeOptions } from '../../schemas';
 
 import { resolve } from '../../engine/operations';
 import { createTypeNames } from './createTypeNames';
@@ -8,9 +7,8 @@ import { generateRequestName } from './requestName';
 
 const TRAILING_SLASH = /\/$/;
 
-export const getRequests = (plugin: PluginContext<RuntimeOptions>) => {
+export const getRequests = (plugin: PluginContext, names = createTypeNames(plugin)) => {
   const { config, document, operations } = plugin;
-  const names = createTypeNames(plugin);
   const prefix = config.baseUrl?.replace(TRAILING_SLASH, '');
   return operations.map((entry) => {
     const { operation, parameters } = entry;
