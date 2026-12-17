@@ -15,7 +15,7 @@ export default defineConfig([
     fixedExtension: true,
     format: 'es',
     outDir: 'dist/esm',
-    platform: 'neutral',
+    platform: 'node',
     sourcemap: true,
     minify: true,
     target: 'esnext'
@@ -29,7 +29,7 @@ export default defineConfig([
     outputOptions: {
       exports: 'named'
     },
-    platform: 'neutral',
+    platform: 'node',
     sourcemap: true,
     target: 'esnext'
   }
