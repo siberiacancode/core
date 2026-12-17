@@ -1,7 +1,6 @@
 import ts from 'typescript';
 
-import type { ApicraftInstanceName } from '@/bin/schemas';
-
+import type { ApicraftInstanceName } from '../../schemas';
 import type { GetRequestInfoResult } from './getRequestInfo';
 
 import { capitalize } from './capitalize';
@@ -24,6 +23,16 @@ export const getRequestReturnType = ({
   const responseTypeName = useRuntimeResponseType
     ? 'ApicraftApiResponse'
     : `Apicraft${capitalize(instanceName)}Response`;
+
+  if (useRuntimeResponseType) {
+    // A user-defined alias may require both generic arguments without defaults.
+    return ts.factory.createTypeReferenceNode('Promise', [
+      ts.factory.createTypeReferenceNode(responseTypeName, [
+        ts.factory.createTypeReferenceNode(requestResponseTypeName),
+        ts.factory.createTypeReferenceNode(requestErrorTypeName)
+      ])
+    ]);
+  }
 
   if (!requestInfo.hasSuccessResponse && !requestInfo.hasErrorResponse) {
     return ts.factory.createTypeReferenceNode('Promise', [

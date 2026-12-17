@@ -1,56 +1,47 @@
 import nodePath from 'node:path';
 import ts from 'typescript';
 
+import type { OFetchPlugin } from '../types';
+
 import {
   capitalize,
-  generateRequestName,
   getApicraftTypeImport,
   getImportInstance,
   getImportRuntimeResponseType,
   getImportTypes,
-  getRequestErrorTypeName,
   getRequestFilePath,
-  getRequestInfo,
   getRequestParamsType,
   getRequestReturnType,
   hasRuntimeResponseType
-} from '@/bin/plugins/helpers';
-
-import type { OFetchPlugin } from '../types';
-
+} from '../../helpers';
 import {
   addInstanceFile,
   getOfetchRequestCallExpression,
   getOfetchRequestParameterDeclaration
 } from '../helpers';
 
-export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
+export const composedHandler: (plugin: OFetchPlugin) => void = (plugin) => {
   if (!plugin.config.runtimeInstancePath) addInstanceFile(plugin);
   const useRuntimeResponseType =
     !!plugin.config.runtimeInstancePath &&
     hasRuntimeResponseType(plugin.config.runtimeInstancePath);
 
-  plugin.forEach('operation', (event) => {
-    const request = event.operation;
-    const requestInfo = getRequestInfo(request);
-    const requestName = generateRequestName(request, plugin.config.nameBy);
+  plugin.requests.forEach((request) => {
+    const requestInfo = request.info;
+    const requestName = request.requestName;
 
     const requestFilePath = getRequestFilePath({
       groupBy: plugin.config.groupBy,
-      output: plugin.output,
-      requestName,
+      output: '.',
       request
     });
 
-    const requestFile = plugin.createFile({
-      id: requestFilePath,
-      path: requestFilePath
-    });
+    const requestFile = plugin.createFile(requestFilePath);
 
     const requestParamsTypeName = `${capitalize(requestName)}RequestParams`;
-    const requestDataTypeName = `${capitalize(request.id)}Data`;
-    const requestResponseTypeName = `${capitalize(request.id)}Response`;
-    const requestErrorTypeName = getRequestErrorTypeName(request.id);
+    const requestDataTypeName = request.types.data;
+    const requestResponseTypeName = request.types.response ?? 'never';
+    const requestErrorTypeName = request.types.error ?? 'never';
 
     const requestFolderPath = nodePath.dirname(
       `${plugin.config.generateOutput}/${requestFilePath}`
@@ -75,7 +66,7 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
     // import { instance } from "../../instance.gen";
     const importInstance = getImportInstance({
       folderPath: requestFolderPath,
-      output: plugin.output,
+      output: '.',
       generateOutput: plugin.config.generateOutput,
       runtimeInstancePath: plugin.config.runtimeInstancePath
     });
@@ -111,7 +102,6 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
               [
                 // ({ path, body, query, config }: RequestParams)
                 getOfetchRequestParameterDeclaration({
-                  request,
                   requestInfo,
                   requestParamsTypeName
                 })
@@ -121,7 +111,6 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
               // instance(url, { method, body?, query?, ...config })
               getOfetchRequestCallExpression({
                 request,
-                requestInfo,
                 groupBy: plugin.config.groupBy
               })
             )

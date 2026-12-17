@@ -1,8 +1,7 @@
 export * from './buildRequestParamsPath';
 export * from './capitalize';
+export * from './createGroupedHandler';
 export * from './getRelativePath';
-export * from './getRequestCallGenericResponse';
-export * from './getRequestErrorTypeName';
 export * from './getRequestFilePath';
 export * from './getRequestInfo';
 export * from './getRequestParamsType';
@@ -11,5 +10,4 @@ export * from './getSchemaTypeName';
 export * from './hasRuntimeResponseType';
 export * from './imports';
 export * from './normalizeName';
-export * from './removeRequestsBaseUrl';
 export * from './requestName';

@@ -1,18 +1,14 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
+import type { GetRequestInfoResult } from '../../helpers';
 
 interface GetOfetchRequestParameterDeclarationParams {
-  request: IR.OperationObject;
   requestInfo: GetRequestInfoResult;
   requestParamsTypeName: string;
 }
 
 // ({ config, body, query, path, headers }: RequestParams)
 export const getOfetchRequestParameterDeclaration = ({
-  request,
   requestInfo,
   requestParamsTypeName
 }: GetOfetchRequestParameterDeclarationParams) =>
@@ -26,7 +22,7 @@ export const getOfetchRequestParameterDeclaration = ({
         ts.factory.createIdentifier('config'),
         undefined
       ),
-      ...(request.body
+      ...(requestInfo.hasBody
         ? [
             ts.factory.createBindingElement(
               undefined,
@@ -36,7 +32,7 @@ export const getOfetchRequestParameterDeclaration = ({
             )
           ]
         : []),
-      ...(request.parameters?.query
+      ...(requestInfo.hasQueryParam
         ? [
             ts.factory.createBindingElement(
               undefined,
@@ -56,7 +52,7 @@ export const getOfetchRequestParameterDeclaration = ({
             )
           ]
         : []),
-      ...(request.parameters?.header
+      ...(requestInfo.hasHeaderParam
         ? [
             ts.factory.createBindingElement(
               undefined,

@@ -1,74 +1,45 @@
-import type { IR } from '@hey-api/openapi-ts';
-import type ts from 'typescript';
+import ts from 'typescript';
 
-import nodePath from 'node:path';
-
-import { getApicraftImport, getImportTypes, getSchemaTypeName } from '@/bin/plugins/helpers';
-
+import type { Direction, OpenApiSchema } from '../helpers/schema';
 import type { FakerPlugin } from './types';
 
+import { resolve } from '../../engine/operations';
+import { getApicraftImport, getImportTypes } from '../helpers';
+import { createTypeNames } from '../helpers/createTypeNames';
 import {
-  getArrayObjectFakerFunction,
   getFakerImport,
+  getFakerValue,
   getImportFakerRuntimeInstance,
   getObjectFakerFunction,
   getPrimitiveFakerFunction
 } from './helpers';
 
-export const IGNORED_SCHEMA_TYPES: IR.SchemaObject['type'][] = [
-  'never',
-  'null',
-  'tuple',
-  'undefined',
-  'unknown',
-  'void'
-];
-
-export const handler: FakerPlugin['Handler'] = ({ plugin }) => {
-  const fakersFilePath = nodePath.normalize(`${plugin.output}/fakers`);
-  const fakersFolderPath = nodePath.dirname(`${plugin.config.generateOutput}/${fakersFilePath}`);
-
-  const fakersFile = plugin.createFile({
-    id: 'fakers',
-    path: fakersFilePath
-  });
-
-  const typeImportNames = new Set<string>();
+export const handler: (plugin: FakerPlugin) => void = (plugin) => {
+  const fakersFolderPath = plugin.config.generateOutput;
+  const fakersFile = plugin.createFile('fakers');
+  const names = createTypeNames(plugin);
+  const typeImportNames: string[] = [];
   const fakerStatements: ts.Statement[] = [];
 
-  plugin.forEach('schema', (event) => {
-    const { name, schema } = event;
-
-    if (
-      IGNORED_SCHEMA_TYPES.includes(schema.type) ||
-      (schema.type === 'array' && IGNORED_SCHEMA_TYPES.includes(schema.items?.[0].type))
-    ) {
-      return;
+  const add = (schema: OpenApiSchema, typeName: string, direction: Direction) => {
+    typeImportNames.push(typeName);
+    const value = getFakerValue(plugin.document, direction, typeName, schema);
+    if (ts.isObjectLiteralExpression(value)) {
+      const target = resolve<OpenApiSchema>(plugin.document, schema);
+      const nullable =
+        ('nullable' in target && target.nullable) ||
+        (Array.isArray(target.type) && target.type.includes('null'));
+      fakerStatements.push(getObjectFakerFunction({ value, typeName, nullable }));
+    } else {
+      fakerStatements.push(getPrimitiveFakerFunction({ value, typeName }));
     }
+  };
 
-    const typeName = getSchemaTypeName(name);
-    typeImportNames.add(typeName);
-
-    if (schema.type === 'object') {
-      // export const createTypeName = (overrides?: Partial<TypeName>): TypeName => deepMerge<TypeName>({...}, overrides)
-      const fakerFunction = getObjectFakerFunction({ schema, schemaName: name, typeName });
-      fakerStatements.push(fakerFunction);
-
-      return;
-    }
-
-    if (schema.type === 'array' && schema.items?.[0].type === 'object') {
-      // export const createTypeName = (overrides?: TypeName): TypeName => overrides ?? [{...}]
-      const fakerFunction = getArrayObjectFakerFunction({ schema, schemaName: name, typeName });
-      fakerStatements.push(fakerFunction);
-
-      return;
-    }
-
-    // export const createTypeName = (overrides?: TypeName): TypeName => overrides ?? faker
-    const fakerFunction = getPrimitiveFakerFunction({ schema, schemaName: name, typeName });
-    fakerStatements.push(fakerFunction);
-  });
+  for (const [key, schema] of Object.entries(plugin.schemas)) {
+    add(schema, names.models.get(key)!, 'response');
+    const writable = names.writable.get(key);
+    if (writable) add(schema, writable, 'request');
+  }
 
   if (plugin.config.runtimeInstancePath) {
     // import { faker } from runtimeInstancePath;

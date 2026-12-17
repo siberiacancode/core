@@ -1,22 +1,18 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
-import type { ApicraftOption } from '@/bin/schemas';
+import type { ApicraftOption } from '../../../schemas';
+import type { PreparedRequest } from '../../helpers/getRequestInfo';
 
-import { buildRequestParamsPath } from '@/bin/plugins/helpers';
+import { buildRequestParamsPath } from '../../helpers';
 
 interface GetOfetchRequestCallExpressionParams {
   groupBy: ApicraftOption['groupBy'];
-  request: IR.OperationObject;
-  requestInfo: GetRequestInfoResult;
+  request: PreparedRequest;
 }
 
 // instance(url, { method, body?, query?, headers?, ...config })
 export const getOfetchRequestCallExpression = ({
   request,
-  requestInfo,
   groupBy
 }: GetOfetchRequestCallExpressionParams) =>
   ts.factory.createCallExpression(
@@ -28,7 +24,7 @@ export const getOfetchRequestCallExpression = ({
       : ts.factory.createIdentifier('instance'),
     undefined,
     [
-      requestInfo.hasPathParam
+      request.info.hasPathParam
         ? buildRequestParamsPath(request.path)
         : ts.factory.createStringLiteral(request.path),
       ts.factory.createObjectLiteralExpression(
@@ -37,7 +33,7 @@ export const getOfetchRequestCallExpression = ({
             ts.factory.createIdentifier('method'),
             ts.factory.createStringLiteral(request.method.toUpperCase())
           ),
-          ...(request.body
+          ...(request.info.hasBody
             ? [
                 ts.factory.createShorthandPropertyAssignment(
                   ts.factory.createIdentifier('body'),
@@ -45,7 +41,7 @@ export const getOfetchRequestCallExpression = ({
                 )
               ]
             : []),
-          ...(request.parameters?.query
+          ...(request.info.hasQueryParam
             ? [
                 ts.factory.createShorthandPropertyAssignment(
                   ts.factory.createIdentifier('query'),
@@ -53,7 +49,7 @@ export const getOfetchRequestCallExpression = ({
                 )
               ]
             : []),
-          ...(request.parameters?.header
+          ...(request.info.hasHeaderParam
             ? [
                 ts.factory.createShorthandPropertyAssignment(
                   ts.factory.createIdentifier('headers'),

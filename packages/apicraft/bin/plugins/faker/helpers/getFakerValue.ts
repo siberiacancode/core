@@ -1,9 +1,12 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import ts from 'typescript';
 
+import type { OpenApiDocument } from '../../../engine/operations';
+import type { Direction, OpenApiSchema } from '../../helpers/schema';
+
+import { resolvePointer } from '../../../engine/operations';
+import { getLiteral } from '../../helpers/getLiteral';
+import { getProperties } from '../../helpers/schema';
 import { getFakerCall } from './getFakerCall';
-import { getFakerFunctionName } from './getFakerFunctionName';
 import { getFakerObjectPropName } from './getFakerObjectPropName';
 
 const matchName = (name: string, ...keywords: string[]) =>
@@ -67,56 +70,65 @@ const getFakerNumberValueByName = (name: string): ts.Expression => {
   return getFakerCall('number', 'int');
 };
 
-export const getFakerValue = (propName: string, schema: IR.SchemaObject): ts.Expression => {
-  // 📌 important:
-  // schema is generated as an array when using allOf/anyOf/oneOf or when nullable is true
-  // in such cases we use the first variant for fake value
-  schema = !schema.type && schema.items?.[0] ? schema.items[0] : schema;
-
+export const getFakerValue = (
+  document: OpenApiDocument,
+  direction: Direction,
+  propName: string,
+  schema: OpenApiSchema,
+  parents = new Set<OpenApiSchema>()
+): ts.Expression => {
+  const next = new Set(parents).add(schema);
+  const generate = (item: OpenApiSchema, key = propName) =>
+    getFakerValue(document, direction, key, item, next);
   if (schema.$ref) {
-    const refName = schema.$ref.split('/').pop()!;
-    return ts.factory.createCallExpression(
-      ts.factory.createIdentifier(getFakerFunctionName(refName)),
-      undefined,
-      []
-    );
+    const target = resolvePointer(document, schema.$ref) as OpenApiSchema;
+    if (parents.has(target)) {
+      // A required recursive property has no finite value unless it is nullable.
+      if ('nullable' in schema && schema.nullable) return ts.factory.createNull();
+      throw new Error(`Cannot generate a finite Faker value for ${schema.$ref}`);
+    }
+    return generate(target);
   }
 
-  if (schema.type === 'array') {
-    if (schema.items?.length) {
-      return ts.factory.createArrayLiteralExpression(
-        [getFakerValue(propName, schema.items[0])],
-        false
+  if ('const' in schema) return getLiteral(schema.const);
+  if (schema.enum?.length) return getLiteral(schema.enum[0]);
+  const variant = schema.oneOf?.[0] ?? schema.anyOf?.[0];
+  if (variant) return generate(variant);
+  const type = Array.isArray(schema.type)
+    ? schema.type.find((item) => item !== 'null')
+    : schema.type;
+  if (type === 'null') return ts.factory.createNull();
+  if (type === 'array') {
+    const item = schema.items;
+    if (
+      !item ||
+      item === true ||
+      (item.$ref && next.has(resolvePointer(document, item.$ref) as OpenApiSchema))
+    )
+      return ts.factory.createArrayLiteralExpression();
+    return ts.factory.createArrayLiteralExpression([generate(item)]);
+  }
+  if (schema.allOf?.length === 1 && !schema.properties) return generate(schema.allOf[0]);
+  if (type === 'object' || schema.properties || schema.allOf || schema.additionalProperties) {
+    const entries: ts.ObjectLiteralElementLike[] = [];
+    for (const item of schema.allOf ?? [])
+      entries.push(ts.factory.createSpreadAssignment(generate(item)));
+    for (const { key, property } of getProperties(document, schema, direction)) {
+      if (
+        property.$ref &&
+        !schema.required?.includes(key) &&
+        next.has(resolvePointer(document, property.$ref) as OpenApiSchema)
+      )
+        continue;
+      entries.push(
+        ts.factory.createPropertyAssignment(getFakerObjectPropName(key), generate(property, key))
       );
     }
-    return ts.factory.createArrayLiteralExpression([], false);
+    return ts.factory.createObjectLiteralExpression(entries, entries.length > 0);
   }
-
-  if (schema.type === 'object') {
-    if (schema.properties) {
-      return ts.factory.createObjectLiteralExpression(
-        Object.entries(schema.properties).map(([nestedPropName, nestedPropSchema]) =>
-          ts.factory.createPropertyAssignment(
-            getFakerObjectPropName(nestedPropName),
-            getFakerValue(nestedPropName, nestedPropSchema)
-          )
-        ),
-        true
-      );
-    }
-    return ts.factory.createObjectLiteralExpression([], false);
-  }
-
-  if (schema.type === 'enum' && schema.items?.length) {
-    const [firstItem] = schema.items;
-    if (firstItem.const !== undefined) {
-      const value = firstItem.const;
-      if (typeof value === 'string') return ts.factory.createStringLiteral(value);
-      if (typeof value === 'number') return ts.factory.createNumericLiteral(String(value));
-      if (typeof value === 'boolean')
-        return value ? ts.factory.createTrue() : ts.factory.createFalse();
-    }
-  }
+  if (type === 'boolean') return getFakerCall('datatype', 'boolean');
+  if (type === 'integer' || type === 'number') return getFakerNumberValueByName(propName);
+  if (type !== 'string') return getFakerCall('lorem', 'word');
 
   if (schema.format === 'date-time' || schema.format === 'date') {
     return ts.factory.createCallExpression(
@@ -129,14 +141,11 @@ export const getFakerValue = (propName: string, schema: IR.SchemaObject): ts.Exp
     );
   }
 
+  if (schema.format === 'binary')
+    return ts.factory.createNewExpression(ts.factory.createIdentifier('Blob'), undefined, []);
   if (schema.format === 'email') return getFakerCall('internet', 'email');
   if (schema.format === 'uri' || schema.format === 'url') return getFakerCall('internet', 'url');
   if (schema.format === 'uuid') return getFakerCall('string', 'uuid');
   if (schema.format === 'password') return getFakerCall('internet', 'password');
-  if (schema.type === 'boolean') return getFakerCall('datatype', 'boolean');
-  if (schema.type === 'integer' || schema.type === 'number')
-    return getFakerNumberValueByName(propName);
-  if (schema.type === 'string') return getFakerStringValueByName(propName);
-
-  return getFakerCall('lorem', 'word');
+  return getFakerStringValueByName(propName);
 };

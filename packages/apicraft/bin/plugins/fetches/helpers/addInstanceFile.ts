@@ -5,11 +5,8 @@ import type { FetchesPlugin } from '../types';
 
 import { getImportFetches } from './getImportFetches';
 
-export const addInstanceFile = (plugin: FetchesPlugin['Instance']) => {
-  const instanceFile = plugin.createFile({
-    id: 'fetchesInstance',
-    path: nodePath.normalize(`${plugin.output}/instance`)
-  });
+export const addInstanceFile = (plugin: FetchesPlugin) => {
+  const instanceFile = plugin.createFile(nodePath.normalize('instance'));
 
   // import fetches from '@siberiacancode/fetches';
   const importFetches = getImportFetches();

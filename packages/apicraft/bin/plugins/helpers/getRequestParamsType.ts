@@ -1,7 +1,6 @@
 import ts from 'typescript';
 
-import type { ApicraftInstanceName } from '@/bin/schemas';
-
+import type { ApicraftInstanceName } from '../../schemas';
 import type { GetRequestInfoResult } from './getRequestInfo';
 
 import { capitalize } from './capitalize';

@@ -1,20 +1,11 @@
-import type { IR } from '@hey-api/openapi-ts';
+import type { OperationEntry } from '../../../engine/operations';
+import type { ApicraftOption } from '../../../schemas';
 
-import type { ApicraftOption } from '@/bin/schemas';
-
-import { normalizeName } from '../normalizeName';
+import { lowercase } from '../lowercase';
+import { getOperationName } from '../operation';
 import { generatePathRequestName } from './generatePathRequestName';
 
-export const generateRequestName = (
-  request: IR.OperationObject,
-  nameBy: ApicraftOption['nameBy']
-) => {
-  if (nameBy === 'operationId' && request.operationId) {
-    return normalizeName(request.operationId);
-  }
-  if (nameBy === 'path') {
-    return generatePathRequestName(request.method, request.path);
-  }
-
-  throw new Error(`Unsupported nameBy option ${nameBy} for ${request.method} ${request.path}`);
-};
+export const generateRequestName = (request: OperationEntry, nameBy: ApicraftOption['nameBy']) =>
+  nameBy === 'path' || !request.operation.operationId
+    ? generatePathRequestName(request.method, request.path)
+    : lowercase(getOperationName(request));

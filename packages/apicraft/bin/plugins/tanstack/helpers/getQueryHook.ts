@@ -1,17 +1,15 @@
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers/';
-
-import { capitalize } from '@/bin/plugins/helpers/';
-
+import type { GetRequestInfoResult } from '../../helpers';
 import type { TanstackPlugin } from '../types';
 
+import { capitalize } from '../../helpers';
 import { getQueryKey } from './getQueryKey';
 
 interface GetQueryHookParams {
   hookName: string;
   optionsFunctionName: string;
-  plugin: TanstackPlugin['Instance'];
+  plugin: TanstackPlugin;
   requestErrorTypeName: string;
   requestInfo: GetRequestInfoResult;
   requestName: string;

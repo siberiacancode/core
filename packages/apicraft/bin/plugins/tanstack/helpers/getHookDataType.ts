@@ -5,7 +5,7 @@ import type { TanstackPlugin } from '../types';
 import { capitalize } from '../../helpers';
 
 interface GetHookDataTypeParams {
-  plugin: TanstackPlugin['Instance'];
+  plugin: TanstackPlugin;
   requestName: string;
 }
 

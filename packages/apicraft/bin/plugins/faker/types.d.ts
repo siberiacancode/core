@@ -1,11 +1,4 @@
-import type { DefinePlugin } from '@hey-api/openapi-ts';
+import type { PluginContext } from '../../engine/types';
+import type { RuntimeOptions } from '../../schemas';
 
-export interface FakerPluginConfig {
-  exportFromIndex: boolean;
-  generateOutput: string;
-  name: 'faker';
-  output?: string;
-  runtimeInstancePath?: string;
-}
-
-export type FakerPlugin = DefinePlugin<FakerPluginConfig>;
+export type FakerPlugin = PluginContext<RuntimeOptions>;

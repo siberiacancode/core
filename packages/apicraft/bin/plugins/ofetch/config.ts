@@ -1,18 +1,9 @@
-import { definePluginConfig } from '@hey-api/openapi-ts';
-
-import type { OFetchPlugin } from './types';
-
+import { definePluginConfig } from '../../engine/definePluginConfig';
 import { handler } from './plugin';
 
-export const defaultConfig: OFetchPlugin['Config'] = {
-  config: {
-    generateOutput: '',
-    exportFromIndex: true
-  },
-  dependencies: ['@hey-api/typescript'],
+const defaultConfig = {
   handler,
-  name: 'ofetch',
-  output: '.'
+  name: 'ofetch'
 };
 
 export const defineOfetchPlugin = definePluginConfig(defaultConfig);
