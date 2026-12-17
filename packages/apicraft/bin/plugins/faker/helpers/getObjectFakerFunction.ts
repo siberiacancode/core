@@ -1,74 +1,54 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import ts from 'typescript';
 
+import { getExportedConst } from '../../helpers/getExportedConst';
 import { getFakerFunctionName } from './getFakerFunctionName';
-import { getFakerObjectPropName } from './getFakerObjectPropName';
-import { getFakerValue } from './getFakerValue';
 
-interface GetPrimitiveFakerFunctionParams {
-  schema: IR.SchemaObject;
-  schemaName: string;
+interface GetObjectFakerFunctionParams {
+  nullable: boolean;
   typeName: string;
+  value: ts.Expression;
 }
 
-// export const createTypeName = (overrides?: Partial<TypeName>): TypeName => deepMerge<TypeName>({...}, overrides)
 export const getObjectFakerFunction = ({
-  schema,
-  schemaName,
-  typeName
-}: GetPrimitiveFakerFunctionParams) =>
-  ts.factory.createVariableStatement(
-    [ts.factory.createModifier(ts.SyntaxKind.ExportKeyword)],
-    ts.factory.createVariableDeclarationList(
+  value,
+  typeName,
+  nullable
+}: GetObjectFakerFunctionParams) => {
+  const factory = ts.factory;
+  const type = factory.createTypeReferenceNode(typeName);
+  const overrides = factory.createIdentifier('overrides');
+  const merge = factory.createCallExpression(
+    factory.createIdentifier('deepMerge'),
+    [nullable ? factory.createTypeReferenceNode('NonNullable', [type]) : type],
+    [value, overrides]
+  );
+  const body = nullable
+    ? factory.createConditionalExpression(
+        factory.createStrictEquality(overrides, factory.createNull()),
+        undefined,
+        factory.createNull(),
+        undefined,
+        merge
+      )
+    : merge;
+
+  return getExportedConst(
+    getFakerFunctionName(typeName),
+    factory.createArrowFunction(
+      undefined,
+      undefined,
       [
-        ts.factory.createVariableDeclaration(
-          ts.factory.createIdentifier(getFakerFunctionName(typeName)),
+        factory.createParameterDeclaration(
           undefined,
           undefined,
-          ts.factory.createArrowFunction(
-            undefined,
-            undefined,
-            [
-              ts.factory.createParameterDeclaration(
-                undefined,
-                undefined,
-                ts.factory.createIdentifier('overrides'),
-                ts.factory.createToken(ts.SyntaxKind.QuestionToken),
-                ts.factory.createTypeReferenceNode(ts.factory.createIdentifier('Partial'), [
-                  ts.factory.createTypeReferenceNode(
-                    ts.factory.createIdentifier(typeName),
-                    undefined
-                  )
-                ]),
-                undefined
-              )
-            ],
-            ts.factory.createTypeReferenceNode(ts.factory.createIdentifier(typeName), undefined),
-            ts.factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
-            ts.factory.createCallExpression(
-              ts.factory.createIdentifier('deepMerge'),
-              [
-                ts.factory.createTypeReferenceNode(ts.factory.createIdentifier(typeName), undefined)
-              ],
-              schema.properties
-                ? [
-                    ts.factory.createObjectLiteralExpression(
-                      Object.entries(schema.properties ?? {}).map(([propName, propSchema]) =>
-                        ts.factory.createPropertyAssignment(
-                          getFakerObjectPropName(propName),
-                          getFakerValue(propName, propSchema)
-                        )
-                      ),
-                      true
-                    ),
-                    ts.factory.createIdentifier('overrides')
-                  ]
-                : [getFakerValue(schemaName, schema)]
-            )
-          )
+          overrides,
+          factory.createToken(ts.SyntaxKind.QuestionToken),
+          factory.createTypeReferenceNode('Partial', [type])
         )
       ],
-      ts.NodeFlags.Const
+      type,
+      factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
+      body
     )
   );
+};

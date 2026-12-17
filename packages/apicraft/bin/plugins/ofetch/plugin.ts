@@ -1,21 +1,10 @@
-import { removeRequestsBaseUrl } from '@/bin/plugins/helpers';
-
-import type { OFetchPlugin } from './types';
-
+import { createGroupedHandler } from '../helpers';
 import { classHandler } from './class/plugin';
 import { composedHandler } from './composed/plugin';
 import { standaloneHandler } from './standalone/plugin';
 
-export const handler: OFetchPlugin['Handler'] = ({ plugin }) => {
-  if (plugin.config.baseUrl) removeRequestsBaseUrl(plugin, plugin.config.baseUrl);
-
-  if (plugin.config.groupBy === 'class') {
-    classHandler({ plugin });
-  }
-  if (plugin.config.groupBy === 'standalone') {
-    standaloneHandler({ plugin });
-  }
-  if (plugin.config.groupBy === 'paths' || plugin.config.groupBy === 'tags') {
-    composedHandler({ plugin });
-  }
-};
+export const handler = createGroupedHandler({
+  class: classHandler,
+  composed: composedHandler,
+  standalone: standaloneHandler
+});

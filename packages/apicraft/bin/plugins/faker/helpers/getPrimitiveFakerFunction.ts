@@ -1,22 +1,14 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import ts from 'typescript';
 
 import { getFakerFunctionName } from './getFakerFunctionName';
-import { getFakerValue } from './getFakerValue';
 
 interface GetPrimitiveFakerFunctionParams {
-  schema: IR.SchemaObject;
-  schemaName: string;
   typeName: string;
+  value: ts.Expression;
 }
 
 // export const createTypeName = (overrides?: TypeName): TypeName => overrides ?? faker
-export const getPrimitiveFakerFunction = ({
-  schema,
-  schemaName,
-  typeName
-}: GetPrimitiveFakerFunctionParams) =>
+export const getPrimitiveFakerFunction = ({ value, typeName }: GetPrimitiveFakerFunctionParams) =>
   ts.factory.createVariableStatement(
     [ts.factory.createModifier(ts.SyntaxKind.ExportKeyword)],
     ts.factory.createVariableDeclarationList(
@@ -46,12 +38,7 @@ export const getPrimitiveFakerFunction = ({
             ts.factory.createBinaryExpression(
               ts.factory.createIdentifier('overrides'),
               ts.factory.createToken(ts.SyntaxKind.QuestionQuestionToken),
-              schema.type === 'array'
-                ? ts.factory.createArrayLiteralExpression(
-                    [getFakerValue(schemaName, schema.items![0])],
-                    false
-                  )
-                : getFakerValue(schemaName, schema)
+              value
             )
           )
         )

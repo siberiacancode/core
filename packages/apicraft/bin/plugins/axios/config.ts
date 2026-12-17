@@ -1,18 +1,9 @@
-import { definePluginConfig } from '@hey-api/openapi-ts';
-
-import type { AxiosPlugin } from './types';
-
+import { definePluginConfig } from '../../engine/definePluginConfig';
 import { handler } from './plugin';
 
-export const defaultConfig: AxiosPlugin['Config'] = {
-  config: {
-    generateOutput: '',
-    exportFromIndex: true
-  },
-  dependencies: ['@hey-api/typescript'],
+const defaultConfig = {
   handler,
-  name: 'axios',
-  output: '.'
+  name: 'axios'
 };
 
 export const defineAxiosPlugin = definePluginConfig(defaultConfig);

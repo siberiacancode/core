@@ -5,11 +5,8 @@ import type { AxiosPlugin } from '../types';
 
 import { getImportAxios } from './getImportAxios';
 
-export const addInstanceFile = (plugin: AxiosPlugin['Instance']) => {
-  const instanceFile = plugin.createFile({
-    id: 'axiosInstance',
-    path: nodePath.normalize(`${plugin.output}/instance`)
-  });
+export const addInstanceFile = (plugin: AxiosPlugin) => {
+  const instanceFile = plugin.createFile(nodePath.normalize('instance'));
 
   // import axios from 'axios';
   const importAxios = getImportAxios();

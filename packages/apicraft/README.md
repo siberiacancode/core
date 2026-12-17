@@ -180,6 +180,20 @@ Uses `ofetch` for making requests:
 }
 ```
 
+When using `runtimeInstancePath` with ofetch, export the same typed instance as the generated client. This overload lets requests infer their response type even when the configuration accepts multiple response formats.
+
+```ts
+import type { $Fetch, FetchOptions, FetchRequest, ResponseType } from 'ofetch';
+
+import { ofetch } from 'ofetch';
+
+interface Instance extends $Fetch {
+  <T>(request: FetchRequest, options?: FetchOptions<ResponseType>): Promise<T>;
+}
+
+export const instance: Instance = ofetch.create({ baseURL: '/api' });
+```
+
 ## Plugins
 
 ### TypeScript

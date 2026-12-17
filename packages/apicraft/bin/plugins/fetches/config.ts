@@ -1,18 +1,9 @@
-import { definePluginConfig } from '@hey-api/openapi-ts';
-
-import type { FetchesPlugin } from './types';
-
+import { definePluginConfig } from '../../engine/definePluginConfig';
 import { handler } from './plugin';
 
-export const defaultConfig: FetchesPlugin['Config'] = {
-  config: {
-    generateOutput: '',
-    exportFromIndex: true
-  },
-  dependencies: ['@hey-api/typescript'],
+const defaultConfig = {
   handler,
-  name: 'fetches',
-  output: '.'
+  name: 'fetches'
 };
 
 export const defineFetchesPlugin = definePluginConfig(defaultConfig);

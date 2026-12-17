@@ -1,19 +1,9 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import nodePath from 'node:path';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
-
-import {
-  capitalize,
-  getImportInstance,
-  getImportRequest,
-  getImportTypes,
-  getRequestErrorTypeName
-} from '@/bin/plugins/helpers';
-
+import type { PreparedRequest } from '../../../helpers/getRequestInfo';
 import type { TanstackPlugin } from '../../types';
 
+import { capitalize, getImportInstance, getImportRequest, getImportTypes } from '../../../helpers';
 import {
   getHookDataType,
   getMutationHook,
@@ -24,27 +14,21 @@ import {
 const DEFAULT_REQUEST_ERROR_TYPE_NAME = 'DefaultError';
 
 interface GenerateMutationHookFileParams {
-  plugin: TanstackPlugin['Instance'];
-  request: IR.OperationObject;
+  plugin: TanstackPlugin;
+  request: PreparedRequest;
   requestFilePath: string;
-  requestInfo: GetRequestInfoResult;
-  requestName: string;
 }
 
 export const generateMutationHookFile = ({
   plugin,
   requestFilePath,
-  requestInfo,
-  requestName,
   request
 }: GenerateMutationHookFileParams) => {
+  const { requestName, info: requestInfo } = request;
   const hookName = `use${capitalize(requestName)}Mutation`;
   const hookFilePath = `${nodePath.dirname(requestFilePath).replace('requests', 'hooks')}/${hookName}`;
   const hookFolderPath = nodePath.dirname(`${plugin.config.generateOutput}/${hookFilePath}`);
-  const hookFile = plugin.createFile({
-    id: hookName,
-    path: hookFilePath
-  });
+  const hookFile = plugin.createFile(hookFilePath);
 
   // import type { UseMutationOptions, DefaultError } from '@tanstack/react-query';
   hookFile.add(
@@ -59,7 +43,7 @@ export const generateMutationHookFile = ({
 
   let requestErrorTypeName = DEFAULT_REQUEST_ERROR_TYPE_NAME;
   if (requestInfo.hasErrorResponse) {
-    requestErrorTypeName = getRequestErrorTypeName(request.id);
+    requestErrorTypeName = request.types.error ?? 'never';
     // import type { RequestNameError } from 'generated/types.gen';
     hookFile.add(
       getImportTypes({
@@ -74,7 +58,7 @@ export const generateMutationHookFile = ({
     // import { instance } from '../../instance.gen';
     hookFile.add(
       getImportInstance({
-        output: plugin.output,
+        output: '.',
         folderPath: hookFolderPath,
         generateOutput: plugin.config.generateOutput
       })
@@ -98,5 +82,7 @@ export const generateMutationHookFile = ({
   // const requestNameMutationKey = "requestNameMutationKey";
   // type RequestNameMutationVariables = Parameters<typeof requestName>[0];
   // const useRequestNameMutation = <TError = ..., TContext = unknown>(settings) => useMutation({...})
-  hookFile.add(...getMutationHook({ hookName, plugin, requestErrorTypeName, requestName }));
+  getMutationHook({ hookName, plugin, requestErrorTypeName, requestName }).forEach((statement) =>
+    hookFile.add(statement)
+  );
 };

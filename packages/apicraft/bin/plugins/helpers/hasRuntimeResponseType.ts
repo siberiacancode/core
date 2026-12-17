@@ -7,9 +7,9 @@ export const hasRuntimeResponseType = (runtimeInstancePath: string): boolean => 
       ? runtimeInstancePath
       : `${runtimeInstancePath}.ts`;
 
-  const program = ts.createProgram([filePath], {});
-  const sourceFile = program.getSourceFile(filePath);
-  if (!sourceFile) return false;
+  const text = ts.sys.readFile(filePath);
+  if (!text) return false;
+  const sourceFile = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest);
 
   let found = false;
 

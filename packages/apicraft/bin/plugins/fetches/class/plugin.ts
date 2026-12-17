@@ -1,22 +1,18 @@
 import nodePath from 'node:path';
 import ts from 'typescript';
 
+import type { FetchesPlugin } from '../types';
+
 import {
   capitalize,
-  generateRequestName,
   getApicraftTypeImport,
   getImportRuntimeInstance,
   getImportRuntimeResponseType,
   getImportTypes,
-  getRequestErrorTypeName,
-  getRequestInfo,
   getRequestParamsType,
   getRequestReturnType,
   hasRuntimeResponseType
-} from '@/bin/plugins/helpers';
-
-import type { FetchesPlugin } from '../types';
-
+} from '../../helpers';
 import {
   getFetchesRequestCallExpression,
   getFetchesRequestParameterDeclaration,
@@ -25,13 +21,10 @@ import {
 
 const CLASS_NAME = 'ApiInstance';
 
-export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
-  const classFilePath = nodePath.normalize(`${plugin.output}/instance`);
+export const classHandler: (plugin: FetchesPlugin) => void = (plugin) => {
+  const classFilePath = nodePath.normalize('instance');
   const classFolderPath = nodePath.dirname(`${plugin.config.generateOutput}/${classFilePath}`);
-  const classFile = plugin.createFile({
-    id: 'fetchesInstance',
-    path: classFilePath
-  });
+  const classFile = plugin.createFile(classFilePath);
 
   const typeImportNames = new Set<string>();
   const typeStatements: ts.Statement[] = [];
@@ -40,17 +33,16 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
     !!plugin.config.runtimeInstancePath &&
     hasRuntimeResponseType(plugin.config.runtimeInstancePath);
 
-  plugin.forEach('operation', (event) => {
-    const request = event.operation;
-    const requestName = generateRequestName(request, plugin.config.nameBy);
-    const requestInfo = getRequestInfo(request);
+  plugin.requests.forEach((request) => {
+    const requestName = request.requestName;
+    const requestInfo = request.info;
 
-    const requestDataTypeName = `${capitalize(request.id)}Data`;
+    const requestDataTypeName = request.types.data;
     typeImportNames.add(requestDataTypeName);
 
-    const requestResponseTypeName = `${capitalize(request.id)}Response`;
+    const requestResponseTypeName = request.types.response ?? 'never';
     if (requestInfo.hasSuccessResponse) typeImportNames.add(requestResponseTypeName);
-    const requestErrorTypeName = getRequestErrorTypeName(request.id);
+    const requestErrorTypeName = request.types.error ?? 'never';
     if (requestInfo.hasErrorResponse) typeImportNames.add(requestErrorTypeName);
 
     const requestParamsTypeName = `${capitalize(requestName)}RequestParams`;
@@ -74,7 +66,6 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
 
     // ({ path, body, query, config }: RequestParams)
     const requestParameter = getFetchesRequestParameterDeclaration({
-      request,
       requestInfo,
       requestParamsTypeName
     });
@@ -85,7 +76,6 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
           // this.instance.call(method, url, { body?, query?, ...config })
           getFetchesRequestCallExpression({
             request,
-            requestInfo,
             groupBy: plugin.config.groupBy
           })
         )

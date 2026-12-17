@@ -1,19 +1,9 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import nodePath from 'node:path';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
-
-import {
-  capitalize,
-  getImportInstance,
-  getImportRequest,
-  getImportTypes,
-  getRequestErrorTypeName
-} from '@/bin/plugins/helpers';
-
+import type { PreparedRequest } from '../../../helpers/getRequestInfo';
 import type { TanstackPlugin } from '../../types';
 
+import { capitalize, getImportInstance, getImportRequest, getImportTypes } from '../../../helpers';
 import {
   getHookDataType,
   getSuspenseQueryHook,
@@ -24,27 +14,21 @@ import {
 const DEFAULT_REQUEST_ERROR_TYPE_NAME = 'DefaultError';
 
 interface GenerateSuspenseQueryHookParams {
-  plugin: TanstackPlugin['Instance'];
-  request: IR.OperationObject;
+  plugin: TanstackPlugin;
+  request: PreparedRequest;
   requestFilePath: string;
-  requestInfo: GetRequestInfoResult;
-  requestName: string;
 }
 
 export const generateSuspenseQueryHookFile = ({
   plugin,
   requestFilePath,
-  requestInfo,
-  requestName,
   request
 }: GenerateSuspenseQueryHookParams) => {
+  const { requestName, info: requestInfo } = request;
   const hookName = `use${capitalize(requestName)}SuspenseQuery`;
   const hookFilePath = `${nodePath.dirname(requestFilePath).replace('requests', 'hooks')}/${hookName}`;
   const hookFolderPath = nodePath.dirname(`${plugin.config.generateOutput}/${hookFilePath}`);
-  const hookFile = plugin.createFile({
-    id: hookName,
-    path: hookFilePath
-  });
+  const hookFile = plugin.createFile(hookFilePath);
 
   // import type { UseSuspenseQueryOptions, DefaultError } from '@tanstack/react-query';
   hookFile.add(
@@ -59,7 +43,7 @@ export const generateSuspenseQueryHookFile = ({
 
   let requestErrorTypeName = DEFAULT_REQUEST_ERROR_TYPE_NAME;
   if (requestInfo.hasErrorResponse) {
-    requestErrorTypeName = getRequestErrorTypeName(request.id);
+    requestErrorTypeName = request.types.error ?? 'never';
     // import type { RequestNameError } from 'generated/types.gen';
     hookFile.add(
       getImportTypes({
@@ -74,7 +58,7 @@ export const generateSuspenseQueryHookFile = ({
     // import { instance } from '../../instance.gen';
     hookFile.add(
       getImportInstance({
-        output: plugin.output,
+        output: '.',
         folderPath: hookFolderPath,
         generateOutput: plugin.config.generateOutput
       })
@@ -98,14 +82,12 @@ export const generateSuspenseQueryHookFile = ({
   // const requestNameSuspenseQueryKey = "requestNameSuspenseQueryKey";
   // const requestNameSuspenseQueryOptions = <TData = RequestNameHookData, TError = ...>(settings) => queryOptions({...})
   // const useRequestNameSuspenseQuery = <TData = RequestNameHookData, TError = ...>(...args) => useSuspenseQuery(...)
-  hookFile.add(
-    ...getSuspenseQueryHook({
-      hookName,
-      optionsFunctionName: `${requestName}SuspenseQueryOptions`,
-      plugin,
-      requestErrorTypeName,
-      requestInfo,
-      requestName
-    })
-  );
+  getSuspenseQueryHook({
+    hookName,
+    optionsFunctionName: `${requestName}SuspenseQueryOptions`,
+    plugin,
+    requestErrorTypeName,
+    requestInfo,
+    requestName
+  }).forEach((statement) => hookFile.add(statement));
 };

@@ -1,22 +1,18 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
-import type { ApicraftOption } from '@/bin/schemas';
+import type { ApicraftOption } from '../../../schemas';
+import type { PreparedRequest } from '../../helpers/getRequestInfo';
 
-import { buildRequestParamsPath } from '@/bin/plugins/helpers';
+import { buildRequestParamsPath } from '../../helpers';
 
 interface GetFetchesRequestCallExpressionParams {
   groupBy: ApicraftOption['groupBy'];
-  request: IR.OperationObject;
-  requestInfo: GetRequestInfoResult;
+  request: PreparedRequest;
 }
 
 // instance.call(method, url, { body?, query?, headers?, ...config })
 export const getFetchesRequestCallExpression = ({
   request,
-  requestInfo,
   groupBy
 }: GetFetchesRequestCallExpressionParams) =>
   ts.factory.createCallExpression(
@@ -35,12 +31,12 @@ export const getFetchesRequestCallExpression = ({
     undefined,
     [
       ts.factory.createStringLiteral(request.method.toUpperCase()),
-      requestInfo.hasPathParam
+      request.info.hasPathParam
         ? buildRequestParamsPath(request.path)
         : ts.factory.createStringLiteral(request.path),
       ts.factory.createObjectLiteralExpression(
         [
-          ...(request.body
+          ...(request.info.hasBody
             ? [
                 ts.factory.createShorthandPropertyAssignment(
                   ts.factory.createIdentifier('body'),
@@ -48,7 +44,7 @@ export const getFetchesRequestCallExpression = ({
                 )
               ]
             : []),
-          ...(request.parameters?.query
+          ...(request.info.hasQueryParam
             ? [
                 ts.factory.createShorthandPropertyAssignment(
                   ts.factory.createIdentifier('query'),
@@ -56,7 +52,7 @@ export const getFetchesRequestCallExpression = ({
                 )
               ]
             : []),
-          ...(request.parameters?.header
+          ...(request.info.hasHeaderParam
             ? [
                 ts.factory.createShorthandPropertyAssignment(
                   ts.factory.createIdentifier('headers'),

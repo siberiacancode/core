@@ -6,10 +6,11 @@ export const buildRequestParamsPath = (path: string) => {
   const spans: ts.TemplateSpan[] = [];
 
   for (let i = 1; i < parts.length; i += 2) {
-    const accessExpression = ts.factory.createPropertyAccessExpression(
-      ts.factory.createIdentifier('path'),
-      parts[i]
-    );
+    const params = ts.factory.createIdentifier('path');
+    const key = parts[i];
+    const accessExpression = /^[a-z_$][\w$]*$/i.test(key)
+      ? ts.factory.createPropertyAccessExpression(params, key)
+      : ts.factory.createElementAccessExpression(params, ts.factory.createStringLiteral(key));
 
     const isLastParam = i + 2 >= parts.length;
     const literal = isLastParam

@@ -1,12 +1,12 @@
 import ts from 'typescript';
 
-import { capitalize } from '@/bin/plugins/helpers/';
-
 import type { TanstackPlugin } from '../types';
+
+import { capitalize } from '../../helpers';
 
 interface GetMutationHookParams {
   hookName: string;
-  plugin: TanstackPlugin['Instance'];
+  plugin: TanstackPlugin;
   requestErrorTypeName: string;
   requestName: string;
 }

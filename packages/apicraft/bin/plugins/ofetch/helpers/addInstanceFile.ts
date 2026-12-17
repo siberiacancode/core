@@ -7,11 +7,8 @@ import { getImportOfetch } from './getImportOfetch';
 import { getImportOfetchTypes } from './getImportOfetchTypes';
 import { getOfetchInstanceType } from './getOfetchInstanceType';
 
-export const addInstanceFile = (plugin: OFetchPlugin['Instance']) => {
-  const instanceFile = plugin.createFile({
-    id: 'ofetchInstance',
-    path: nodePath.normalize(`${plugin.output}/instance`)
-  });
+export const addInstanceFile = (plugin: OFetchPlugin) => {
+  const instanceFile = plugin.createFile(nodePath.normalize('instance'));
 
   // import { ofetch } from 'ofetch';
   const importOfetch = getImportOfetch();

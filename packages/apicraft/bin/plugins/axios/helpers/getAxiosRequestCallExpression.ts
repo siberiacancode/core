@@ -1,22 +1,18 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
-import type { ApicraftOption } from '@/bin/schemas';
+import type { ApicraftOption } from '../../../schemas';
+import type { PreparedRequest } from '../../helpers/getRequestInfo';
 
-import { buildRequestParamsPath } from '@/bin/plugins/helpers';
+import { buildRequestParamsPath } from '../../helpers';
 
 interface GetAxiosRequestCallExpressionParams {
   groupBy: ApicraftOption['groupBy'];
-  request: IR.OperationObject;
-  requestInfo: GetRequestInfoResult;
+  request: PreparedRequest;
 }
 
 // instance.request({ method, url, data, params, headers })
 export const getAxiosRequestCallExpression = ({
   request,
-  requestInfo,
   groupBy
 }: GetAxiosRequestCallExpressionParams) =>
   ts.factory.createCallExpression(
@@ -42,11 +38,11 @@ export const getAxiosRequestCallExpression = ({
           ),
           ts.factory.createPropertyAssignment(
             ts.factory.createIdentifier('url'),
-            requestInfo.hasPathParam
+            request.info.hasPathParam
               ? buildRequestParamsPath(request.path)
               : ts.factory.createStringLiteral(request.path)
           ),
-          ...(request.body
+          ...(request.info.hasBody
             ? [
                 ts.factory.createPropertyAssignment(
                   ts.factory.createIdentifier('data'),
@@ -54,7 +50,7 @@ export const getAxiosRequestCallExpression = ({
                 )
               ]
             : []),
-          ...(request.parameters?.query
+          ...(request.info.hasQueryParam
             ? [
                 ts.factory.createPropertyAssignment(
                   ts.factory.createIdentifier('params'),
@@ -62,7 +58,7 @@ export const getAxiosRequestCallExpression = ({
                 )
               ]
             : []),
-          ...(request.parameters?.header
+          ...(request.info.hasHeaderParam
             ? [
                 ts.factory.createPropertyAssignment(
                   ts.factory.createIdentifier('headers'),

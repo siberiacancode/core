@@ -1,19 +1,9 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import nodePath from 'node:path';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
-
-import {
-  capitalize,
-  getImportInstance,
-  getImportRequest,
-  getImportTypes,
-  getRequestErrorTypeName
-} from '@/bin/plugins/helpers';
-
+import type { PreparedRequest } from '../../../helpers/getRequestInfo';
 import type { TanstackPlugin } from '../../types';
 
+import { capitalize, getImportInstance, getImportRequest, getImportTypes } from '../../../helpers';
 import { DEFAULT_REQUEST_ERROR_TYPE_NAME } from '../../constants';
 import {
   getHookDataType,
@@ -23,27 +13,21 @@ import {
 } from '../../helpers';
 
 interface GenerateQueryHookParams {
-  plugin: TanstackPlugin['Instance'];
-  request: IR.OperationObject;
+  plugin: TanstackPlugin;
+  request: PreparedRequest;
   requestFilePath: string;
-  requestInfo: GetRequestInfoResult;
-  requestName: string;
 }
 
 export const generateQueryHookFile = ({
   plugin,
   requestFilePath,
-  requestInfo,
-  requestName,
   request
 }: GenerateQueryHookParams) => {
+  const { requestName, info: requestInfo } = request;
   const hookName = `use${capitalize(requestName)}Query`;
   const hookFilePath = `${nodePath.dirname(requestFilePath).replace('requests', 'hooks')}/${hookName}`;
   const hookFolderPath = nodePath.dirname(`${plugin.config.generateOutput}/${hookFilePath}`);
-  const hookFile = plugin.createFile({
-    id: hookName,
-    path: hookFilePath
-  });
+  const hookFile = plugin.createFile(hookFilePath);
 
   // import type { UseQueryOptions, DefaultError } from '@tanstack/react-query';
   hookFile.add(
@@ -58,7 +42,7 @@ export const generateQueryHookFile = ({
 
   let requestErrorTypeName = DEFAULT_REQUEST_ERROR_TYPE_NAME;
   if (requestInfo.hasErrorResponse) {
-    requestErrorTypeName = getRequestErrorTypeName(request.id);
+    requestErrorTypeName = request.types.error ?? 'never';
     // import type { RequestNameError } from 'generated/types.gen';
     hookFile.add(
       getImportTypes({
@@ -73,7 +57,7 @@ export const generateQueryHookFile = ({
     // import { instance } from '../../instance.gen';
     hookFile.add(
       getImportInstance({
-        output: plugin.output,
+        output: '.',
         folderPath: hookFolderPath,
         generateOutput: plugin.config.generateOutput
       })
@@ -97,14 +81,12 @@ export const generateQueryHookFile = ({
   // const requestNameQueryKey = "requestNameQueryKey";
   // const requestNameQueryOptions = <TData = RequestNameHookData, TError = ...>(settings) => queryOptions({...})
   // const useRequestNameQuery = <TData = RequestNameHookData, TError = ...>(...args) => useQuery(...)
-  hookFile.add(
-    ...getQueryHook({
-      hookName,
-      optionsFunctionName: `${requestName}QueryOptions`,
-      plugin,
-      requestErrorTypeName,
-      requestInfo,
-      requestName
-    })
-  );
+  getQueryHook({
+    hookName,
+    optionsFunctionName: `${requestName}QueryOptions`,
+    plugin,
+    requestErrorTypeName,
+    requestInfo,
+    requestName
+  }).forEach((statement) => hookFile.add(statement));
 };
