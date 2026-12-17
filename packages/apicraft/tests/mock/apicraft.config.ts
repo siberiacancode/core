@@ -1,7 +1,6 @@
-import type { ApicraftOption } from '@/bin/schemas';
+import type { ApicraftOption } from '@siberiacancode/apicraft';
 
-// eslint-disable-next-line antfu/no-import-dist
-import { apicraft } from '../../dist/esm/index.mjs';
+import { defineConfig } from '@siberiacancode/apicraft';
 
 export const options: ApicraftOption[] = [];
 for (const instance of ['axios', 'fetches', 'ofetch'] as const) {
@@ -32,4 +31,4 @@ options.push({
   plugins: [{ name: 'faker', runtimeInstancePath: './faker-instance' }]
 });
 
-export default apicraft(options);
+export default defineConfig(options);

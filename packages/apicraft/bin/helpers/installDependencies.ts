@@ -23,7 +23,7 @@ export const installDependencies = async (dependencies: Dependency[]) => {
   const confirmed = await prompts.confirm({
     message: `Additional dependencies are required: ${requiredDependencies.join(', ')}. Do you want to install them?`
   });
-  if (!confirmed) return;
+  if (confirmed !== true) return;
 
   const spinner = prompts.spinner();
   spinner.start('Installing required dependencies');

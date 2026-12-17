@@ -13,9 +13,9 @@ npm install @siberiacancode/apicraft
 Create `apicraft.config.ts`:
 
 ```typescript
-import { apicraft } from '@siberiacancode/apicraft';
+import { defineConfig } from '@siberiacancode/apicraft';
 
-export default apicraft([
+export default defineConfig([
   {
     input: 'api.yaml',
     output: 'generated/api',
@@ -31,6 +31,22 @@ Then use:
 ```bash
 npx apicraft generate
 ```
+
+## Migrating from the previous release
+
+ApiCraft runs on Node.js 22.13 or later. Replace `export default apicraft([...])` in your config with `export default defineConfig([...])`. Importing the config has no side effects. Calling `apicraft` now generates files. The CLI alone offers to install missing dependencies.
+
+```ts
+import { apicraft, parseOpenApi } from '@siberiacancode/apicraft';
+
+import config from './apicraft.config';
+
+const document = await parseOpenApi('./api.yaml');
+console.info(document.info?.title);
+await apicraft(config);
+```
+
+`parseOpenApi` validates one OpenAPI 3.0 or 3.1 document and bundles its references using Redocly. It returns an `Oas3Definition | Oas3_1Definition` without writing output. Replace Hey API's `parser` settings with `filters` and plugin options. Remove third-party plugins and use the built-in plugin names.
 
 ## CLI
 
@@ -50,36 +66,36 @@ Apicraft consumes an array of options exported from `apicraft.config.ts`.
 
 ### `input`
 
-`input` accepts either a direct path/object value or an async/sync function that returns that value.
-This is useful when the OpenAPI source needs to be resolved dynamically before generation starts.
+Each configuration generates an independent client. Within one configuration, combine YAML or JSON files, URLs, document objects, `Response` objects and functions returning one or more sources. Functions may be synchronous or asynchronous. References resolve relative to their own source. Identical models with the same name are shared. Conflicting definitions, routes or operation IDs stop generation and identify both sources.
 
 ```ts
-import { apicraft } from '@siberiacancode/apicraft';
+import { defineConfig } from '@siberiacancode/apicraft';
 
-export default apicraft([
+export default defineConfig([
   {
-    input: async () => {
-      const schema = await getSchema();
-
-      return schema;
-    },
-    // input: 'api.yaml',
-    // input: 'http://api.example.com/api.yaml',
-    // input: {
-    //   version: '3.0.0',
-    //   paths: {
-    //     '/api/users': {
-    //       get: {
-    //         operationId: 'getUser'
-    //       }
-    //     }
-    //   }
-    // },
-    output: 'generated/api',
-    instance: 'fetches'
+    input: ['./users.yaml', () => fetch('https://example.org/orders.json')],
+    output: './generated/backend',
+    filters: {
+      include: [
+        { paths: ['/api/users/**'], methods: ['GET'] },
+        { tags: ['orders'], operationIds: [/^list/] }
+      ],
+      exclude: { deprecated: true },
+      schemas: ['Shared*']
+    }
   }
 ]);
 ```
+
+### `filters`
+
+Rules use the original paths before `baseUrl` is applied. All conditions in one rule must match. Any rule in an array can match. Exclusions take priority. For paths, tags and operation IDs use exact strings, regular expressions or wildcards. A single `*` stays within one path segment, while `**` crosses slashes.
+
+Without filters all models are kept. With operation filters, the client includes every model referenced by selected operations, including indirect and recursive dependencies. Set `schemas` to an array of original model name patterns to include extra models, `'all'` to include every model or `'used'` to keep only dependencies.
+
+### `output`
+
+Use a directory path or `{ path: './generated', clean: true, indexFile: false }`. The index is enabled by default. Cleaning is opt-in and removes only files carrying ApiCraft's generated header. On macOS and Windows use native paths for output directories. Generated module imports use forward slashes.
 
 ### `baseUrl`
 
@@ -87,9 +103,9 @@ export default apicraft([
 client. This is particularly useful when a reverse-proxy rewrites the upstream path.
 
 ```ts
-import { apicraft } from '@siberiacancode/apicraft';
+import { defineConfig } from '@siberiacancode/apicraft';
 
-export default apicraft([
+export default defineConfig([
   {
     input: 'api.yaml',
     output: 'generated/api',
@@ -105,7 +121,7 @@ Set the `instance` option to an object to keep using an HTTP client you already 
 while still benefiting from generated request helpers. The `runtimeInstancePath` is an import that apicraft will use instead of creating a new instance.
 
 ```ts
-export default apicraft([
+export default defineConfig([
   {
     input: 'api.yaml',
     output: 'generated/api',
@@ -195,7 +211,7 @@ Generate faker functions for your API schemas:
 Set the plugin option to an object to specify `runtimeInstancePath`. This path provides a custom import that Apicraft will use instead of the default Faker.js instance.
 
 ```ts
-export default apicraft([
+export default defineConfig([
   {
     input: 'api.yaml',
     output: 'generated/api',
