@@ -52,7 +52,8 @@ const preserveSchemaSiblings = (definition: Oas3_1Definition) => {
 };
 
 export const loadOpenApi = async (
-  source: InputSource
+  source: InputSource,
+  trackFile?: (file: string) => void
 ): Promise<Oas3_1Definition | Oas3Definition> => {
   const config = await createConfig({
     rules: {
@@ -64,7 +65,15 @@ export const loadOpenApi = async (
       'spec-no-invalid-parameter-combinations': 'error'
     }
   });
-  const resolver = new BaseResolver(config.resolve);
+  // Register before reading, so creating a missing root or nested reference also retries.
+  class InputResolver extends BaseResolver {
+    override loadExternalRef(ref: string) {
+      if (path.isAbsolute(ref)) trackFile?.(ref);
+      else if (ref.startsWith('file:')) trackFile?.(fileURLToPath(ref));
+      return super.loadExternalRef(ref);
+    }
+  }
+  const resolver = new InputResolver(config.resolve);
   const fallbackPath = path.resolve('openapi.json');
   if ((typeof source === 'string' || source instanceof URL) && HTTP_URL.test(String(source))) {
     const url = new URL(source);
@@ -114,3 +123,5 @@ export const loadOpenApi = async (
     throw new Error(`${document.source.absoluteRef}: ${message}`, { cause });
   }
 };
+
+export const parseOpenApi = (source: InputSource) => loadOpenApi(source);

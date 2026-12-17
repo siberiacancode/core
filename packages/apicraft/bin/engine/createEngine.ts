@@ -8,10 +8,10 @@ import { renderOutput } from './renderOutput';
 import { writeOutput } from './writeOutput';
 
 export const createEngine = (resolvePlugins: ResolvePlugins) => ({
-  async generate(config: ApicraftConfig) {
+  async generate(config: ApicraftConfig, trackFile?: (file: string) => void) {
     const outputs = [];
     for (const option of apicraftConfigSchema.parse(config)) {
-      const document = await loadInputs(option.input);
+      const document = await loadInputs(option.input, trackFile);
       const selection = filterDocument(document, option.filters);
       outputs.push(renderOutput(selection, option, resolvePlugins(option)));
     }
