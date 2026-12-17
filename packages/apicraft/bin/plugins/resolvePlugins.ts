@@ -1,9 +1,10 @@
-import type { ClientPlugin, ResolvePlugins } from '../engine/types';
-import type { ApicraftOption } from '../schemas';
+import type { ResolvePlugins } from '../engine/types';
 
-type PluginFactory = (option: ApicraftOption) => ClientPlugin | undefined;
+import { defineTypeScriptPlugin } from './typescript';
 
-const registry: PluginFactory[] = [];
-
-export const resolvePlugins: ResolvePlugins = (option) =>
-  registry.map((create) => create(option)).filter((plugin) => plugin !== undefined);
+export const resolvePlugins: ResolvePlugins = ({ plugins }) => {
+  const options = plugins?.find(
+    (plugin) => typeof plugin === 'object' && plugin.name === 'typescript'
+  );
+  return [defineTypeScriptPlugin(options ?? {})];
+};

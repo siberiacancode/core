@@ -182,6 +182,32 @@ Uses `ofetch` for making requests:
 
 ## Plugins
 
+### TypeScript
+
+Each client includes one `types.gen.ts` file by default. Import types from the output directory or directly from this file. To override defaults, add one `typescript` entry to `plugins`.
+
+```ts
+import { defineConfig } from '@siberiacancode/apicraft';
+
+export default defineConfig([
+  {
+    input: './api.yaml',
+    output: './generated',
+    plugins: [{ name: 'typescript', declaration: 'interface', jsdoc: true }]
+  }
+]);
+```
+
+| Option            | Default     | Effect                                                        |
+| ----------------- | ----------- | ------------------------------------------------------------- |
+| `declaration`     | `'type'`    | Use `'interface'` for named object types.                     |
+| `arrayType`       | `'generic'` | Use `'array'` for `T[]` instead of `Array<T>`.                |
+| `enums`           | `'union'`   | Use `'const'` to export a constant object and its value type. |
+| `jsdoc`           | `false`     | Include descriptions and deprecation annotations.             |
+| `exportFromIndex` | `true`      | Re-export the types from `index.ts`.                          |
+
+For a model with read-only or write-only fields, responses use the model name and requests use a separate writable type, such as `UserWritable`. The same rule applies to nested models.
+
 ### TanStack Query Plugin
 
 Generate React Query query, mutations and options for your API requests:
