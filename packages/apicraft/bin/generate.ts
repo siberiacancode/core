@@ -15,7 +15,7 @@ const getDependencies = (options: ApicraftConfig) => {
     for (const plugin of plugins ?? []) {
       const pluginName = typeof plugin === 'string' ? plugin : plugin.name;
       if (pluginName === 'faker') dependencies.add('@faker-js/faker');
-      if (pluginName === 'zod') dependencies.add('zod');
+      if (pluginName === 'zod' || pluginName === 'valibot') dependencies.add(pluginName);
       if (pluginName === 'tanstack') dependencies.add('@tanstack/react-query');
     }
   }

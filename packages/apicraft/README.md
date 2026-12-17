@@ -288,6 +288,49 @@ For example, `names: { models: '{prefix}{name}Model', requests: '{prefix}{name}{
 
 With `groupBy: 'standalone'` or `'class'`, import schemas from `zod.gen.ts`. With `'tags'` or `'paths'`, shared models live in `zod/models.gen.ts` and each operation has its own file under `zod/`. For example, with `baseUrl: '/api'`, the path `/api/users/{username}` produces `zod/users/{username}/get.gen.ts` in path grouping.
 
+### Valibot
+
+Install `valibot@^1.4.2` and set `plugins: ['valibot']`. The generated files import only Valibot for validation. No HTTP instance is needed.
+
+```ts
+import * as v from 'valibot';
+
+import { vGetUserByNameData, vGetUserByNameResponse } from './generated';
+
+const request = v.parse(vGetUserByNameData, { path: { username: 'alex' } });
+const response = await fetch(`/api/users/${encodeURIComponent(request.path.username)}`);
+const result = v.safeParse(vGetUserByNameResponse, await response.json());
+```
+
+Valibot supports the [same options as Zod](#zod) with the default prefix `v`. The `standalone` and `class` modes generate `valibot.gen.ts`. The `tags` and `paths` modes share `valibot/models.gen.ts` across operation files in `valibot/`.
+
+Both plugins can run together. Their options apply independently.
+
+```ts
+import { defineConfig } from '@siberiacancode/apicraft';
+
+export default defineConfig([
+  {
+    input: './api.yaml',
+    output: './generated',
+    plugins: [
+      'zod',
+      {
+        name: 'valibot',
+        requestParts: ['body'],
+        errorStatuses: true,
+        metadata: true,
+        types: true
+      }
+    ]
+  }
+]);
+```
+
+With this configuration, use `v.parse(vCreateUserRecordBody, draft)` to check a form and `v.safeParse(vCreateUserRecordError422, data)` to check a specific error. Read descriptions with `v.getMetadata(vGetUserByNameResponse).description` or `v.getDescription(vGetUserByNameResponse)`. The inferred types `VNewUserInput` and `VNewUserOutput` use `v.InferInput` and `v.InferOutput` respectively.
+
+Names exported by both validators through `index.ts` must be distinct, including inferred types. You can share a prefix if your templates produce distinct names. To keep identical names, set `exportFromIndex: false` on one plugin and import its schemas directly from the generated files.
+
 ### TanStack Query Plugin
 
 Generate React Query query, mutations and options for your API requests:

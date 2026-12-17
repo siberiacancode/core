@@ -82,6 +82,37 @@ export const validatorSpec = {
         required: ['message']
       },
       Extra: { type: 'object', additionalProperties: true },
+      Amount: { type: 'number', multipleOf: 0.1 },
+      Day: { type: 'string', format: 'date' },
+      Timestamp: { type: 'string', format: 'date-time' },
+      Dictionary: { type: 'object', additionalProperties: { type: 'string' } },
+      Mixed: { oneOf: [{ type: 'object' }, { type: 'array', items: { type: 'number' } }] },
+      Overlapping: {
+        allOf: [
+          {
+            type: 'object',
+            properties: { id: { type: 'string', minLength: 2 }, name: { type: 'string' } },
+            required: ['id', 'name']
+          },
+          {
+            type: 'object',
+            properties: { id: { type: 'string', maxLength: 4 }, value: { type: 'number' } },
+            required: ['id', 'value']
+          }
+        ]
+      },
+      Combined: {
+        allOf: [
+          ref('Optional'),
+          { type: 'object', properties: { title: { type: 'string' } }, required: ['title'] }
+        ]
+      },
+      Closed: {
+        allOf: [
+          ref('Problem'),
+          { type: 'object', properties: { title: { type: 'string' } }, required: ['title'] }
+        ]
+      },
       Exactly: { oneOf: choices },
       Either: { anyOf: choices },
       Both: { allOf: choices },
