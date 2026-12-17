@@ -90,6 +90,9 @@ importers:
       ofetch:
         specifier: ^1.5.1
         version: 1.5.1
+      valibot:
+        specifier: ^1.4.2
+        version: 1.4.2(typescript@5.9.3)
 
   packages/autotest:
     dependencies:

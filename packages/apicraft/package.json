@@ -87,6 +87,7 @@
     "@types/node": "^26.2.0",
     "@types/yargs": "^17.0.35",
     "axios": "^1.19.0",
-    "ofetch": "^1.5.1"
+    "ofetch": "^1.5.1",
+    "valibot": "^1.4.2"
   }
 }

@@ -7,6 +7,7 @@ import { capitalize } from '../capitalize';
 import { getExportedConst } from '../getExportedConst';
 import { createExpressions } from './createExpressions';
 import { getValidatorName } from './getValidatorName';
+import { withRuntimeHelpers } from './runtimeHelper';
 
 const factory = ts.factory;
 
@@ -18,11 +19,17 @@ export const createValidatorFile = (
 ) => {
   const expressions = createExpressions(plugin, validator, reference);
   const statements: ts.Statement[] = [];
-  const { types } = plugin.config;
+  const { types, exportFromIndex, indexNames } = plugin.config;
   const reserve = (name: string) => {
     if (taken.has(name))
       throw new Error(`Duplicate validator name: ${name}. Change names or prefix.`);
     taken.add(name);
+    if (exportFromIndex === false || !indexNames) return;
+    if (indexNames.has(name))
+      throw new Error(
+        `Duplicate validator export "${name}" in index.ts. Change the names template or prefix, or set exportFromIndex to false for one plugin.`
+      );
+    indexNames.add(name);
   };
   const getName = (group: Parameters<typeof getValidatorName>[2], name: string, detail?: string) =>
     getValidatorName(plugin.config, validator.namespace, group, name, detail);
@@ -61,7 +68,11 @@ export const createValidatorFile = (
     if (!statements.length) return;
     plugin
       .createFile(path)
-      .add(validator.getImport(), ...imports, ...expressions.helpers, ...statements);
+      .add(
+        validator.getImport(),
+        ...imports,
+        ...withRuntimeHelpers(expressions.helpers, statements, taken)
+      );
   };
 
   return { ...expressions, getName, declare, write };

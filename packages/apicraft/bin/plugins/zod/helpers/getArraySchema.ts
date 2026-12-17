@@ -3,6 +3,7 @@ import ts from 'typescript';
 import type { Validator } from '../../helpers/validators';
 
 import { getValidatorCall } from '../../helpers/validators';
+import { uniqueItems } from '../../helpers/validators/uniqueItems';
 import { withBounds } from './withBounds';
 
 export const getArraySchema: Validator['array'] = (schema, item) => {
@@ -15,7 +16,7 @@ export const getArraySchema: Validator['array'] = (schema, item) => {
   return getValidatorCall(
     expression,
     'refine',
-    ts.factory.createIdentifier('uniqueItems'),
+    uniqueItems.identifier,
     ts.factory.createStringLiteral('Array items must be unique')
   );
 };

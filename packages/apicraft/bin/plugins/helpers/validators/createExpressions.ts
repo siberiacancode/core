@@ -1,6 +1,7 @@
 import ts from 'typescript';
 
 import type { Direction, OpenApiSchema } from '../schema';
+import type { RuntimeHelper } from './runtimeHelper';
 import type { Validator, ValidatorPlugin } from './types';
 
 import { resolve, resolvePointer } from '../../../engine/operations';
@@ -18,7 +19,7 @@ export const createExpressions = (
   validator: Validator,
   reference: Reference
 ) => {
-  const helpers = new Set<ts.Statement>();
+  const helpers = new Set<RuntimeHelper>();
   const { recursiveProperty } = validator;
   const call = (method: string, ...args: ts.Expression[]) =>
     getValidatorCall(validator.namespace, method, ...args);
@@ -41,18 +42,26 @@ export const createExpressions = (
   const property = (key: string, expression: ts.Expression) =>
     factory.createPropertyAssignment(getValidatorProperty(key), expression);
 
+  const guardObject = (value: ts.Expression) => {
+    if (!validator.objectHelper) return value;
+    helpers.add(validator.objectHelper);
+    return factory.createCallExpression(validator.objectHelper.identifier, undefined, [value]);
+  };
+
   const object = (fields: ts.ObjectLiteralElementLike[], additional?: boolean | ts.Expression) => {
     const shape = factory.createObjectLiteralExpression(fields, true);
-    if (typeof additional === 'object') return validator.withRest(shape, additional);
-    if (additional === true) return call('looseObject', shape);
-    if (additional === false || config.objectMode === 'strict') return call('strictObject', shape);
-    return call(config.objectMode === 'passthrough' ? 'looseObject' : 'object', shape);
+    if (typeof additional === 'object') return guardObject(validator.withRest(shape, additional));
+    if (additional === true) return guardObject(call('looseObject', shape));
+    if (additional === false || config.objectMode === 'strict')
+      return guardObject(call('strictObject', shape));
+    return guardObject(call(config.objectMode === 'passthrough' ? 'looseObject' : 'object', shape));
   };
 
   const union = (items: ts.Expression[], exclusive = false) => {
     if (!items.length) return call('never');
     if (items.length === 1) return items[0];
     const array = factory.createArrayLiteralExpression(items);
+    if (exclusive && validator.oneOfHelper) helpers.add(validator.oneOfHelper);
     return exclusive ? validator.oneOf(array) : call('union', array);
   };
 
@@ -69,10 +78,10 @@ export const createExpressions = (
         if (schema.uniqueItems) helpers.add(uniqueItems);
         return validator.array(schema, render(schema.items, direction));
       case 'string':
-        return validator.string(schema);
+        return validator.string(schema, helpers);
       case 'integer':
       case 'number':
-        return validator.number(schema);
+        return validator.number(schema, helpers);
       case 'boolean':
       case 'null':
         return call(schema.type);
@@ -130,7 +139,24 @@ export const createExpressions = (
     const parts: ts.Expression[] = [];
     if (schema.$ref) parts.push(reference(schema.$ref, direction));
     const nested = (item: OpenApiSchema) => render(item, direction);
-    if (schema.allOf) parts.push(...schema.allOf.map(nested));
+    if (schema.allOf) {
+      const items = schema.allOf.map(nested);
+      if (config.objectMode === 'strict' && validator.strictAllOf && items.length > 1) {
+        const targets = schema.allOf.map((item) =>
+          item.$ref && Object.keys(item).length === 1
+            ? resolve<OpenApiSchema>(document, item)
+            : item
+        );
+        const combined = validator.strictAllOf(
+          targets,
+          items,
+          (target) => getProperties(document, target, direction).map(({ key }) => key),
+          helpers
+        );
+        if (combined) parts.push(combined);
+        else parts.push(...items);
+      } else parts.push(...items);
+    }
     if (schema.anyOf) parts.push(union(schema.anyOf.map(nested)));
     if (schema.oneOf) parts.push(union(schema.oneOf.map(nested), true));
 

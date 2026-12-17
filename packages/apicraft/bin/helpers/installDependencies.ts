@@ -7,10 +7,12 @@ export type Dependency =
   | '@tanstack/react-query'
   | 'axios'
   | 'ofetch'
+  | 'valibot'
   | 'zod';
 
 export const dependencyVersionsMap: Record<Dependency, string> = {
   axios: '^1.13.6',
+  valibot: '^1.4.2',
   zod: '^4.3.6',
   ofetch: '^1.5.1',
   '@siberiacancode/fetches': '^1.14.1',
