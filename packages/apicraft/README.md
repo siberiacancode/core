@@ -222,6 +222,72 @@ export default defineConfig([
 
 For a model with read-only or write-only fields, responses use the model name and requests use a separate writable type, such as `UserWritable`. The same rule applies to nested models.
 
+### Zod
+
+Install `zod@^4.3.6` in the application and set `plugins: ['zod']`. The generated schemas work without an HTTP client. Call `parse` or `safeParse` where your application needs validation. Generated requests never run validation automatically.
+
+```ts
+import { zGetUserByNameData, zGetUserByNameResponse } from './generated';
+
+const request = zGetUserByNameData.parse({ path: { username: 'alex' } });
+const response = await fetch(`/api/users/${encodeURIComponent(request.path.username)}`);
+const user = zGetUserByNameResponse.parse(await response.json());
+```
+
+The request schema accepts the parameters and body without `url`. For models with directional fields, request schemas use the writable model, such as `zUserWritable`. Responses use `zUser`.
+
+To also validate a form or a specific HTTP status, enable additional exports.
+
+```ts
+import { defineConfig } from '@siberiacancode/apicraft';
+
+export default defineConfig([
+  {
+    input: './api.yaml',
+    output: './generated',
+    plugins: [
+      {
+        name: 'zod',
+        requestParts: ['path', 'body'],
+        responseStatuses: true,
+        errorStatuses: true,
+        metadata: true,
+        types: true
+      }
+    ]
+  }
+]);
+```
+
+```ts
+import type { ZNewUserInput, ZNewUserOutput } from './generated';
+
+import { zCreateUserRecordBody, zCreateUserRecordError422 } from './generated';
+
+const draft: ZNewUserInput = { username: 'alex', email: 'alex@example.org' };
+const value: ZNewUserOutput = zCreateUserRecordBody.parse(draft);
+const result = zCreateUserRecordError422.safeParse({ message: 'Username already taken' });
+```
+
+The input type uses `z.input` and allows missing optional fields. The output type uses `z.output`, so `value.status` is a string when the schema supplies the default `pending`. The TypeScript plugin still exports `NewUser`.
+
+| Option                              | Default   | Effect                                                                                                                                  |
+| ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `prefix`                            | `'z'`     | Prefix schema names.                                                                                                                    |
+| `objectMode`                        | `'strip'` | Remove unknown fields, reject them with `'strict'` or keep them with `'passthrough'`. Explicit `additionalProperties` takes precedence. |
+| `requests`, `responses`, `errors`   | `true`    | Enable each group independently, including its optional exports.                                                                        |
+| `defaults`                          | `true`    | Fill missing optional fields with their OpenAPI defaults.                                                                               |
+| `exportFromIndex`                   | `true`    | Re-export schemas and inferred types through `index.ts`. Direct imports always work.                                                    |
+| `requestParts`                      | `false`   | Use `true` or select from `['path', 'query', 'headers', 'body']`. Only documented parts produce exports.                                |
+| `responseStatuses`, `errorStatuses` | `false`   | Export a schema per status alongside the general response or error schema.                                                              |
+| `metadata`                          | `false`   | Read OpenAPI descriptions through `schema.meta()?.description`.                                                                         |
+| `types`                             | `false`   | Use `true` for both inferred types or select `{ input: true }` or `{ output: true }`.                                                   |
+| `names`                             | `{}`      | Override individual templates for `models`, `requests`, `responses` and `errors`.                                                       |
+
+For example, `names: { models: '{prefix}{name}Model', requests: '{prefix}{name}{part}Input', errors: '{prefix}{name}Error{status}' }` produces `zUserModel`, `zGetUserByNameInput`, `zGetUserByNamePathInput` and `zGetUserByNameError404`. Templates use the model or operation name. Missing `{part}` and `{status}` placeholders append the part or status to the template for additional exports.
+
+With `groupBy: 'standalone'` or `'class'`, import schemas from `zod.gen.ts`. With `'tags'` or `'paths'`, shared models live in `zod/models.gen.ts` and each operation has its own file under `zod/`. For example, with `baseUrl: '/api'`, the path `/api/users/{username}` produces `zod/users/{username}/get.gen.ts` in path grouping.
+
 ### TanStack Query Plugin
 
 Generate React Query query, mutations and options for your API requests:

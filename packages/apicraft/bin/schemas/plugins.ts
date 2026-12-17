@@ -11,6 +11,8 @@ export const instanceSchema = z.union([
   runtimeOptions.extend({ name: instanceNameSchema })
 ]);
 
+const template = z.string().min(1).optional();
+
 const validatorOptions = z.strictObject({
   prefix: z
     .string()
@@ -21,6 +23,21 @@ const validatorOptions = z.strictObject({
   responses: z.boolean().optional(),
   errors: z.boolean().optional(),
   defaults: z.boolean().optional(),
+  requestParts: z
+    .union([z.boolean(), z.array(z.enum(['path', 'query', 'headers', 'body']))])
+    .optional(),
+  responseStatuses: z.boolean().optional(),
+  errorStatuses: z.boolean().optional(),
+  names: z
+    .strictObject({ models: template, requests: template, responses: template, errors: template })
+    .optional(),
+  metadata: z.boolean().optional(),
+  types: z
+    .union([
+      z.boolean(),
+      z.strictObject({ input: z.boolean().optional(), output: z.boolean().optional() })
+    ])
+    .optional(),
   exportFromIndex: z.boolean().optional()
 });
 

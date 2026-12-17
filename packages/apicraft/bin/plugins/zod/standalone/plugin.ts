@@ -1,0 +1,6 @@
+import type { ZodPlugin } from '../types';
+
+import { generateValidators } from '../../helpers/validators';
+import { zod } from '../helpers/zod';
+
+export const standaloneHandler = (plugin: ZodPlugin) => generateValidators(plugin, zod);

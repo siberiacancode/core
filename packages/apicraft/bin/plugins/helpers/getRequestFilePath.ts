@@ -6,20 +6,28 @@ import type { PreparedRequest } from './getRequestInfo';
 import { normalizeName } from './normalizeName';
 
 interface GetRequestFilePathsParams {
+  folder?: string;
   groupBy: ApicraftOption['groupBy'];
   output: string;
   request: PreparedRequest;
 }
 
-export const getRequestFilePath = ({ request, groupBy, output }: GetRequestFilePathsParams) => {
+export const getRequestFilePath = ({
+  request,
+  groupBy,
+  output,
+  folder = 'requests'
+}: GetRequestFilePathsParams) => {
   if (groupBy === 'tags') {
     const tag = request.operation.tags?.[0] ?? 'default';
 
-    return nodePath.normalize(`${output}/requests/${normalizeName(tag)}/${request.requestName}`);
+    return nodePath.normalize(`${output}/${folder}/${normalizeName(tag)}/${request.requestName}`);
   }
 
   if (groupBy === 'paths') {
-    return nodePath.normalize(`${output}/requests/${request.path}/${request.method.toLowerCase()}`);
+    return nodePath.normalize(
+      `${output}/${folder}/${request.path}/${request.method.toLowerCase()}`
+    );
   }
 
   throw new Error(`Unsupported groupBy option ${groupBy}`);
