@@ -110,14 +110,17 @@ const merge = (inputs: { source: string; document: OpenApiDocument }[]): OpenApi
   } as OpenApiDocument;
 };
 
-export const loadInputs = async (input: ApicraftOption['input']) => {
+export const loadInputs = async (
+  input: ApicraftOption['input'],
+  trackFile?: (file: string) => void
+) => {
   const documents = [];
   for (const item of Array.isArray(input) ? input : [input]) {
     const value = typeof item === 'function' ? sourcesSchema.parse(await item()) : item;
     for (const source of Array.isArray(value) ? value : [value]) {
       documents.push({
         source: label(source, documents.length),
-        document: await loadOpenApi(source)
+        document: await loadOpenApi(source, trackFile)
       });
     }
   }

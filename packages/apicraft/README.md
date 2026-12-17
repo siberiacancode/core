@@ -58,7 +58,22 @@ npx apicraft generate
 
 - `--input, -i` - Path to input OpenAPI specification file (YAML or JSON)
 - `--output, -o` - Path to output folder for generated files
-- `--config, -c` - Path to a specific `apicraft.config.(js|ts)` file
+- `--config, -c` - Path to a specific configuration file
+- `--watch, -w` - Generate immediately and regenerate on local changes
+
+### Watch mode
+
+```bash
+npx apicraft generate --watch
+npx apicraft -w -c ./apicraft.config.ts
+npx apicraft -w -i ./openapi.yaml -o ./generated/api
+```
+
+ApiCraft watches the configuration file, its local imports, local OpenAPI inputs and files reached through nested `$ref` references. JavaScript and TypeScript configurations support `.js`, `.ts`, `.mjs`, `.mts`, `.cjs` and `.cts`. Run the CLI from your project directory so relative input and output paths resolve correctly.
+
+Each local change regenerates every client in the configuration, including clients that use remote URLs. ApiCraft calls `input` functions again, fetches remote sources again and updates the list of watched files after a successful run. Remote changes alone do not trigger generation. To refresh a custom authenticated request on every run, pass `input: () => fetch(url, options)`.
+
+Rapid edits are grouped together. Edits during generation queue another run after the current one finishes. A configuration or OpenAPI error leaves the last successful output in place. Save the corrected file to retry, or press `Ctrl+C` to stop.
 
 ## Configuration
 

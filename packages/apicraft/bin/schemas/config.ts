@@ -30,6 +30,7 @@ export type ApicraftConfig = z.infer<typeof apicraftConfigSchema>;
 export const generateApicraftOptionSchema = z.object({
   input: z.string().optional(),
   output: z.string().optional(),
-  config: z.string().optional()
+  config: z.string().optional(),
+  watch: z.boolean().optional()
 });
 export type GenerateApicraftOption = z.infer<typeof generateApicraftOptionSchema>;
