@@ -1,19 +1,20 @@
 import * as z from 'zod';
 
-import type { ApicraftInputSource } from '@/src/types';
+import type { ApicraftOpenApiDocument } from '@/src/types';
 
-const source: z.ZodType<ApicraftInputSource> = z.union([
+const inputSource = z.union([
   z.string().min(1),
   z.instanceof(URL),
   z.looseObject({ openapi: z.string() })
 ]);
 
-export const sourcesSchema = z.union([source, z.array(source).min(1)]);
-type Sources = z.infer<typeof sourcesSchema>;
+export type ApicraftInputSource = ApicraftOpenApiDocument | z.infer<typeof inputSource>;
 
-const inputItem = z.union([
-  source,
-  z.custom<() => Promise<Sources> | Sources>((value) => typeof value === 'function')
+export const inputSchema = z.union([
+  inputSource as z.ZodType<ApicraftInputSource, ApicraftInputSource>,
+  z.custom<() => ApicraftInputSource | Promise<ApicraftInputSource>>(
+    (value) => typeof value === 'function'
+  )
 ]);
 
-export const inputOptionSchema = z.union([inputItem, z.array(inputItem).min(1)]);
+export type ApicraftInput = z.infer<typeof inputSchema>;

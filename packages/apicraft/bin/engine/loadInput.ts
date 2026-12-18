@@ -10,11 +10,9 @@ import fetches from '@siberiacancode/fetches';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type {
-  ApicraftInputSource,
-  ApicraftOpenApi31Schema,
-  ApicraftOpenApiDocument
-} from '@/src/types';
+import type { ApicraftOpenApi31Schema, ApicraftOpenApiDocument } from '@/src/types';
+
+import type { ApicraftInputSource } from '../schemas';
 
 const HTTP_URL = /^https?:\/\//i;
 const OPENAPI_VERSION = /^3\.[01]\.\d+$/;
@@ -35,9 +33,7 @@ const preserveSchemaSiblings = (definition: ApicraftOpenApiDocument) => {
   }
 };
 
-export const loadOpenApi = async (
-  source: ApicraftInputSource
-): Promise<ApicraftOpenApiDocument> => {
+export const loadInput = async (source: ApicraftInputSource): Promise<ApicraftOpenApiDocument> => {
   const config = await createConfig({
     rules: {
       struct: 'error',

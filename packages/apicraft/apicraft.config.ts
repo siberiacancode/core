@@ -1,6 +1,6 @@
-import { defineConfig } from '@siberiacancode/apicraft';
+import { apicraft } from '@siberiacancode/apicraft';
 
-export default defineConfig([
+export default apicraft([
   {
     input: 'example-apiV1.yaml',
     output: 'generated/axios-class',
