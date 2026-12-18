@@ -1,7 +1,3 @@
-// ✅ important:
-// These filter tests are temporary during the engine migration.
-// Move the cases to the client generation suite once generated files expose the selected operations and schemas.
-
 import type { ApicraftOperationEntry } from '@siberiacancode/apicraft';
 
 import { apicraft, parseOpenApi } from '@siberiacancode/apicraft';

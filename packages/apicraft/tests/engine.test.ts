@@ -1,7 +1,3 @@
-// ✅ important:
-// These tests are temporary while the built-in plugins are being migrated.
-// Replace the report plugin and resolver mocks with real client generation once the plugins are connected.
-
 import { apicraft, generate } from '@siberiacancode/apicraft';
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
