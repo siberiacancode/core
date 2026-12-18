@@ -1,4 +1,4 @@
-import { apicraft, defineConfig } from '@siberiacancode/apicraft';
+import { apicraft, generate } from '@siberiacancode/apicraft';
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -6,9 +6,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import ts from 'typescript';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-
-import { createEngine } from '../bin/engine/createEngine';
-import { resolvePlugins } from '../bin/plugins/resolvePlugins';
 
 const spec = join(__dirname, 'mock/spec.yaml');
 const baseline = join(__dirname, 'fixtures/hey-api/types.gen.ts.fixture');
@@ -60,7 +57,7 @@ it('matches Hey API exports in both directions and compiles the same strict cons
   await mkdir(previous);
   await copyFile(baseline, join(previous, 'types.gen.ts'));
 
-  await apicraft([{ input: spec, output: current }]);
+  await generate([{ input: spec, output: current }]);
 
   const names = await exportedTypes(baseline);
   expect(await exportedTypes(join(current, 'types.gen.ts'))).toEqual(names);
@@ -99,7 +96,7 @@ it('matches Hey API exports in both directions and compiles the same strict cons
 });
 
 it('generates TypeScript once per client and isolates overrides', async () => {
-  const options = defineConfig([
+  const options = apicraft([
     { input: spec, output: join(directory, 'default') },
     { input: spec, output: join(directory, 'empty'), plugins: [] },
     { input: spec, output: join(directory, 'explicit'), plugins: ['typescript'] },
@@ -111,17 +108,7 @@ it('generates TypeScript once per client and isolates overrides', async () => {
     }
   ]);
 
-  await createEngine((option) => {
-    const plugins = resolvePlugins(option);
-    if (option.plugins?.includes('faker'))
-      plugins.push({
-        name: 'report',
-        handler: ({ createFile }) => {
-          createFile('report').add(ts.factory.createEmptyStatement());
-        }
-      });
-    return plugins;
-  }).generate(options);
+  await generate(options);
 
   const expected = await readFile(join(directory, 'default/types.gen.ts'), 'utf8');
   expect(expected).not.toContain('/**');
@@ -181,7 +168,7 @@ it('keeps recursive request and response types distinct and supports nullable fi
     }
   };
 
-  await apicraft([
+  await generate([
     {
       input,
       output: directory,
@@ -233,7 +220,7 @@ it('reserves model names first and classifies default responses by the presence 
     }
   };
 
-  await apicraft([{ input, output: directory }]);
+  await generate([{ input, output: directory }]);
 
   const text = await readFile(join(directory, 'types.gen.ts'), 'utf8');
   expect(text).toContain('export type GetUserResponse = number');
@@ -271,7 +258,7 @@ it('omits empty allOf branches without opening up standalone empty models', asyn
     }
   };
 
-  await apicraft([{ input, output: directory }]);
+  await generate([{ input, output: directory }]);
 
   await writeFile(
     join(directory, 'app.ts'),

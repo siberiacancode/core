@@ -1,10 +1,10 @@
-import type { Oas3Response } from '@redocly/openapi-core';
-
 import ts from 'typescript';
+
+import type { ApicraftOpenApiResponse } from '@/src/types';
 
 import type { TypeScriptPlugin } from './types';
 
-import { resolve } from '../../engine/operations';
+import { resolve } from '../../engine/serializeDocument';
 import { createTypeNames } from '../helpers/createTypeNames';
 import { getStringLiteral } from '../helpers/getLiteral';
 import { getSchemaTypeName } from '../helpers/getSchemaTypeName';
@@ -14,6 +14,7 @@ import {
   getParameterGroups,
   getResponses
 } from '../helpers/operation';
+import { printStatements } from '../helpers/printStatements';
 import { createSchemaType } from './helpers/createSchemaType';
 import { createTypeDeclarations } from './helpers/createTypeDeclarations';
 import { getClientOptions } from './helpers/getClientOptions';
@@ -38,7 +39,7 @@ export const handler = (plugin: TypeScriptPlugin) => {
   const declareResponses = (
     mapName: string | undefined,
     name: string | undefined,
-    responses: Map<string, Oas3Response>
+    responses: Map<string, ApicraftOpenApiResponse>
   ) => {
     if (!mapName) return;
     const fields = [...responses].map(([status, response]) =>
@@ -101,5 +102,5 @@ export const handler = (plugin: TypeScriptPlugin) => {
     names.clientOptions,
     getClientOptions(names.clientOptions, document.servers?.map((server) => server.url) ?? [])
   );
-  plugin.createFile('types').add(...declarations.statements);
+  plugin.createFile('types').add(printStatements(declarations.statements));
 };

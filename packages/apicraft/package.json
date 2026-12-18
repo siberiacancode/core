@@ -68,6 +68,7 @@
     "@antfu/install-pkg": "^2.0.1",
     "@clack/prompts": "^1.7.0",
     "@redocly/openapi-core": "2.94.0",
+    "@siberiacancode/fetches": "^1.14.1",
     "@tanstack/react-query": "^5.101.4",
     "axios": "^1.19.0",
     "cosmiconfig": "^9.0.1",
@@ -79,7 +80,6 @@
   "devDependencies": {
     "@faker-js/faker": "^10.5.0",
     "@siberiacancode/eslint": "2.18.1",
-    "@siberiacancode/fetches": "^1.14.1",
     "@siberiacancode/oxfmt": "1.0.1",
     "@siberiacancode/tsconfig": "1.2.0",
     "@siberiacancode/vitest": "2.5.0",

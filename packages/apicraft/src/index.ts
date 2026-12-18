@@ -1,5 +1,11 @@
 export * from './types';
 export * from './utils';
-export { type InputSource, loadOpenApi as parseOpenApi } from '@/bin/engine/loadOpenApi';
-export type { ApicraftConfig, ApicraftOption, FilterRule, Filters } from '@/bin/schemas';
-export type { Oas3_1Definition, Oas3Definition } from '@redocly/openapi-core';
+export { loadInput as parseOpenApi } from '@/bin/engine/loadInput';
+export type {
+  ApicraftConfig,
+  ApicraftFilterRule,
+  ApicraftFilters,
+  ApicraftInput,
+  ApicraftOption,
+  ApicraftOutput
+} from '@/bin/schemas';

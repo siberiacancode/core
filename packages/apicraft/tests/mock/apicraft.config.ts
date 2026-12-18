@@ -1,6 +1,6 @@
 import type { ApicraftOption } from '@siberiacancode/apicraft';
 
-import { defineConfig } from '@siberiacancode/apicraft';
+import { apicraft } from '@siberiacancode/apicraft';
 
 export const options: ApicraftOption[] = [];
 for (const instance of ['axios', 'fetches', 'ofetch'] as const) {
@@ -31,4 +31,4 @@ options.push({
   plugins: [{ name: 'faker', runtimeInstancePath: './faker-instance' }]
 });
 
-export default defineConfig(options);
+export default apicraft(options);

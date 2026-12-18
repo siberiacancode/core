@@ -1,10 +1,10 @@
-import type { PluginContext } from '../../engine/types';
+import type { ApicraftSelection } from '@/src/types';
 
 import { getSchemaTypeName } from './getSchemaTypeName';
 import { getOperationName, getResponses, hasTypedResponse } from './operation';
 import { getWritableModels } from './schema';
 
-export const createTypeNames = ({ document, schemas, operations }: PluginContext) => {
+export const createTypeNames = ({ document, schemas, operations }: ApicraftSelection) => {
   const taken = new Set<string>();
   const allocate = (base: string) => {
     let name = base;

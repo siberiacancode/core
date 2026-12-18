@@ -1,4 +1,4 @@
-import type { PluginContext } from '../../engine/types';
-import type { TypeScriptOptions } from '../../schemas';
+import type { ApicraftTypeScriptOptions } from '../../schemas';
+import type { ApicraftPluginContext } from '../setup/defineConfig';
 
-export type TypeScriptPlugin = PluginContext<TypeScriptOptions>;
+export type TypeScriptPlugin = ApicraftPluginContext<ApicraftTypeScriptOptions>;

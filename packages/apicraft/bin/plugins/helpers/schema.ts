@@ -1,25 +1,30 @@
-import type { Oas3_1Schema, Oas3Schema } from '@redocly/openapi-core';
-
 import { parsePointer } from '@redocly/openapi-core';
 
-import type { OpenApiDocument } from '../../engine/operations';
+import type { ApicraftOpenApiDocument, ApicraftOpenApiSchema } from '@/src/types';
 
-import { resolvePointer } from '../../engine/operations';
+import { resolve } from '../../engine/serializeDocument';
 
-export type OpenApiSchema = Oas3_1Schema | Oas3Schema;
 export type Direction = 'request' | 'response';
+
+// ✅ important:
+// Follow one reference at a time so OpenAPI 3.1 keywords next to intermediate $refs are preserved.
+export const resolveSchemaRef = (document: ApicraftOpenApiDocument, ref: string) =>
+  resolve<ApicraftOpenApiSchema>(document, { $ref: ref }, { recursive: false });
 
 export const getReferencedModel = (ref: string) => {
   const [section, group, name, nested] = parsePointer(ref.slice(2));
   if (section === 'components' && group === 'schemas' && !nested) return name;
 };
 
-export const getPropertyAccess = (document: OpenApiDocument, schema: OpenApiSchema) => {
+export const getPropertyAccess = (
+  document: ApicraftOpenApiDocument,
+  schema: ApicraftOpenApiSchema
+) => {
   let { readOnly, writeOnly } = schema;
   const seen = new Set<string>();
   while (schema.$ref && !seen.has(schema.$ref)) {
     seen.add(schema.$ref);
-    schema = resolvePointer(document, schema.$ref) as OpenApiSchema;
+    schema = resolveSchemaRef(document, schema.$ref);
     readOnly ??= schema.readOnly;
     writeOnly ??= schema.writeOnly;
   }
@@ -27,8 +32,8 @@ export const getPropertyAccess = (document: OpenApiDocument, schema: OpenApiSche
 };
 
 export const getProperties = (
-  document: OpenApiDocument,
-  schema: OpenApiSchema,
+  document: ApicraftOpenApiDocument,
+  schema: ApicraftOpenApiSchema,
   direction: Direction
 ) =>
   Object.entries(schema.properties ?? {}).flatMap(([key, property]) => {
@@ -39,15 +44,15 @@ export const getProperties = (
 
 // Propagate direction-specific fields through reverse references, including cycles.
 export const getWritableModels = (
-  document: OpenApiDocument,
-  schemas: Record<string, OpenApiSchema>
+  document: ApicraftOpenApiDocument,
+  schemas: Record<string, ApicraftOpenApiSchema>
 ) => {
   const parents = new Map<string, Set<string>>();
   const affected = new Set<string>();
 
   for (const [name, schema] of Object.entries(schemas)) {
-    const seen = new Set<OpenApiSchema>();
-    const visit = (value?: boolean | OpenApiSchema) => {
+    const seen = new Set<ApicraftOpenApiSchema>();
+    const visit = (value?: boolean | ApicraftOpenApiSchema) => {
       if (!value || typeof value !== 'object' || seen.has(value)) return;
       seen.add(value);
       if (value.$ref) {
@@ -56,7 +61,7 @@ export const getWritableModels = (
           const references = parents.get(child) ?? new Set<string>();
           references.add(name);
           parents.set(child, references);
-        } else visit(resolvePointer(document, value.$ref) as OpenApiSchema);
+        } else visit(resolveSchemaRef(document, value.$ref));
       }
       for (const property of Object.values(value.properties ?? {})) {
         const access = getPropertyAccess(document, property);

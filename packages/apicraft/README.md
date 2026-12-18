@@ -13,9 +13,9 @@ npm install @siberiacancode/apicraft
 Create `apicraft.config.ts`:
 
 ```typescript
-import { defineConfig } from '@siberiacancode/apicraft';
+import { apicraft } from '@siberiacancode/apicraft';
 
-export default defineConfig([
+export default apicraft([
   {
     input: 'api.yaml',
     output: 'generated/api',
@@ -34,19 +34,19 @@ npx apicraft generate
 
 ## Migrating from the previous release
 
-ApiCraft runs on Node.js 22.13 or later. Replace `export default apicraft([...])` in your config with `export default defineConfig([...])`. Importing the config has no side effects. Calling `apicraft` now generates files. The CLI alone offers to install missing dependencies.
+ApiCraft runs on Node.js 22.13 or later. Keep `export default apicraft([...])` in your config. The helper returns the configuration without generating files. Run `await generate(config)` to generate files from code. The CLI alone offers to install missing dependencies.
 
 ```ts
-import { apicraft, parseOpenApi } from '@siberiacancode/apicraft';
+import { generate, parseOpenApi } from '@siberiacancode/apicraft';
 
 import config from './apicraft.config';
 
 const document = await parseOpenApi('./api.yaml');
 console.info(document.info?.title);
-await apicraft(config);
+await generate(config);
 ```
 
-`parseOpenApi` validates one OpenAPI 3.0 or 3.1 document and bundles its references using Redocly. It returns an `Oas3Definition | Oas3_1Definition` without writing output. Replace Hey API's `parser` settings with `filters` and plugin options. Remove third-party plugins and use the built-in plugin names.
+`parseOpenApi` validates one OpenAPI 3.0 or 3.1 document and bundles its references using Redocly. It returns an `ApicraftOpenApiDocument` without writing output. Replace Hey API's `parser` settings with `filters` and plugin options. Remove third-party plugins and use the built-in plugin names.
 
 ## CLI
 
@@ -66,30 +66,67 @@ Apicraft consumes an array of options exported from `apicraft.config.ts`.
 
 ### `input`
 
-Each configuration generates an independent client. Within one configuration, combine YAML or JSON files, URLs, document objects, `Response` objects and functions returning one or more sources. Functions may be synchronous or asynchronous. References resolve relative to their own source. Identical models with the same name are shared. Conflicting definitions, routes or operation IDs stop generation and identify both sources.
+Each configuration takes one OpenAPI source and generates an independent client. Use a YAML or JSON file path, a URL, a document object, or a synchronous or asynchronous function that returns one of these. When fetching JSON yourself, return the parsed document with `response.json()`.
+
+For multiple specifications, add a separate configuration for each one.
 
 ```ts
-import { defineConfig } from '@siberiacancode/apicraft';
+import { apicraft } from '@siberiacancode/apicraft';
 
-export default defineConfig([
+export default apicraft([
   {
-    input: ['./users.yaml', () => fetch('https://example.org/orders.json')],
-    output: './generated/backend',
+    input: './users.yaml',
+    output: './generated/users',
     filters: {
-      include: [
-        { paths: ['/api/users/**'], methods: ['GET'] },
-        { tags: ['orders'], operationIds: [/^list/] }
-      ],
+      include: { paths: ['/api/users/**'], methods: ['GET'] },
       exclude: { deprecated: true },
       schemas: ['Shared*']
     }
+  },
+  {
+    input: () => 'https://example.org/orders.json',
+    output: './generated/orders',
+    filters: { include: { tags: ['orders'], operationIds: [/^list/] } }
   }
 ]);
 ```
 
 ### `filters`
 
-Rules use the original paths before `baseUrl` is applied. All conditions in one rule must match. Any rule in an array can match. Exclusions take priority. For paths, tags and operation IDs use exact strings, regular expressions or wildcards. A single `*` stays within one path segment, while `**` crosses slashes.
+Use `include` and `exclude` to select operations by path, method, tag, operation ID or deprecation status. All conditions in one rule must match. Any rule in an array can match. Exclusions take priority.
+
+Paths, tags, operation IDs and schema names accept exact strings, regular expressions and wildcards. Paths are matched against the original OpenAPI path before applying `baseUrl`. A trailing slash matters.
+
+| Path pattern               | Matches                                                       |
+| -------------------------- | ------------------------------------------------------------- |
+| `/users/{id}`              | The exact OpenAPI path `/users/{id}`                          |
+| `/users/:id` or `/users/*` | One nonempty segment, including `/users/{id}` and `/users/me` |
+| `/users/**`                | Any suffix after `/users/`, including nested paths            |
+| `/users/list*`             | A segment beginning with `list`, including `list` itself      |
+
+Add a synchronous `match` function to either rule to check operation metadata. It runs after the other conditions pass and must return `true` or `false`. Its argument is an `ApicraftOperationEntry` with the original `path`, lowercase `method`, OpenAPI `operation` and merged path and operation `parameters`.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  {
+    input: './api.yaml',
+    output: './generated',
+    filters: {
+      include: [
+        {
+          paths: ['/users/:id'],
+          methods: ['GET'],
+          match: ({ parameters }) => parameters.some((param) => param.in === 'query')
+        },
+        { tags: ['public'] }
+      ],
+      exclude: { match: ({ operation }) => operation.operationId?.startsWith('internal') ?? false }
+    }
+  }
+]);
+```
 
 Without filters all models are kept. With operation filters, the client includes every model referenced by selected operations, including indirect and recursive dependencies. Set `schemas` to an array of original model name patterns to include extra models, `'all'` to include every model or `'used'` to keep only dependencies.
 
@@ -103,9 +140,9 @@ Use a directory path or `{ path: './generated', clean: true, indexFile: false }`
 client. This is particularly useful when a reverse-proxy rewrites the upstream path.
 
 ```ts
-import { defineConfig } from '@siberiacancode/apicraft';
+import { apicraft } from '@siberiacancode/apicraft';
 
-export default defineConfig([
+export default apicraft([
   {
     input: 'api.yaml',
     output: 'generated/api',
@@ -121,7 +158,7 @@ Set the `instance` option to an object to keep using an HTTP client you already 
 while still benefiting from generated request helpers. The `runtimeInstancePath` is an import that apicraft will use instead of creating a new instance.
 
 ```ts
-export default defineConfig([
+export default apicraft([
   {
     input: 'api.yaml',
     output: 'generated/api',
@@ -187,9 +224,9 @@ Uses `ofetch` for making requests:
 Each client includes one `types.gen.ts` file by default. Import types from the output directory or directly from this file. To override defaults, add one `typescript` entry to `plugins`.
 
 ```ts
-import { defineConfig } from '@siberiacancode/apicraft';
+import { apicraft } from '@siberiacancode/apicraft';
 
-export default defineConfig([
+export default apicraft([
   {
     input: './api.yaml',
     output: './generated',
@@ -237,7 +274,7 @@ Generate faker functions for your API schemas:
 Set the plugin option to an object to specify `runtimeInstancePath`. This path provides a custom import that Apicraft will use instead of the default Faker.js instance.
 
 ```ts
-export default defineConfig([
+export default apicraft([
   {
     input: 'api.yaml',
     output: 'generated/api',

@@ -1,14 +1,16 @@
 import ts from 'typescript';
 
+import type { ApicraftOpenApiSchema } from '@/src/types';
+
 import type { createTypeNames } from '../../helpers/createTypeNames';
-import type { Direction, OpenApiSchema } from '../../helpers/schema';
+import type { Direction } from '../../helpers/schema';
 import type { TypeScriptPlugin } from '../types';
 import type { createTypeDeclarations } from './createTypeDeclarations';
 
-import { resolve, resolvePointer } from '../../../engine/operations';
+import { resolve } from '../../../engine/serializeDocument';
 import { getLiteral } from '../../helpers/getLiteral';
 import { getSchemaTypeName } from '../../helpers/getSchemaTypeName';
-import { getProperties, getReferencedModel } from '../../helpers/schema';
+import { getProperties, getReferencedModel, resolveSchemaRef } from '../../helpers/schema';
 import { addJsDoc } from './addJsDoc';
 import { getEnumDeclaration } from './getEnumDeclaration';
 
@@ -23,7 +25,7 @@ export const createSchemaType = (
 ) => {
   const nestedRefs = new Map<string, string>();
 
-  const objectType = (name: string, schema: OpenApiSchema, direction: Direction) => {
+  const objectType = (name: string, schema: ApicraftOpenApiSchema, direction: Direction) => {
     const members: ts.TypeElement[] = [];
     const types: ts.TypeNode[] = [];
     const properties = getProperties(document, schema, direction);
@@ -78,7 +80,7 @@ export const createSchemaType = (
     if (!name) {
       name = names.allocate(getSchemaTypeName(key));
       nestedRefs.set(key, name);
-      const target = resolvePointer(document, ref) as OpenApiSchema;
+      const target = resolveSchemaRef(document, ref);
       declareSchema(name, target, direction);
     }
     return factory.createTypeReferenceNode(name);
@@ -86,8 +88,8 @@ export const createSchemaType = (
 
   // A standalone empty object forbids extra keys. Inside an intersection it
   // would also forbid the fields contributed by every other allOf member.
-  const emptied = (schema: OpenApiSchema, direction: Direction) => {
-    const target = resolve<OpenApiSchema>(document, schema);
+  const emptied = (schema: ApicraftOpenApiSchema, direction: Direction) => {
+    const target = resolve<ApicraftOpenApiSchema>(document, schema);
     return (
       !target.additionalProperties &&
       !target.allOf &&
@@ -100,7 +102,7 @@ export const createSchemaType = (
 
   const valueType = (
     name: string,
-    schema: OpenApiSchema,
+    schema: ApicraftOpenApiSchema,
     direction: Direction,
     named = false
   ): ts.TypeNode => {
@@ -173,7 +175,7 @@ export const createSchemaType = (
 
   const schemaType = (
     name: string,
-    schema: boolean | OpenApiSchema | undefined,
+    schema: boolean | ApicraftOpenApiSchema | undefined,
     direction: Direction,
     named = false
   ): ts.TypeNode => {
@@ -185,7 +187,7 @@ export const createSchemaType = (
       : type;
   };
 
-  const declareSchema = (name: string, schema: OpenApiSchema, direction: Direction) => {
+  const declareSchema = (name: string, schema: ApicraftOpenApiSchema, direction: Direction) => {
     const type = schemaType(name, schema, direction, true);
     if (schema.enum && config.enums === 'const') return;
     declarations.declare(name, type, schema);

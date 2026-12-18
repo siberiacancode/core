@@ -1,6 +1,6 @@
 import ts from 'typescript';
 
-import type { TypeScriptOptions } from '../../../schemas';
+import type { ApicraftTypeScriptOptions } from '../../../schemas';
 
 import { addJsDoc } from './addJsDoc';
 import { getPropertyName } from './getPropertyName';
@@ -13,7 +13,7 @@ interface Documentation {
   description?: string;
 }
 
-export const createTypeDeclarations = (options: TypeScriptOptions) => {
+export const createTypeDeclarations = (options: ApicraftTypeScriptOptions) => {
   const names = new Set<string>();
   const statements: ts.Statement[] = [];
 

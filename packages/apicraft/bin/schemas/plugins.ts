@@ -1,11 +1,10 @@
 import * as z from 'zod';
 
 const runtimeOptions = z.strictObject({ runtimeInstancePath: z.string().optional() });
-export type RuntimeOptions = z.infer<typeof runtimeOptions>;
+export type ApicraftRuntimeOptions = z.infer<typeof runtimeOptions>;
 
 const instanceNameSchema = z.enum(['fetches', 'axios', 'ofetch']);
 export type ApicraftInstanceName = z.infer<typeof instanceNameSchema>;
-export type InstanceName = ApicraftInstanceName;
 export const instanceSchema = z.union([
   instanceNameSchema,
   runtimeOptions.extend({ name: instanceNameSchema })
@@ -32,8 +31,8 @@ const typescriptOptions = z.strictObject({
   exportFromIndex: z.boolean().optional()
 });
 
-export type ValidatorOptions = z.infer<typeof validatorOptions>;
-export type TypeScriptOptions = z.infer<typeof typescriptOptions>;
+export type ApicraftValidatorOptions = z.infer<typeof validatorOptions>;
+export type ApicraftTypeScriptOptions = z.infer<typeof typescriptOptions>;
 
 const pluginSchema = z.union([
   z.enum(['typescript', 'zod', 'valibot', 'tanstack', 'faker']),

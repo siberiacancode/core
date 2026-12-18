@@ -1,4 +1,4 @@
-import { definePluginConfig } from '../../engine/definePluginConfig';
+import { defineConfig } from '../setup/defineConfig';
 import { handler } from './plugin';
 
-export const defineTypeScriptPlugin = definePluginConfig({ name: 'typescript', handler });
+export const defineTypeScriptPlugin = defineConfig({ name: 'typescript', handler });

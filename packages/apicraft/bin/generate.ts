@@ -1,41 +1,39 @@
 import type { Argv } from 'yargs';
 
-import type { Dependency } from './helpers';
-import type { ApicraftConfig, GenerateApicraftOption } from './schemas';
+import type { ApicraftGenerateOption } from './schemas';
 
-import { apicraft } from '../src/utils/helpers/apicraft';
+import { createEngine } from './engine/createEngine';
 import { getConfig, installDependencies } from './helpers';
-import { apicraftOptionSchema } from './schemas';
 
-const getDependencies = (options: ApicraftConfig) => {
-  const dependencies = new Set<Dependency>();
-  for (const { instance, plugins } of options) {
-    const name = typeof instance === 'string' ? instance : instance?.name;
-    if (name) dependencies.add(name === 'fetches' ? '@siberiacancode/fetches' : name);
-    for (const plugin of plugins ?? []) {
-      const pluginName = typeof plugin === 'string' ? plugin : plugin.name;
-      if (pluginName === 'faker') dependencies.add('@faker-js/faker');
-      if (pluginName === 'tanstack') dependencies.add('@tanstack/react-query');
-    }
-  }
-  return [...dependencies];
-};
-
-export const createGenerate = (run = apicraft) => ({
+export const generate = {
   command: ['$0', 'generate'],
   describe: 'Generate rest api content',
   builder: (yargs: Argv) =>
     yargs
-      .option('input', { alias: 'i', type: 'string', description: 'OpenAPI file or URL' })
-      .option('output', { alias: 'o', type: 'string', description: 'Path to output folder' })
-      .option('config', { alias: 'c', type: 'string', description: 'Path to config file' }),
-  handler: async (argv: GenerateApicraftOption) => {
-    const options =
-      argv.input || argv.output
-        ? [apicraftOptionSchema.parse({ input: argv.input, output: argv.output })]
+      .option('input', {
+        alias: 'i',
+        type: 'string',
+        description: 'OpenAPI file or URL'
+      })
+      .option('output', {
+        alias: 'o',
+        type: 'string',
+        description: 'Path to output folder'
+      })
+      .option('config', {
+        alias: 'c',
+        type: 'string',
+        description: 'Path to config file'
+      }),
+  handler: async (argv: ApicraftGenerateOption) => {
+    const config =
+      !!argv.input || !!argv.output
+        ? [{ input: argv.input, output: argv.output }]
         : await getConfig(argv.config);
-    await installDependencies(getDependencies(options));
-    await run(options);
+
+    const engine = createEngine(config);
+    await installDependencies(engine.options);
+    await engine.generate();
     console.info('\n🎉  Generation done! Thanks for using apicraft! 🎉');
   }
-});
+};
