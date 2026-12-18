@@ -26,6 +26,7 @@ export default defineConfig([
     fixedExtension: true,
     format: 'cjs',
     outDir: 'dist/cjs',
+    deps: { alwaysBundle: ['@siberiacancode/fetches'] },
     outputOptions: {
       exports: 'named'
     },

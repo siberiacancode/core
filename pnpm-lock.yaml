@@ -41,6 +41,9 @@ importers:
       '@redocly/openapi-core':
         specifier: 2.94.0
         version: 2.94.0
+      '@siberiacancode/fetches':
+        specifier: ^1.14.1
+        version: 1.14.1
       '@tanstack/react-query':
         specifier: ^5.101.4
         version: 5.101.4(react@19.2.8)
@@ -69,9 +72,6 @@ importers:
       '@siberiacancode/eslint':
         specifier: 2.18.1
         version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.74.0(typescript@5.9.3))(@typescript-eslint/utils@8.74.0(eslint@10.8.0(jiti@2.7.0))(typescript@5.9.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.10.2)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@5.9.3))(typescript@5.9.3)(vitest@4.1.10)
-      '@siberiacancode/fetches':
-        specifier: ^1.14.1
-        version: 1.14.1
       '@siberiacancode/oxfmt':
         specifier: 1.0.1
         version: 1.0.1(oxfmt@0.81.0)

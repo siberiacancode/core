@@ -46,7 +46,7 @@ console.info(document.info?.title);
 await apicraft(config);
 ```
 
-`parseOpenApi` validates one OpenAPI 3.0 or 3.1 document and bundles its references using Redocly. It returns an `Oas3Definition | Oas3_1Definition` without writing output. Replace Hey API's `parser` settings with `filters` and plugin options. Remove third-party plugins and use the built-in plugin names.
+`parseOpenApi` validates one OpenAPI 3.0 or 3.1 document and bundles its references using Redocly. It returns an `ApicraftOpenApiDocument` without writing output. Replace Hey API's `parser` settings with `filters` and plugin options. Remove third-party plugins and use the built-in plugin names.
 
 ## CLI
 
@@ -66,14 +66,14 @@ Apicraft consumes an array of options exported from `apicraft.config.ts`.
 
 ### `input`
 
-Each configuration generates an independent client. Within one configuration, combine YAML or JSON files, URLs, document objects, `Response` objects and functions returning one or more sources. Functions may be synchronous or asynchronous. References resolve relative to their own source. Identical models with the same name are shared. Conflicting definitions, routes or operation IDs stop generation and identify both sources.
+Each configuration generates an independent client. Within one configuration, combine YAML or JSON files, URLs, document objects and functions returning one or more sources. When fetching JSON yourself, return the parsed document with `response.json()`. Functions may be synchronous or asynchronous. References resolve relative to their own source. Identical models with the same name are shared. Conflicting definitions, routes or operation IDs stop generation and identify both sources.
 
 ```ts
 import { defineConfig } from '@siberiacancode/apicraft';
 
 export default defineConfig([
   {
-    input: ['./users.yaml', () => fetch('https://example.org/orders.json')],
+    input: ['./users.yaml', () => 'https://example.org/orders.json'],
     output: './generated/backend',
     filters: {
       include: [

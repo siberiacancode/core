@@ -169,11 +169,7 @@ it('merges files and dynamic arrays with source-relative refs and shared models'
     components: { schemas: { Id: { type: 'integer' } } }
   };
 
-  const document = await loadInputs([
-    local,
-    async () => [new Response(JSON.stringify(remote))],
-    () => ({ ...base, paths: {} })
-  ]);
+  const document = await loadInputs([local, async () => [remote], () => ({ ...base, paths: {} })]);
 
   expect(document.paths?.['/items']).toEqual({ get: { responses }, post: { responses } });
   expect(document.components?.schemas).toEqual({ Id: { type: 'integer' } });

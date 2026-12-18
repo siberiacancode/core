@@ -1,11 +1,10 @@
 import * as z from 'zod';
 
-import type { InputSource } from '../engine/loadOpenApi';
+import type { ApicraftInputSource } from '@/src/types';
 
-const source: z.ZodType<InputSource> = z.union([
+const source: z.ZodType<ApicraftInputSource> = z.union([
   z.string().min(1),
   z.instanceof(URL),
-  z.instanceof(Response),
   z.looseObject({ openapi: z.string() })
 ]);
 

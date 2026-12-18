@@ -1,21 +1,22 @@
-import type { Oas3PathItem } from '@redocly/openapi-core';
-
 import { isRef, parsePointer } from '@redocly/openapi-core';
 import { isDeepStrictEqual } from 'node:util';
 
+import type {
+  ApicraftInputSource,
+  ApicraftOpenApiDocument,
+  ApicraftOpenApiPathItem
+} from '@/src/types';
+
 import type { ApicraftOption } from '../schemas';
-import type { InputSource } from './loadOpenApi';
-import type { OpenApiDocument } from './operations';
 
 import { sourcesSchema } from '../schemas';
-import { loadOpenApi } from './loadOpenApi';
+import { loadOpenApi } from './load';
 import { getOperations, resolve, resolvePointer } from './operations';
 
 const PATH_PARAMETER = /\{[^}]+\}/g;
 
-const label = (source: InputSource, index: number) => {
+const label = (source: ApicraftInputSource, index: number) => {
   const label = `input[${index}]`;
-  if (source instanceof Response) source = source.url;
   if (typeof source !== 'string' && !(source instanceof URL)) return label;
   if (!source) return label;
   const url = URL.parse(source);
@@ -25,7 +26,7 @@ const label = (source: InputSource, index: number) => {
 
 // Shared paths can have different inherited parameters in each source. Resolve
 // pointers to those parameters while their original source indices still exist.
-const resolvePathParameters = (document: OpenApiDocument, shared: Set<string>) => {
+const resolvePathParameters = (document: ApicraftOpenApiDocument, shared: Set<string>) => {
   const visited = new Set<object>();
   const visit = (value: unknown): unknown => {
     if (!value || typeof value !== 'object' || visited.has(value)) return value;
@@ -44,7 +45,9 @@ const resolvePathParameters = (document: OpenApiDocument, shared: Set<string>) =
   visit(document);
 };
 
-const merge = (inputs: { source: string; document: OpenApiDocument }[]): OpenApiDocument => {
+const merge = (
+  inputs: { source: string; document: ApicraftOpenApiDocument }[]
+): ApicraftOpenApiDocument => {
   if (inputs.length === 1) return inputs[0].document;
 
   const seen = new Set<string>();
@@ -64,8 +67,8 @@ const merge = (inputs: { source: string; document: OpenApiDocument }[]): OpenApi
   };
 
   const components: Record<string, Record<string, unknown>> = Object.create(null);
-  const paths: Record<string, Oas3PathItem> = {};
-  const servers = new Map<string, NonNullable<OpenApiDocument['servers']>[number]>();
+  const paths: Record<string, ApicraftOpenApiPathItem> = {};
+  const servers = new Map<string, NonNullable<ApicraftOpenApiDocument['servers']>[number]>();
 
   for (const { source, document } of inputs) {
     if (shared.size) resolvePathParameters(document, shared);
@@ -107,7 +110,7 @@ const merge = (inputs: { source: string; document: OpenApiDocument }[]): OpenApi
     paths,
     components,
     servers: [...servers.values()]
-  } as OpenApiDocument;
+  } as ApicraftOpenApiDocument;
 };
 
 export const loadInputs = async (input: ApicraftOption['input']) => {

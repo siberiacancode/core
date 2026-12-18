@@ -1,7 +1,9 @@
 import { isRef, parsePointer } from '@redocly/openapi-core';
 
+import type { ApicraftOpenApiDocument } from '@/src/types';
+
 import type { FilterRule, Filters } from '../schemas';
-import type { OpenApiDocument, OperationEntry } from './operations';
+import type { OperationEntry } from './operations';
 
 import { getOperations, resolvePointer } from './operations';
 
@@ -40,7 +42,7 @@ const compileRules = (rules: FilterRule | FilterRule[]) => {
   return (entry: OperationEntry) => matches.some((match) => match(entry));
 };
 
-export const filterDocument = (document: OpenApiDocument, filters?: Filters) => {
+export const filterDocument = (document: ApicraftOpenApiDocument, filters?: Filters) => {
   const include = filters?.include && compileRules(filters.include);
   const exclude = filters?.exclude && compileRules(filters.exclude);
   const operations = [...getOperations(document)].filter(
