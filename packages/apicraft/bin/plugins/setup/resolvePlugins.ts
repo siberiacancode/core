@@ -1,5 +1,11 @@
 import type { ApicraftParsedOption } from '../../schemas';
 import type { ApicraftClientPlugin } from './defineConfig';
 
-// Temporary stub until the built-in plugins are connected to the new engine.
-export const resolvePlugins = (_option: ApicraftParsedOption): ApicraftClientPlugin[] => [];
+import { defineTypeScriptPlugin } from '../typescript';
+
+export const resolvePlugins = ({ plugins }: ApicraftParsedOption): ApicraftClientPlugin[] => {
+  const options = plugins?.find(
+    (plugin) => typeof plugin === 'object' && plugin.name === 'typescript'
+  );
+  return [defineTypeScriptPlugin(options ?? {})];
+};

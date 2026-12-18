@@ -7,6 +7,8 @@ import type {
   Oas3Operation,
   Oas3Parameter,
   Oas3PathItem,
+  Oas3Response,
+  Oas3Schema,
   Referenced
 } from '@redocly/openapi-core';
 
@@ -20,7 +22,9 @@ export type ApicraftOpenApiOperation = Oas3Operation;
 export type ApicraftOpenApiParameter = Oas3Parameter;
 export type ApicraftOpenApiPathItem = Oas3PathItem;
 export type ApicraftOpenApiReferenced<T> = Referenced<T>;
+export type ApicraftOpenApiResponse = Oas3Response;
 export type ApicraftOpenApi31Schema = Oas3_1Schema;
+export type ApicraftOpenApiSchema = ApicraftOpenApi31Schema | Oas3Schema;
 export type ApicraftOpenApiProblem = NormalizedProblem;
 export type ApicraftOpenApiConfig = Config;
 

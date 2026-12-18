@@ -12,7 +12,8 @@ import { HTTP_METHODS } from '@/src/types';
 
 export const resolve = <Value>(
   document: ApicraftOpenApiDocument,
-  value: ApicraftOpenApiReferenced<Value>
+  value: ApicraftOpenApiReferenced<Value>,
+  options?: { recursive?: boolean }
 ): Value => {
   if (!isRef(value)) return value;
 
@@ -29,6 +30,7 @@ export const resolve = <Value>(
       }
       target = Reflect.get(target, key);
     }
+    if (options?.recursive === false) return target as Value;
     value = target as ApicraftOpenApiReferenced<Value>;
   } while (isRef(value));
 
