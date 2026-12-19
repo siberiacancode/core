@@ -37,16 +37,16 @@ npx apicraft generate
 ApiCraft runs on Node.js 22.13 or later. Keep `export default apicraft([...])` in your config. The helper returns the configuration without generating files. Run `await generate(config)` to generate files from code. The CLI alone offers to install missing dependencies.
 
 ```ts
-import { generate, parseOpenApi } from '@siberiacancode/apicraft';
+import { generate, loadOpenApi } from '@siberiacancode/apicraft';
 
 import config from './apicraft.config';
 
-const document = await parseOpenApi('./api.yaml');
+const document = await loadOpenApi('./api.yaml');
 console.info(document.info?.title);
 await generate(config);
 ```
 
-`parseOpenApi` validates one OpenAPI 3.0 or 3.1 document and bundles its references using Redocly. It returns an `ApicraftOpenApiDocument` without writing output. Replace Hey API's `parser` settings with `filters` and plugin options. Remove third-party plugins and use the built-in plugin names.
+`loadOpenApi` validates one OpenAPI 3.0 or 3.1 document and bundles its references using Redocly. It returns an `ApicraftOpenApiDocument` without writing output. Replace Hey API's `parser` settings with `filters` and plugin options. Remove third-party plugins and use the built-in plugin names.
 
 ## CLI
 

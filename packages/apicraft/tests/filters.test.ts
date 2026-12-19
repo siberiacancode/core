@@ -1,6 +1,6 @@
 import type { ApicraftOperationEntry } from '@siberiacancode/apicraft';
 
-import { apicraft, parseOpenApi } from '@siberiacancode/apicraft';
+import { apicraft, loadOpenApi } from '@siberiacancode/apicraft';
 import { expect, it, vi } from 'vitest';
 
 import { createEngine } from '../bin/engine/createEngine';
@@ -78,7 +78,7 @@ it.each([/users/g, /users/y])('preserves %s flags and resets state for each valu
 
 it('runs match after built-in conditions and respects exclusions and schema dependencies', async () => {
   const responses = { 200: { description: 'OK' } };
-  const input = await parseOpenApi({
+  const input = await loadOpenApi({
     openapi: '3.0.3',
     info: { title: 'API', version: '1' },
     paths: {
@@ -143,7 +143,7 @@ it('rejects invalid match callbacks and non-boolean results', async () => {
   };
   const config = (filters: unknown) => [{ input, output: 'client', filters }];
   expect(() => createEngine(config({ include: { match: true } }))).toThrow('match');
-  const document = await parseOpenApi(input);
+  const document = await loadOpenApi(input);
   const apply = (filters: unknown) =>
     filterDocument(document, createEngine(config(filters)).options[0].filters);
   expect(() => apply({ include: [{ methods: ['POST'] }, { match: () => 'false' }] })).toThrow(

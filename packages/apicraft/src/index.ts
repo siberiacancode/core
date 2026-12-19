@@ -1,6 +1,6 @@
 export * from './types';
 export * from './utils';
-export { loadInput as parseOpenApi } from '@/bin/engine/loadInput';
+export { loadOpenApi } from '@/bin/engine/loadOpenApi';
 export type {
   ApicraftConfig,
   ApicraftFilterRule,
