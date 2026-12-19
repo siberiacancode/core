@@ -70,8 +70,10 @@ export const loadOpenApi = async (
     let response;
     try {
       response = await fetches.get<string>(url.href, { parse: 'text' });
-    } catch {
-      throw new Error(`apicraft: Failed to fetch data from ${url.origin}${url.pathname}`);
+    } catch (error) {
+      throw new Error(`apicraft: Failed to fetch data from ${url.origin}${url.pathname}`, {
+        cause: error
+      });
     }
 
     const resolvedUrl = new URL(response.url || url.href);
@@ -87,7 +89,7 @@ export const loadOpenApi = async (
     if (document instanceof Error) throw document;
   }
 
-  if (!document) {
+  if (!document?.parsed) {
     throw new Error('apicraft: Invalid source. Expected an OpenAPI object, a file path, or a URL.');
   }
 
@@ -118,8 +120,8 @@ export const loadOpenApi = async (
       errors = result.problems.filter((problem) => problem.severity === 'error');
       if (!errors.length) return result.bundle.parsed as ApicraftOpenApiDocument;
     }
-  } catch {
-    throw new Error(`apicraft: Failed to process ${document.source.absoluteRef}`);
+  } catch (error) {
+    throw new Error(`apicraft: Failed to process ${document.source.absoluteRef}`, { cause: error });
   }
 
   const messages = errors.map((problem) => {
