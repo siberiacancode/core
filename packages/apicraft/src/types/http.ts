@@ -2,15 +2,15 @@ import type { FetchesResponse, RequestOptions } from '@siberiacancode/fetches';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import type { FetchOptions } from 'ofetch';
 
-export type FetchesRequestParams<Params> = Omit<Params, 'url'> & {
+export type ApicraftFetchesRequestParams<Params> = Omit<Params, 'url'> & {
   config?: RequestOptions;
 };
 
-export type AxiosRequestParams<Params> = Omit<Params, 'url'> & {
+export type ApicraftAxiosRequestParams<Params> = Omit<Params, 'url'> & {
   config?: Partial<AxiosRequestConfig>;
 };
 
-export type OfetchRequestParams<Params> = Omit<Params, 'url'> & {
+export type ApicraftOfetchRequestParams<Params> = Omit<Params, 'url'> & {
   config?: Partial<FetchOptions>;
 };
 

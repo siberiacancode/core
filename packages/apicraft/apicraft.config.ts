@@ -9,7 +9,7 @@ const apicraftConfig = apicraft([
     input: 'example-apiV1.yaml',
     output: 'generated/axios-class',
     groupBy: 'class',
-    plugins: ['faker', { name: 'typescript', case: 'PascalCase' }]
+    plugins: ['faker', { name: 'typescript' }]
   },
   {
     input: 'example-apiV1.yaml',

@@ -67,7 +67,6 @@
   "dependencies": {
     "@antfu/install-pkg": "^2.0.1",
     "@clack/prompts": "^1.7.0",
-    "@hey-api/openapi-ts": "0.82.5",
     "@redocly/openapi-core": "2.94.0",
     "@siberiacancode/fetches": "^1.14.1",
     "@tanstack/react-query": "^5.101.4",
