@@ -1,11 +1,15 @@
-import { apicraft } from '@siberiacancode/apicraft';
+// TEST CONFIG
 
-export default apicraft([
+// eslint-disable-next-line antfu/no-import-dist
+import { apicraft } from './dist/esm/index.mjs';
+// import { apicraft } from '@siberiacancode/apicraft';
+
+const apicraftConfig = apicraft([
   {
     input: 'example-apiV1.yaml',
     output: 'generated/axios-class',
     groupBy: 'class',
-    plugins: ['faker']
+    plugins: ['faker', { name: 'typescript' }]
   },
   {
     input: 'example-apiV1.yaml',
@@ -17,3 +21,5 @@ export default apicraft([
     plugins: ['tanstack']
   }
 ]);
+
+export default apicraftConfig;

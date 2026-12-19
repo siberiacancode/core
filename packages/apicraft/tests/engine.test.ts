@@ -1,5 +1,5 @@
 import { apicraft, generate } from '@siberiacancode/apicraft';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -141,6 +141,23 @@ it('imports config without writing and exposes identical CLI and public entry po
   execFileSync(process.execPath, [join(__dirname, '../dist/bin/bin.mjs'), '-c', file]);
 
   expect(await readFile(join(output, 'index.ts'), 'utf8')).toBe(expected);
+});
+
+it('reports generation errors once and exits with a failure status', async () => {
+  const file = join(directory, 'config.cjs');
+  await writeFile(
+    file,
+    "module.exports = [{ input: async () => { throw new Error('Source unavailable'); }, output: 'client' }];"
+  );
+
+  const result = spawnSync(process.execPath, [join(__dirname, '../dist/bin/bin.mjs'), '-c', file], {
+    cwd: directory,
+    encoding: 'utf8'
+  });
+
+  expect(result.status).toBe(1);
+  expect(result.stderr.trim()).toBe('ApiCraft generation failed: Source unavailable');
+  expect(result.stdout).not.toContain('Generation done');
 });
 
 it('loads one source per config and keeps clients with overlapping routes independent', async () => {

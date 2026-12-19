@@ -4,7 +4,7 @@ import { hideBin } from 'yargs/helpers';
 
 import { generate } from './generate';
 
-export const cli = () =>
+export const cli = async () =>
   yargs(hideBin(process.argv))
     .scriptName('apicraft')
     .usage('Usage: $0 [args]')
@@ -14,4 +14,7 @@ export const cli = () =>
     .alias('v', 'version')
     .help()
     .alias('h', 'help')
+    .fail((message, error) => {
+      throw error ?? new Error(message);
+    })
     .parseAsync();

@@ -1,6 +1,4 @@
 import type {
-  Config,
-  NormalizedProblem,
   Oas3_1Definition,
   Oas3_1Schema,
   Oas3Definition,
@@ -21,8 +19,6 @@ export type ApicraftOpenApiParameter = Oas3Parameter;
 export type ApicraftOpenApiPathItem = Oas3PathItem;
 export type ApicraftOpenApiReferenced<T> = Referenced<T>;
 export type ApicraftOpenApi31Schema = Oas3_1Schema;
-export type ApicraftOpenApiProblem = NormalizedProblem;
-export type ApicraftOpenApiConfig = Config;
 
 export const HTTP_METHODS = [
   'get',
