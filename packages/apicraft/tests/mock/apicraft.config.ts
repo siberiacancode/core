@@ -1,7 +1,6 @@
-import type { ApicraftOption } from '@/bin/schemas';
+import type { ApicraftOption } from '@siberiacancode/apicraft';
 
-// eslint-disable-next-line antfu/no-import-dist
-import { apicraft } from '../../dist/esm/index.mjs';
+import { apicraft } from '@siberiacancode/apicraft';
 
 export const options: ApicraftOption[] = [];
 for (const instance of ['axios', 'fetches', 'ofetch'] as const) {

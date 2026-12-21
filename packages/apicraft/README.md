@@ -32,6 +32,22 @@ Then use:
 npx apicraft generate
 ```
 
+## Migrating from the previous release
+
+ApiCraft runs on Node.js 22.13 or later. Keep `export default apicraft([...])` in your config. The helper returns the configuration without generating files. Run `await generate(config)` to generate files from code. The CLI alone offers to install missing dependencies.
+
+```ts
+import { generate, loadOpenApi } from '@siberiacancode/apicraft';
+
+import config from './apicraft.config';
+
+const document = await loadOpenApi('./api.yaml');
+console.info(document.info?.title);
+await generate(config);
+```
+
+`loadOpenApi` validates one OpenAPI 3.0 or 3.1 document and bundles its references using Redocly. It returns an `ApicraftOpenApiDocument` without writing output. Replace Hey API's `parser` settings with `filters` and plugin options. Remove third-party plugins and use the built-in plugin names.
+
 ## CLI
 
 ### generate
@@ -50,36 +66,73 @@ Apicraft consumes an array of options exported from `apicraft.config.ts`.
 
 ### `input`
 
-`input` accepts either a direct path/object value or an async/sync function that returns that value.
-This is useful when the OpenAPI source needs to be resolved dynamically before generation starts.
+Each configuration takes one OpenAPI source and generates an independent client. Use a YAML or JSON file path, a URL, a document object, or a synchronous or asynchronous function that returns one of these. When fetching JSON yourself, return the parsed document with `response.json()`.
+
+For multiple specifications, add a separate configuration for each one.
 
 ```ts
 import { apicraft } from '@siberiacancode/apicraft';
 
 export default apicraft([
   {
-    input: async () => {
-      const schema = await getSchema();
-
-      return schema;
-    },
-    // input: 'api.yaml',
-    // input: 'http://api.example.com/api.yaml',
-    // input: {
-    //   version: '3.0.0',
-    //   paths: {
-    //     '/api/users': {
-    //       get: {
-    //         operationId: 'getUser'
-    //       }
-    //     }
-    //   }
-    // },
-    output: 'generated/api',
-    instance: 'fetches'
+    input: './users.yaml',
+    output: './generated/users',
+    filters: {
+      include: { paths: ['/api/users/**'], methods: ['GET'] },
+      exclude: { deprecated: true },
+      schemas: ['Shared*']
+    }
+  },
+  {
+    input: () => 'https://example.org/orders.json',
+    output: './generated/orders',
+    filters: { include: { tags: ['orders'], operationIds: [/^list/] } }
   }
 ]);
 ```
+
+### `filters`
+
+Use `include` and `exclude` to select operations by path, method, tag, operation ID or deprecation status. All conditions in one rule must match. Any rule in an array can match. Exclusions take priority.
+
+Paths, tags, operation IDs and schema names accept exact strings, regular expressions and wildcards. Paths are matched against the original OpenAPI path before applying `baseUrl`. A trailing slash matters.
+
+| Path pattern               | Matches                                                       |
+| -------------------------- | ------------------------------------------------------------- |
+| `/users/{id}`              | The exact OpenAPI path `/users/{id}`                          |
+| `/users/:id` or `/users/*` | One nonempty segment, including `/users/{id}` and `/users/me` |
+| `/users/**`                | Any suffix after `/users/`, including nested paths            |
+| `/users/list*`             | A segment beginning with `list`, including `list` itself      |
+
+Add a synchronous `match` function to either rule to check operation metadata. It runs after the other conditions pass and must return `true` or `false`. Its argument is an `ApicraftOperationEntry` with the original `path`, lowercase `method`, OpenAPI `operation` and merged path and operation `parameters`.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  {
+    input: './api.yaml',
+    output: './generated',
+    filters: {
+      include: [
+        {
+          paths: ['/users/:id'],
+          methods: ['GET'],
+          match: ({ parameters }) => parameters.some((param) => param.in === 'query')
+        },
+        { tags: ['public'] }
+      ],
+      exclude: { match: ({ operation }) => operation.operationId?.startsWith('internal') ?? false }
+    }
+  }
+]);
+```
+
+Without filters all models are kept. With operation filters, the client includes every model referenced by selected operations, including indirect and recursive dependencies. Set `schemas` to an array of original model name patterns to include extra models, `'all'` to include every model or `'used'` to keep only dependencies.
+
+### `output`
+
+Use a directory path or `{ path: './generated', clean: true, indexFile: false }`. The index is enabled by default. Cleaning is opt-in and removes only files carrying ApiCraft's generated header. On macOS and Windows use native paths for output directories. Generated module imports use forward slashes.
 
 ### `baseUrl`
 
