@@ -4,11 +4,12 @@
   "compilerOptions": {
     "composite": false,
     "baseUrl": ".",
+    "moduleResolution": "bundler",
     "paths": {
       "@/*": ["./*"]
     },
     "allowJs": true,
     "sourceMap": true
   },
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "generated"]
 }

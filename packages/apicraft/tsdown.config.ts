@@ -15,7 +15,7 @@ export default defineConfig([
     fixedExtension: true,
     format: 'es',
     outDir: 'dist/esm',
-    platform: 'neutral',
+    platform: 'node',
     sourcemap: true,
     minify: true,
     target: 'esnext'
@@ -26,10 +26,11 @@ export default defineConfig([
     fixedExtension: true,
     format: 'cjs',
     outDir: 'dist/cjs',
+    deps: { alwaysBundle: ['@siberiacancode/fetches'] },
     outputOptions: {
       exports: 'named'
     },
-    platform: 'neutral',
+    platform: 'node',
     sourcemap: true,
     target: 'esnext'
   }
