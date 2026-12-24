@@ -1,57 +1,40 @@
 import type { IR } from '@hey-api/openapi-ts';
 
+import { capitalize } from './capitalize';
+
 export interface GetRequestResponseInfoResult {
   hasErrorResponse: boolean;
   hasSuccessResponse: boolean;
+  requestErrorTypeName: string;
+  requestResponseTypeName: string;
 }
 
-export const getRequestResponseInfo = (request: IR.OperationObject) => {
-  const responses = request.responses ?? {};
-  const result: GetRequestResponseInfoResult = {
-    hasSuccessResponse: false,
-    hasErrorResponse: false
-  };
+export const getRequestResponseInfo = ({
+  id,
+  responses = {}
+}: IR.OperationObject): GetRequestResponseInfoResult => {
+  const name = capitalize(id);
+  let hasSuccessResponse = false;
+  let hasErrorResponse = false;
 
-  const isUnknownSchema = (schema: IR.SchemaObject | undefined) =>
-    !schema || schema.type === 'unknown' || (schema.type === 'object' && !schema.properties);
-
-  if (
-    Object.entries(responses).some(
-      ([code, response]) => /^2.*$/.test(code) && !isUnknownSchema(response?.schema)
-    )
-  ) {
-    result.hasSuccessResponse = true;
-  }
-  if (
-    Object.entries(responses).some(
-      ([code, response]) => /^[45].*$/.test(code) && !isUnknownSchema(response?.schema)
-    )
-  ) {
-    result.hasErrorResponse = true;
-  }
-
-  let defaultResponse: IR.ResponseObject | undefined;
   for (const [code, response] of Object.entries(responses)) {
-    if (code === 'default' && response) defaultResponse = response;
-  }
-  if (!defaultResponse) return result;
-
-  const defaultResponseDescription = (defaultResponse.schema.description ?? '').toLocaleLowerCase();
-  const defaultResponseRef = (defaultResponse.schema.$ref ?? '').toLocaleLowerCase();
-
-  const successKeywords = ['success'];
-  if (
-    successKeywords.some(
-      (successKeyword) =>
-        defaultResponseDescription.includes(successKeyword) ||
-        defaultResponseRef.includes(successKeyword)
-    )
-  ) {
-    result.hasSuccessResponse = true;
-    return result;
+    if (!response) continue;
+    if (code.startsWith('2')) hasSuccessResponse = true;
+    if (/^[45]/.test(code)) hasErrorResponse = true;
   }
 
-  result.hasErrorResponse = true;
+  const fallback = responses.default?.schema;
+  if (fallback) {
+    const description = `${fallback.description ?? ''} ${fallback.$ref ?? ''}`;
+    const isSuccess = !hasSuccessResponse || /success/i.test(description);
+    if (isSuccess) hasSuccessResponse = true;
+    if (!isSuccess || /error|problem/i.test(description)) hasErrorResponse = true;
+  }
 
-  return result;
+  return {
+    hasSuccessResponse,
+    hasErrorResponse,
+    requestResponseTypeName: `${name}Responses`,
+    requestErrorTypeName: `${name}Errors`
+  };
 };

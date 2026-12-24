@@ -9,7 +9,7 @@ interface GetImportRequestParams {
   requestName: string | string[];
 }
 
-// import type { requestName } from './requestName.gen';
+// import { requestName } from './requestName.gen';
 export const getImportRequest = ({
   folderPath,
   requestFilePath,

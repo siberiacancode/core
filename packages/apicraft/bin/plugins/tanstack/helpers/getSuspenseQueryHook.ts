@@ -6,13 +6,14 @@ import { capitalize } from '@/bin/plugins/helpers/';
 
 import type { TanstackPlugin } from '../types';
 
+import { getHookErrorType } from './getHookErrorType';
 import { getQueryKey } from './getQueryKey';
 
 interface GetSuspenseQueryHookParams {
   hookName: string;
   optionsFunctionName: string;
   plugin: TanstackPlugin['Instance'];
-  requestErrorTypeName: string;
+  requestErrorTypeName?: string;
   requestInfo: GetRequestInfoResult;
   requestName: string;
 }
@@ -96,9 +97,7 @@ export const getSuspenseQueryHook = ({
                 undefined,
                 ts.factory.createIdentifier('TError'),
                 undefined,
-                ts.factory.createTypeReferenceNode(
-                  ts.factory.createIdentifier(requestErrorTypeName)
-                )
+                getHookErrorType(requestErrorTypeName)
               )
             ],
             [
@@ -221,9 +220,7 @@ export const getSuspenseQueryHook = ({
                 undefined,
                 ts.factory.createIdentifier('TError'),
                 undefined,
-                ts.factory.createTypeReferenceNode(
-                  ts.factory.createIdentifier(requestErrorTypeName)
-                )
+                getHookErrorType(requestErrorTypeName)
               )
             ],
             [

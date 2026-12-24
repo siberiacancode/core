@@ -19,29 +19,26 @@ export const composedHandler: TanstackPlugin['Handler'] = ({ plugin }) =>
     const requestFilePath = getRequestFilePath({
       groupBy: plugin.config.groupBy,
       output: plugin.output,
-      requestName,
-      request
+      request,
+      requestName
     });
 
     generateQueryHookFile({
       plugin,
       requestFilePath,
       requestInfo,
-      requestName,
-      request
+      requestName
     });
     generateSuspenseQueryHookFile({
       plugin,
       requestFilePath,
       requestInfo,
-      requestName,
-      request
+      requestName
     });
     generateMutationHookFile({
       plugin,
       requestFilePath,
       requestInfo,
-      requestName,
-      request
+      requestName
     });
   });

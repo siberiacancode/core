@@ -1,12 +1,9 @@
-import type { IR } from '@hey-api/openapi-ts';
-
 import nodePath from 'node:path';
 
 import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
 
 import {
   capitalize,
-  getImportInstance,
   getImportRequest,
   getImportTypes,
   getRequestErrorTypeName
@@ -24,7 +21,6 @@ import {
 
 interface GenerateQueryHookParams {
   plugin: TanstackPlugin['Instance'];
-  request: IR.OperationObject;
   requestFilePath: string;
   requestInfo: GetRequestInfoResult;
   requestName: string;
@@ -34,8 +30,7 @@ export const generateQueryHookFile = ({
   plugin,
   requestFilePath,
   requestInfo,
-  requestName,
-  request
+  requestName
 }: GenerateQueryHookParams) => {
   const hookName = `use${capitalize(requestName)}Query`;
   const hookFilePath = `${nodePath.dirname(requestFilePath).replace('requests', 'hooks')}/${hookName}`;
@@ -46,50 +41,35 @@ export const generateQueryHookFile = ({
   });
 
   // import type { UseQueryOptions, DefaultError } from '@tanstack/react-query';
-  hookFile.add(
-    getTanstackTypeImport([
-      'UseQueryOptions',
-      ...(!requestInfo.hasErrorResponse ? [DEFAULT_REQUEST_ERROR_TYPE_NAME] : [])
-    ])
-  );
+  hookFile.add(getTanstackTypeImport(['UseQueryOptions', DEFAULT_REQUEST_ERROR_TYPE_NAME]));
 
   // import { queryOptions, useQuery } from '@tanstack/react-query';
   hookFile.add(getTanstackImport(['queryOptions', 'useQuery']));
 
-  let requestErrorTypeName = DEFAULT_REQUEST_ERROR_TYPE_NAME;
-  if (requestInfo.hasErrorResponse) {
-    requestErrorTypeName = getRequestErrorTypeName(request.id);
-    // import type { RequestNameError } from 'generated/types.gen';
+  const requestErrorTypeName = requestInfo.hasErrorResponse
+    ? getRequestErrorTypeName(requestName)
+    : undefined;
+  if (requestErrorTypeName) {
+    // import type { RequestNameRequestError } from './requestName.gen';
     hookFile.add(
       getImportTypes({
         folderPath: hookFolderPath,
+        filePath: requestFilePath,
         generateOutput: plugin.config.generateOutput,
         typeNames: [requestErrorTypeName]
       })
     );
   }
 
-  if (plugin.config.groupBy === 'class') {
-    // import { instance } from '../../instance.gen';
-    hookFile.add(
-      getImportInstance({
-        output: plugin.output,
-        folderPath: hookFolderPath,
-        generateOutput: plugin.config.generateOutput
-      })
-    );
-  }
-  if (plugin.config.groupBy === 'paths' || plugin.config.groupBy === 'tags') {
-    // import type { requestName } from './requestName.gen';
-    hookFile.add(
-      getImportRequest({
-        folderPath: hookFolderPath,
-        requestFilePath,
-        requestName,
-        generateOutput: plugin.config.generateOutput
-      })
-    );
-  }
+  // import { requestName } from './requestName.gen';
+  hookFile.add(
+    getImportRequest({
+      folderPath: hookFolderPath,
+      requestFilePath,
+      requestName,
+      generateOutput: plugin.config.generateOutput
+    })
+  );
 
   // type RequestNameHookData = Awaited<ReturnType<typeof requestName>>;
   hookFile.add(getHookDataType({ requestName, plugin }));

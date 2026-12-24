@@ -1,6 +1,8 @@
 import nodePath from 'node:path';
 import ts from 'typescript';
 
+import { getRuntimeInstanceStatements } from '@/bin/plugins/helpers';
+
 import type { AxiosPlugin } from '../types';
 
 import { getImportAxios } from './getImportAxios';
@@ -10,6 +12,11 @@ export const addInstanceFile = (plugin: AxiosPlugin['Instance']) => {
     id: 'axiosInstance',
     path: nodePath.normalize(`${plugin.output}/instance`)
   });
+
+  if (plugin.config.runtimeInstancePath) {
+    instanceFile.add(...getRuntimeInstanceStatements(plugin));
+    return;
+  }
 
   // import axios from 'axios';
   const importAxios = getImportAxios();

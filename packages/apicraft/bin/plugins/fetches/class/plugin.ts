@@ -5,15 +5,14 @@ import {
   capitalize,
   generateRequestName,
   getApicraftImport,
-  getApicraftTypeImport,
   getImportRuntimeInstance,
-  getImportRuntimeResponseType,
   getImportTypes,
-  getRequestErrorTypeName,
+  getRequestErrorType,
   getRequestInfo,
   getRequestParamsType,
   getRequestReturnType,
-  hasRuntimeResponseType
+  getRequestTypeImports,
+  getRuntimeInstanceStatements
 } from '@/bin/plugins/helpers';
 
 import type { FetchesPlugin } from '../types';
@@ -37,10 +36,8 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
   const serializers = new Set<string>();
   const typeImportNames = new Set<string>();
   const typeStatements: ts.Statement[] = [];
+  const errorStatements: ts.Statement[] = [];
   const classElements: ts.ClassElement[] = [];
-  const useRuntimeResponseType =
-    !!plugin.config.runtimeInstancePath &&
-    hasRuntimeResponseType(plugin.config.runtimeInstancePath);
 
   plugin.forEach('operation', (event) => {
     const request = event.operation;
@@ -51,29 +48,26 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
     const requestDataTypeName = `${capitalize(request.id)}Data`;
     typeImportNames.add(requestDataTypeName);
 
-    const requestResponseTypeName = `${capitalize(request.id)}Response`;
+    const { requestResponseTypeName, requestErrorTypeName } = requestInfo;
     if (requestInfo.hasSuccessResponse) typeImportNames.add(requestResponseTypeName);
-    const requestErrorTypeName = getRequestErrorTypeName(request.id);
     if (requestInfo.hasErrorResponse) typeImportNames.add(requestErrorTypeName);
 
     const requestParamsTypeName = `${capitalize(requestName)}RequestParams`;
     typeStatements.push(
       getRequestParamsType({
-        instanceName: 'fetches',
+        instanceName: plugin.name,
         requestInfo,
         requestDataTypeName,
         requestParamsTypeName
       })
     );
 
-    // Promise<ApicraftFetchesResponse<Response, Error>>
-    const requestReturnType = getRequestReturnType({
-      useRuntimeResponseType,
-      instanceName: 'fetches',
-      requestInfo,
-      requestResponseTypeName,
-      requestErrorTypeName
-    });
+    if (requestInfo.hasErrorResponse) {
+      errorStatements.push(getRequestErrorType(requestName, requestErrorTypeName));
+    }
+
+    // Promise<ApiResponse<RequestResponses, RequestErrors>>
+    const requestReturnType = getRequestReturnType(requestInfo);
 
     // ({ path, body, query, config }: RequestParams)
     const requestParameter = getFetchesRequestParameterDeclaration({
@@ -110,18 +104,19 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
     );
   });
 
-  // import type { RequestData, RequestResponse, ... } from './types.gen';
+  // import type { RequestData, RequestResponses, RequestErrors, ... } from './types.gen';
   const importTypes = getImportTypes({
-    typeNames: Array.from(typeImportNames),
+    typeNames: [...typeImportNames],
     folderPath: classFolderPath,
     generateOutput: plugin.config.generateOutput
   });
 
   // import type { FetchesRequestParams, ... } from '@siberiacancode/apicraft';
-  const importApicraftTypes = getApicraftTypeImport([
-    'FetchesRequestParams',
-    ...(!useRuntimeResponseType ? ['ApicraftFetchesResponse'] : [])
-  ]);
+  const importApicraftTypes = getRequestTypeImports(
+    plugin,
+    classFolderPath,
+    !!errorStatements.length
+  );
 
   // import type { FetchesInstance, FetchesParams } from '@siberiacancode/fetches';
   const importFetchesTypes = ts.factory.createImportDeclaration(
@@ -241,20 +236,11 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
     )
   );
 
-  classFile.add(importApicraftTypes);
+  classFile.add(...importApicraftTypes);
   if (serializers.size) classFile.add(getApicraftImport([...serializers]));
   classFile.add(importTypes);
   classFile.add(importFetchesTypes);
 
-  if (useRuntimeResponseType) {
-    // import type { ApicraftApiResponse } from runtimeInstancePath;
-    classFile.add(
-      getImportRuntimeResponseType({
-        folderPath: classFolderPath,
-        runtimeInstancePath: plugin.config.runtimeInstancePath!
-      })
-    );
-  }
   if (plugin.config.runtimeInstancePath) {
     // import { instance as runtimeInstance } from runtimeInstancePath;
     classFile.add(
@@ -263,13 +249,16 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
         runtimeInstancePath: plugin.config.runtimeInstancePath
       })
     );
+    classFile.add(...getRuntimeInstanceStatements(plugin));
   }
+
   if (!plugin.config.runtimeInstancePath) {
     // import fetches from '@siberiacancode/fetches';
     classFile.add(getImportFetches());
   }
 
-  typeStatements.forEach((alias) => classFile.add(alias));
+  classFile.add(...typeStatements);
+  classFile.add(...errorStatements);
   classFile.add(classDeclaration);
   classFile.add(classInstance);
 };
