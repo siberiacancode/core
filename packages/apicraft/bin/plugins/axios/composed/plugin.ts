@@ -5,16 +5,14 @@ import {
   capitalize,
   generateRequestName,
   getApicraftImport,
-  getApicraftTypeImport,
   getImportInstance,
-  getImportRuntimeResponseType,
   getImportTypes,
-  getRequestErrorTypeName,
+  getRequestErrorType,
   getRequestFilePath,
   getRequestInfo,
   getRequestParamsType,
   getRequestReturnType,
-  hasRuntimeResponseType
+  getRequestTypeImports
 } from '@/bin/plugins/helpers';
 
 import type { AxiosPlugin } from '../types';
@@ -26,10 +24,7 @@ import {
 } from '../helpers';
 
 export const composedHandler: AxiosPlugin['Handler'] = ({ plugin }) => {
-  if (!plugin.config.runtimeInstancePath) addInstanceFile(plugin);
-  const useRuntimeResponseType =
-    !!plugin.config.runtimeInstancePath &&
-    hasRuntimeResponseType(plugin.config.runtimeInstancePath);
+  addInstanceFile(plugin);
 
   plugin.forEach('operation', (event) => {
     const request = event.operation;
@@ -50,19 +45,20 @@ export const composedHandler: AxiosPlugin['Handler'] = ({ plugin }) => {
 
     const requestParamsTypeName = `${capitalize(requestName)}RequestParams`;
     const requestDataTypeName = `${capitalize(request.id)}Data`;
-    const requestResponseTypeName = `${capitalize(request.id)}Response`;
-    const requestErrorTypeName = getRequestErrorTypeName(request.id);
+    const { requestResponseTypeName, requestErrorTypeName } = requestInfo;
 
     const requestFolderPath = nodePath.dirname(
       `${plugin.config.generateOutput}/${requestFilePath}`
     );
 
     // import type { AxiosRequestParams, ... } from '@siberiacancode/apicraft';
-    const importApicraftTypes = getApicraftTypeImport([
-      'AxiosRequestParams',
-      ...(!useRuntimeResponseType ? ['ApicraftAxiosResponse'] : [])
-    ]);
-    // import type { RequestData, RequestResponse } from 'generated/types.gen';
+    // import type { ApiResponse, ApiError } from './instance.gen';
+    const importApicraftTypes = getRequestTypeImports(
+      plugin,
+      requestFolderPath,
+      requestInfo.hasErrorResponse
+    );
+    // import type { RequestData, RequestResponses, RequestErrors } from 'generated/types.gen';
     const importTypes = getImportTypes({
       typeNames: [
         requestDataTypeName,
@@ -77,26 +73,19 @@ export const composedHandler: AxiosPlugin['Handler'] = ({ plugin }) => {
     const importInstance = getImportInstance({
       folderPath: requestFolderPath,
       output: plugin.output,
-      generateOutput: plugin.config.generateOutput,
-      runtimeInstancePath: plugin.config.runtimeInstancePath
+      generateOutput: plugin.config.generateOutput
     });
 
     // type RequestParams = AxiosRequestParams<RequestData>;
     const requestParamsType = getRequestParamsType({
-      instanceName: 'axios',
+      instanceName: plugin.name,
       requestInfo,
       requestDataTypeName,
       requestParamsTypeName
     });
 
-    // Promise<ApicraftAxiosResponse<Response, Error>>
-    const requestReturnType = getRequestReturnType({
-      useRuntimeResponseType,
-      instanceName: 'axios',
-      requestInfo,
-      requestResponseTypeName,
-      requestErrorTypeName
-    });
+    // Promise<ApiResponse<RequestResponses, RequestErrors>>
+    const requestReturnType = getRequestReturnType(requestInfo);
 
     // export const request = ({ path, body, query, config }) => ...
     const requestFunction = ts.factory.createVariableStatement(
@@ -133,20 +122,15 @@ export const composedHandler: AxiosPlugin['Handler'] = ({ plugin }) => {
       )
     );
 
-    requestFile.add(importApicraftTypes);
+    requestFile.add(...importApicraftTypes);
     if (requestInfo.bodySerializer)
       requestFile.add(getApicraftImport([requestInfo.bodySerializer]));
     requestFile.add(importTypes);
-    if (useRuntimeResponseType) {
-      requestFile.add(
-        getImportRuntimeResponseType({
-          folderPath: requestFolderPath,
-          runtimeInstancePath: plugin.config.runtimeInstancePath!
-        })
-      );
-    }
     requestFile.add(importInstance);
     requestFile.add(requestParamsType);
+    if (requestInfo.hasErrorResponse) {
+      requestFile.add(getRequestErrorType(requestName, requestErrorTypeName));
+    }
     requestFile.add(requestFunction);
   });
 };

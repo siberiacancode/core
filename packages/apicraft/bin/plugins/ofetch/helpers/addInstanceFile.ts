@@ -1,6 +1,8 @@
 import nodePath from 'node:path';
 import ts from 'typescript';
 
+import { getRuntimeInstanceStatements } from '@/bin/plugins/helpers';
+
 import type { OFetchPlugin } from '../types';
 
 import { getImportOfetch } from './getImportOfetch';
@@ -12,6 +14,11 @@ export const addInstanceFile = (plugin: OFetchPlugin['Instance']) => {
     id: 'ofetchInstance',
     path: nodePath.normalize(`${plugin.output}/instance`)
   });
+
+  if (plugin.config.runtimeInstancePath) {
+    instanceFile.add(...getRuntimeInstanceStatements(plugin));
+    return;
+  }
 
   // import { ofetch } from 'ofetch';
   const importOfetch = getImportOfetch();

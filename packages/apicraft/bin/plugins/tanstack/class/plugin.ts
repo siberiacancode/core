@@ -5,7 +5,7 @@ import nodePath from 'node:path';
 import {
   capitalize,
   generateRequestName,
-  getImportInstance,
+  getImportRequest,
   getImportTypes,
   getRequestErrorTypeName,
   getRequestInfo
@@ -13,6 +13,7 @@ import {
 
 import type { TanstackPlugin } from '../types';
 
+import { DEFAULT_REQUEST_ERROR_TYPE_NAME } from '../constants';
 import {
   getHookDataType,
   getMutationHook,
@@ -22,8 +23,6 @@ import {
   getTanstackTypeImport
 } from '../helpers';
 
-const DEFAULT_REQUEST_ERROR_TYPE_NAME = 'DefaultError';
-
 export const classHandler: TanstackPlugin['Handler'] = ({ plugin }) => {
   const hooksFile = plugin.createFile({
     id: 'hooks',
@@ -32,20 +31,16 @@ export const classHandler: TanstackPlugin['Handler'] = ({ plugin }) => {
 
   const hooks: ts.Statement[] = [];
   const requestErrorTypeNames: string[] = [];
-  let hasDefaultError = false;
 
   plugin.forEach('operation', (event) => {
     const request = event.operation;
     const requestName = generateRequestName(request, plugin.config.nameBy);
     const requestInfo = getRequestInfo(request);
 
-    let requestErrorTypeName = DEFAULT_REQUEST_ERROR_TYPE_NAME;
-    if (requestInfo.hasErrorResponse) {
-      requestErrorTypeName = getRequestErrorTypeName(request.id);
-      requestErrorTypeNames.push(requestErrorTypeName);
-    } else {
-      hasDefaultError = true;
-    }
+    const requestErrorTypeName = requestInfo.hasErrorResponse
+      ? getRequestErrorTypeName(requestName)
+      : undefined;
+    if (requestErrorTypeName) requestErrorTypeNames.push(requestErrorTypeName);
 
     hooks.push(getHookDataType({ requestName, plugin }));
     hooks.push(
@@ -80,33 +75,40 @@ export const classHandler: TanstackPlugin['Handler'] = ({ plugin }) => {
 
   const hooksFilePath = nodePath.normalize(`${plugin.output}/hooks`);
   const hooksFolderPath = nodePath.dirname(`${plugin.config.generateOutput}/${hooksFilePath}`);
+  const requestFilePath = `${plugin.output}/instance`;
   const imports: ts.ImportDeclaration[] = [
     // import type { UseSuspenseQueryOptions, UseQueryOptions, UseMutationOptions, DefaultError } from '@tanstack/react-query';
     getTanstackTypeImport([
       'UseSuspenseQueryOptions',
       'UseQueryOptions',
       'UseMutationOptions',
-      ...(hasDefaultError ? [DEFAULT_REQUEST_ERROR_TYPE_NAME] : [])
+      DEFAULT_REQUEST_ERROR_TYPE_NAME
     ]),
     // import { useQuery, useMutation, queryOptions, useSuspenseQuery } from '@tanstack/react-query';
-    getTanstackImport(['useQuery', 'useMutation', 'queryOptions', 'useSuspenseQuery']),
-    // import type { Type } from 'generated/types.gen';
-    ...(requestErrorTypeNames.length
-      ? [
-          getImportTypes({
-            folderPath: hooksFolderPath,
-            generateOutput: plugin.config.generateOutput,
-            typeNames: requestErrorTypeNames
-          })
-        ]
-      : []),
-    // import { instance } from '../../instance.gen';
-    getImportInstance({
-      output: plugin.output,
-      folderPath: plugin.config.generateOutput,
-      generateOutput: plugin.config.generateOutput
-    })
+    getTanstackImport(['useQuery', 'useMutation', 'queryOptions', 'useSuspenseQuery'])
   ];
+
+  if (requestErrorTypeNames.length) {
+    // import type { RequestName1RequestError, RequestName2RequestError } from './instance.gen';
+    imports.push(
+      getImportTypes({
+        folderPath: hooksFolderPath,
+        filePath: requestFilePath,
+        generateOutput: plugin.config.generateOutput,
+        typeNames: requestErrorTypeNames
+      })
+    );
+  }
+
+  // import { instance } from './instance.gen';
+  imports.push(
+    getImportRequest({
+      folderPath: hooksFolderPath,
+      generateOutput: plugin.config.generateOutput,
+      requestFilePath,
+      requestName: 'instance'
+    })
+  );
 
   hooksFile.add(...imports);
   hooksFile.add(...hooks);

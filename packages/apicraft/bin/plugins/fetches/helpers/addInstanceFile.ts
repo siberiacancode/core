@@ -1,6 +1,8 @@
 import nodePath from 'node:path';
 import ts from 'typescript';
 
+import { getRuntimeInstanceStatements } from '@/bin/plugins/helpers';
+
 import type { FetchesPlugin } from '../types';
 
 import { getImportFetches } from './getImportFetches';
@@ -10,6 +12,11 @@ export const addInstanceFile = (plugin: FetchesPlugin['Instance']) => {
     id: 'fetchesInstance',
     path: nodePath.normalize(`${plugin.output}/instance`)
   });
+
+  if (plugin.config.runtimeInstancePath) {
+    instanceFile.add(...getRuntimeInstanceStatements(plugin));
+    return;
+  }
 
   // import fetches from '@siberiacancode/fetches';
   const importFetches = getImportFetches();

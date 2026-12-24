@@ -4,10 +4,12 @@ import { capitalize } from '@/bin/plugins/helpers/';
 
 import type { TanstackPlugin } from '../types';
 
+import { getHookErrorType } from './getHookErrorType';
+
 interface GetMutationHookParams {
   hookName: string;
   plugin: TanstackPlugin['Instance'];
-  requestErrorTypeName: string;
+  requestErrorTypeName?: string;
   requestName: string;
 }
 
@@ -101,9 +103,7 @@ export const getMutationHook = ({
                 undefined,
                 ts.factory.createIdentifier('TError'),
                 undefined,
-                ts.factory.createTypeReferenceNode(
-                  ts.factory.createIdentifier(requestErrorTypeName)
-                )
+                getHookErrorType(requestErrorTypeName)
               ),
               ts.factory.createTypeParameterDeclaration(
                 undefined,
