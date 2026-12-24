@@ -70,8 +70,8 @@ importers:
         specifier: 2.18.1
         version: 2.18.1(@eslint/css@1.3.0)(@typescript-eslint/typescript-estree@8.74.0(typescript@5.9.3))(@typescript-eslint/utils@8.74.0(eslint@10.8.0(jiti@2.7.0))(typescript@5.9.3))(jiti@2.7.0)(storybook@10.5.8(@types/react@19.2.18)(prettier@3.10.2)(react-dom@19.2.6(react@19.2.8))(react@19.2.8))(tailwindcss@4.2.1)(ts-declaration-location@1.0.7(typescript@5.9.3))(typescript@5.9.3)(vitest@4.1.10)
       '@siberiacancode/fetches':
-        specifier: ^1.14.1
-        version: 1.14.1
+        specifier: ^1.15.0
+        version: 1.15.0
       '@siberiacancode/oxfmt':
         specifier: 1.0.1
         version: 1.0.1(oxfmt@0.81.0)
@@ -2211,8 +2211,8 @@ packages:
   '@siberiacancode/eslint@2.19.1':
     resolution: {integrity: sha512-lZu/FM0q+dLpV6SlTT3V7u8NAGbsc1m7D20nvknnptK6bzRCNOpEfE7CJmjYSaY413bWpWl+2zPCCXafTc5hTg==}
 
-  '@siberiacancode/fetches@1.14.1':
-    resolution: {integrity: sha512-JXoBRg3/MfgzUr5tMOpM83uL91lfxLtsuWyYDlRfUjHTCU7DsxNBe7net6CSJR6gi8Qgovu923zIC13KK0Xc+A==}
+  '@siberiacancode/fetches@1.15.0':
+    resolution: {integrity: sha512-UCrdx4mCv1ay+KF8x+cc4TREQ33V9hfmB1ouAjav8T4SxxX/u41wngG0z1zOfpbSAPuo4dAf6jqcg2jNrYwK0A==}
 
   '@siberiacancode/oxfmt@1.0.1':
     resolution: {integrity: sha512-UV7EI4DXtPsm8AfecO4P1urCL07zT5xanppUxqs7n8IC4HO9x+dc05bGvS4dfsv14JohWxAeLCea1btq9PsvZA==}
@@ -8798,7 +8798,7 @@ snapshots:
       - typescript
       - vitest
 
-  '@siberiacancode/fetches@1.14.1': {}
+  '@siberiacancode/fetches@1.15.0': {}
 
   '@siberiacancode/oxfmt@1.0.1(oxfmt@0.81.0)':
     dependencies:

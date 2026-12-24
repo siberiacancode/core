@@ -4,6 +4,7 @@ import ts from 'typescript';
 import {
   capitalize,
   generateRequestName,
+  getApicraftImport,
   getApicraftTypeImport,
   getImportInstance,
   getImportRuntimeResponseType,
@@ -133,6 +134,8 @@ export const composedHandler: AxiosPlugin['Handler'] = ({ plugin }) => {
     );
 
     requestFile.add(importApicraftTypes);
+    if (requestInfo.bodySerializer)
+      requestFile.add(getApicraftImport([requestInfo.bodySerializer]));
     requestFile.add(importTypes);
     if (useRuntimeResponseType) {
       requestFile.add(

@@ -59,7 +59,7 @@
   },
   "peerDependencies": {
     "@faker-js/faker": "^10",
-    "@siberiacancode/fetches": "^1",
+    "@siberiacancode/fetches": "^1.15.0",
     "@tanstack/react-query": "^5",
     "axios": "^1",
     "ofetch": "^1 || ^2"
@@ -79,7 +79,7 @@
   "devDependencies": {
     "@faker-js/faker": "^10.5.0",
     "@siberiacancode/eslint": "2.18.1",
-    "@siberiacancode/fetches": "^1.14.1",
+    "@siberiacancode/fetches": "^1.15.0",
     "@siberiacancode/oxfmt": "1.0.1",
     "@siberiacancode/tsconfig": "1.2.0",
     "@siberiacancode/vitest": "2.5.0",
