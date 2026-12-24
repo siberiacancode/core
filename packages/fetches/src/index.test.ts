@@ -1,6 +1,22 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+// @vitest-environment node
+import { beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 
-import fetches, { DEFAULT_VALIDATE_STATUS, ResponseError } from './index';
+import type { FetchesResponse } from './index';
+
+import fetches, {
+  DEFAULT_VALIDATE_STATUS,
+  ResponseError,
+  toFormData,
+  toURLSearchParams
+} from './index';
+
+interface User {
+  id: number;
+}
+
+interface CreateUserBody {
+  name: string;
+}
 
 const Fetches = fetches.Fetches;
 
@@ -17,6 +33,11 @@ const createMockResponse = (
 };
 
 const mockedFetch = vi.fn();
+
+const getSentRequest = () => {
+  const [[url, config]] = mockedFetch.mock.calls;
+  return new Request(new URL(url, 'https://example.com'), config);
+};
 
 beforeEach(() => {
   vi.stubGlobal('fetch', mockedFetch);
@@ -116,6 +137,30 @@ describe('baseURL and request URL', () => {
   });
 });
 
+describe('Request types', () => {
+  it('Should type request bodies independently of responses', () => {
+    const post = fetches.post<User, CreateUserBody>;
+    expectTypeOf(post).parameter(1).toEqualTypeOf<CreateUserBody | undefined>();
+    expectTypeOf(post).returns.toEqualTypeOf<Promise<FetchesResponse<User>>>();
+    expectTypeOf(fetches.put<User, CreateUserBody, User>).returns.toEqualTypeOf<Promise<User>>();
+    expectTypeOf(fetches.patch<User, CreateUserBody>)
+      .parameter(1)
+      .toEqualTypeOf<CreateUserBody | undefined>();
+    const call = fetches.call<User, CreateUserBody>;
+    expectTypeOf(call)
+      .parameter(2)
+      .exclude<undefined>()
+      .toHaveProperty('body')
+      .toEqualTypeOf<CreateUserBody | undefined>();
+    expectTypeOf(toFormData<CreateUserBody>)
+      .parameter(0)
+      .toEqualTypeOf<CreateUserBody>();
+    expectTypeOf(toURLSearchParams<CreateUserBody>)
+      .parameter(0)
+      .toEqualTypeOf<CreateUserBody>();
+  });
+});
+
 describe('Methods and body', () => {
   it('Should call fetch with method GET', async () => {
     mockedFetch.mockResolvedValueOnce(createMockResponse());
@@ -201,6 +246,106 @@ describe('Methods and body', () => {
     await fetches.call('GET', '/custom');
     expect(mockedFetch).toHaveBeenCalledWith('/custom', expect.objectContaining({ method: 'GET' }));
   });
+  it('Should let fetch generate the multipart boundary and preserve files', async () => {
+    mockedFetch.mockResolvedValueOnce(createMockResponse());
+    const api = fetches.create({ headers: { 'Content-Type': 'application/json' } });
+    const file = new File(['hello'], 'hello.txt');
+    const body = toFormData({ file, tags: ['a', 'b'], age: 0, active: false, skipped: null });
+    await api.post('/', body, { headers: { 'content-type': 'multipart/form-data' } });
+    const sent = getSentRequest();
+    expect(sent.headers.get('content-type')).toMatch(/^multipart\/form-data; boundary=/);
+    const form = await sent.formData();
+    expect(await (form.get('file') as File).text()).toBe('hello');
+    expect(form.getAll('tags')).toEqual(['a', 'b']);
+    expect(form.get('age')).toBe('0');
+    expect(form.get('active')).toBe('false');
+    expect(form.has('skipped')).toBe(false);
+    expect(api.headers['Content-Type']).toBe('application/json');
+  });
+
+  it('Should encode form fields using the same rules as query parameters', async () => {
+    mockedFetch.mockResolvedValueOnce(createMockResponse());
+    const fields = { q: 'a & b', ids: [1, 2], active: false, missing: undefined };
+    const api = fetches.create({ headers: { 'Content-Type': 'application/json' } });
+    await api.post('/', toURLSearchParams(fields), { query: fields });
+    const sent = getSentRequest();
+    expect(sent.headers.get('content-type')).toContain('application/x-www-form-urlencoded');
+    const encoded = 'q=a+%26+b&ids=1&ids=2&active=false';
+    expect(await sent.text()).toBe(encoded);
+    expect(sent.url).toContain(`?${encoded}`);
+  });
+
+  it.each([
+    { name: 'ArrayBuffer', body: new ArrayBuffer(4) },
+    { name: 'Uint8Array subarray', body: new Uint8Array([1, 2]).subarray(1) },
+    { name: 'DataView', body: new DataView(new ArrayBuffer(2)) },
+    { name: 'Blob', body: new Blob() },
+    { name: 'ReadableStream', body: new ReadableStream() },
+    { name: 'empty string', body: '' }
+  ])('Should pass $name through without JSON serialization', async ({ body }) => {
+    mockedFetch.mockResolvedValueOnce(createMockResponse());
+    const response = await fetches.patch('/', body);
+    expect(response.config.body).toBe(body);
+    expect(getSentRequest().headers.get('content-type')).not.toBe('application/json');
+  });
+});
+
+describe('Form serialization', () => {
+  it('Should use brackets for nested objects and index arrays of objects', () => {
+    interface Payload {
+      items: { id: number; note?: string | null }[];
+      user: { address: { city: string }; tags: string[] };
+    }
+    const fields: Payload = {
+      user: { address: { city: 'Moscow' }, tags: ['a', 'b'] },
+      items: [{ id: 1, note: null }, { id: 2 }]
+    };
+    const entries = [
+      ['user[address][city]', 'Moscow'],
+      ['user[tags]', 'a'],
+      ['user[tags]', 'b'],
+      ['items[0][id]', '1'],
+      ['items[1][id]', '2']
+    ];
+    expect(Array.from(toFormData<Payload>(fields).entries())).toEqual(entries);
+    expect(Array.from(toURLSearchParams<Payload>(fields).entries())).toEqual(entries);
+  });
+
+  it('Should preserve nested files', () => {
+    const avatar = new File(['hello'], 'avatar.txt');
+    expect(toFormData({ user: { avatar } }).get('user[avatar]')).toBe(avatar);
+  });
+
+  it('Should serialize dates as ISO strings under repeated keys', () => {
+    const dates = [new Date(0), new Date(1000)];
+    const expected = ['1970-01-01T00:00:00.000Z', '1970-01-01T00:00:01.000Z'];
+    expect(toFormData({ dates }).getAll('dates')).toEqual(expected);
+    expect(toURLSearchParams({ dates }).getAll('dates')).toEqual(expected);
+  });
+
+  it('Should reject files in URL search parameters', () => {
+    expect(() => toURLSearchParams({ avatar: new Blob() })).toThrow(
+      'Files require FormData: avatar'
+    );
+  });
+
+  it('Should identify unsupported nested fields', () => {
+    expect(() => toFormData({ user: { tags: new Set() } })).toThrow(
+      'Unsupported field: user[tags]'
+    );
+    expect(() => toURLSearchParams({ callback: () => true })).toThrow(
+      'Unsupported field: callback'
+    );
+  });
+
+  it('Should reject circular references', () => {
+    interface Item {
+      child?: Item;
+    }
+    const item: Item = {};
+    item.child = item;
+    expect(() => toURLSearchParams({ item })).toThrow(/Circular reference/);
+  });
 });
 
 describe('Headers', () => {
@@ -228,6 +373,33 @@ describe('Headers', () => {
         headers: expect.objectContaining({ 'x-custom': 'request' })
       })
     );
+  });
+
+  it('Should respect a request content type regardless of casing', async () => {
+    mockedFetch.mockResolvedValueOnce(createMockResponse());
+    const api = fetches.create({ headers: { 'content-type': 'application/json' } });
+    await api.post<User, CreateUserBody>(
+      '/',
+      { name: 'Ivan' },
+      {
+        headers: { 'Content-Type': 'application/vnd.api+json' }
+      }
+    );
+    expect(getSentRequest().headers.get('content-type')).toBe('application/vnd.api+json');
+  });
+
+  it('Should merge all header names case-insensitively', async () => {
+    const api = fetches.create({ headers: { Authorization: 'initial', Accept: 'text/plain' } });
+    api.setHeaders({ AUTHORIZATION: 'updated' });
+    mockedFetch.mockResolvedValueOnce(createMockResponse());
+
+    await api.get('/', { headers: { aCcEpT: 'application/json' } });
+
+    expect(mockedFetch.mock.calls[0][1].headers).toEqual({
+      authorization: 'updated',
+      accept: 'application/json'
+    });
+    expect(api.headers).toEqual({ authorization: 'updated', accept: 'text/plain' });
   });
 
   it('Should merge setHeaders into instance headers', async () => {
