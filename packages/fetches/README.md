@@ -16,6 +16,31 @@ import fetches from '@siberiacancode/fetches';
 const response = await fetches.get<User[]>('/users');
 ```
 
+## Typed request bodies
+
+`post`, `put`, `patch` and `call` accept `<Data, Body = RequestBody, Response = FetchesResponse<Data>>`. The body remains optional. When upgrading, move an existing custom response type from the second argument to the third, for example `post<User, RequestBody, CustomResponse>`.
+
+```typescript
+import fetches, { toFormData, toURLSearchParams } from '@siberiacancode/fetches';
+
+interface CreateUser {
+  name: string;
+}
+
+interface Upload {
+  avatar: File;
+  tags: string[];
+}
+
+await fetches.post<User, CreateUser>('/users', { name: 'Ivan' });
+await fetches.post<User>('/avatar', toFormData<Upload>({ avatar: file, tags: ['a', 'b'] }));
+await fetches.post('/search', toURLSearchParams({ q: 'red shoes', page: 2 }));
+```
+
+Objects use JSON by default. Setting a header alone does not convert an object to a form. For `FormData` and `URLSearchParams`, fetches removes the configured Content-Type so fetch can supply the correct header, including the multipart boundary.
+
+Both helpers accept strings, numbers, booleans and arrays of those values. Nested objects use bracket notation (`user[address][city]`). Arrays of objects use indexed keys (`items[0][id]`). Simple arrays repeat the field name. Null and undefined fields are skipped. Dates are serialized as ISO strings. Unsupported field values throw a TypeError at runtime. `toFormData` also accepts blobs and files.
+
 ## Custom instance
 
 ```typescript

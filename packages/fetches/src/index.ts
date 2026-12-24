@@ -14,9 +14,12 @@ export type ValidateStatus = (status: number) => boolean;
 
 export const DEFAULT_VALIDATE_STATUS: ValidateStatus = (status) => status >= 200 && status < 300;
 
-export interface FetchesRequestOptions extends Omit<RequestInit, 'body' | 'method'> {
+export interface FetchesRequestOptions<Body extends RequestBody = RequestBody> extends Omit<
+  RequestInit,
+  'body' | 'method'
+> {
   baseURL?: BaseUrl;
-  body?: RequestBody;
+  body?: Body;
   context?: Record<string, any>;
   headers?: Record<string, string>;
   onRequestFailure?: FailureRequestFunction;
@@ -103,6 +106,64 @@ export type ApiFetchesRequest<Params, Response = any> = (
   ? (requestConfig: FetchesRequestConfig<Params>) => Promise<Response>
   : (requestConfig?: FetchesRequestConfig<Params>) => Promise<Response>;
 
+const appendFields = (fields: object, target: FormData | URLSearchParams) => {
+  const parents = new Set<object>();
+
+  const visit = (key: string, value: unknown) => {
+    if (value == null) return;
+    if (value instanceof Blob) {
+      if (!(target instanceof FormData)) throw new TypeError(`Files require FormData: ${key}`);
+      target.append(key, value);
+      return;
+    }
+    if (value instanceof Date) {
+      target.append(key, value.toISOString());
+      return;
+    }
+    if (typeof value !== 'object') {
+      if (!['boolean', 'number', 'string'].includes(typeof value)) {
+        throw new TypeError(`Unsupported field: ${key}`);
+      }
+      target.append(key, String(value));
+      return;
+    }
+    if (!Array.isArray(value) && Object.prototype.toString.call(value) !== '[object Object]') {
+      throw new TypeError(`Unsupported field: ${key}`);
+    }
+    if (parents.has(value)) throw new TypeError(`Circular reference at ${key}`);
+    parents.add(value);
+    if (Array.isArray(value)) {
+      const indexed = value.some(
+        (item) =>
+          item != null &&
+          typeof item === 'object' &&
+          !(item instanceof Blob) &&
+          !(item instanceof Date)
+      );
+      value.forEach((item, index) => visit(indexed ? `${key}[${index}]` : key, item));
+    } else {
+      for (const [name, item] of Object.entries(value)) {
+        visit(`${key}[${name}]`, item);
+      }
+    }
+    parents.delete(value);
+  };
+
+  for (const [key, value] of Object.entries(fields)) visit(key, value);
+};
+
+export const toFormData = <Fields extends object>(fields: Fields) => {
+  const form = new FormData();
+  appendFields(fields, form);
+  return form;
+};
+
+export const toURLSearchParams = <Fields extends object>(fields: Fields) => {
+  const params = new URLSearchParams();
+  appendFields(fields, params);
+  return params;
+};
+
 class Fetches {
   readonly baseURL: BaseUrl;
 
@@ -170,8 +231,18 @@ class Fetches {
     };
   }
 
+  private mergeHeaders(overrides?: Record<string, string>) {
+    const headers: Record<string, string> = {};
+    for (const source of [this.headers, overrides ?? {}]) {
+      for (const [name, value] of Object.entries(source)) {
+        headers[name.toLowerCase()] = value;
+      }
+    }
+    return headers;
+  }
+
   setHeaders(headers: Record<string, string>) {
-    this.headers = { ...this.headers, ...headers };
+    this.headers = this.mergeHeaders(headers);
   }
 
   setParse(parse: ResponseParse) {
@@ -182,9 +253,31 @@ class Fetches {
     this.validateStatus = validateStatus;
   }
 
-  private prepareBody(body?: RequestBody) {
-    if (body instanceof FormData || body instanceof Blob || typeof body === 'string') return body;
-    return JSON.stringify(body);
+  private prepareRequest(body: RequestBody, overrides?: Record<string, string>) {
+    const headers = this.mergeHeaders(overrides);
+
+    if (body == null) return { headers };
+
+    if (body instanceof FormData || body instanceof URLSearchParams) {
+      delete headers['content-type'];
+      return { body, headers };
+    }
+
+    if (body instanceof ReadableStream) {
+      return { body, headers, duplex: 'half' as const };
+    }
+
+    if (
+      typeof body === 'string' ||
+      body instanceof Blob ||
+      body instanceof ArrayBuffer ||
+      ArrayBuffer.isView(body)
+    ) {
+      return { body: body as BodyInit, headers };
+    }
+
+    headers['content-type'] ??= 'application/json';
+    return { body: JSON.stringify(body), headers };
   }
 
   private async parseResponse<Data>(
@@ -237,26 +330,6 @@ class Fetches {
     if (!parser) return response.body as Data;
 
     return (await parser.parse()) as Data;
-  }
-
-  private createSearchParams(query: RequestSearchParams) {
-    const searchParams = new URLSearchParams();
-
-    for (const key in query) {
-      if (key in query) {
-        const value = query[key];
-
-        if (value === undefined || value === null) continue;
-
-        if (Array.isArray(value)) {
-          value.forEach((currentValue) => searchParams.append(key, currentValue.toString()));
-        } else {
-          searchParams.set(key, value.toString());
-        }
-      }
-    }
-
-    return `?${searchParams.toString()}`;
   }
 
   private async runResponseInterceptors<Data>(
@@ -369,23 +442,16 @@ class Fetches {
     let url = `${baseURL ?? this.baseURL}${endpoint}`;
 
     if (query && Object.keys(query).length) {
-      url += this.createSearchParams(query);
+      const params = toURLSearchParams(query);
+      if (params.size) url += `?${params}`;
     }
 
     const defaultConfig: RequestConfig = {
       ...rest,
-      ...(body && { body: this.prepareBody(body) }),
+      ...this.prepareRequest(body, options.headers),
       url,
       method,
-      parse: parse ?? this.parse,
-      headers: {
-        ...this.headers,
-        ...(body &&
-          !(body instanceof FormData || body instanceof Blob || typeof body === 'string') && {
-            'content-type': 'application/json'
-          }),
-        ...(!!options?.headers && options.headers)
-      }
+      parse: parse ?? this.parse
     };
 
     const config = await this.runRequestInterceptors(defaultConfig, options);
@@ -416,37 +482,37 @@ class Fetches {
     return this.request<Data, Response>(endpoint, 'DELETE', options);
   }
 
-  post<Data, Response = FetchesResponse<Data>>(
+  post<Data, Body extends RequestBody = RequestBody, Response = FetchesResponse<Data>>(
     endpoint: string,
-    body?: RequestBody,
-    options: FetchesRequestOptions = {}
+    body?: Body,
+    options: FetchesRequestOptions<Body> = {}
   ) {
     options.body = body;
     return this.request<Data, Response>(endpoint, 'POST', options);
   }
 
-  put<Data, Response = FetchesResponse<Data>>(
+  put<Data, Body extends RequestBody = RequestBody, Response = FetchesResponse<Data>>(
     endpoint: string,
-    body?: RequestBody,
-    options: FetchesRequestOptions = {}
+    body?: Body,
+    options: FetchesRequestOptions<Body> = {}
   ) {
     options.body = body;
     return this.request<Data, Response>(endpoint, 'PUT', options);
   }
 
-  patch<Data, Response = FetchesResponse<Data>>(
+  patch<Data, Body extends RequestBody = RequestBody, Response = FetchesResponse<Data>>(
     endpoint: string,
-    body?: RequestBody,
-    options: FetchesRequestOptions = {}
+    body?: Body,
+    options: FetchesRequestOptions<Body> = {}
   ) {
     options.body = body;
     return this.request<Data, Response>(endpoint, 'PATCH', options);
   }
 
-  call<Data, Response = FetchesResponse<Data>>(
+  call<Data, Body extends RequestBody = RequestBody, Response = FetchesResponse<Data>>(
     method: RequestMethod,
     url: string,
-    options?: FetchesRequestOptions
+    options?: FetchesRequestOptions<Body>
   ) {
     return this.request<Data, Response>(url, method, options);
   }
