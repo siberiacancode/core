@@ -1,12 +1,9 @@
 import { compileScript, compileTemplate, parse } from '@vue/compiler-sfc';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { createDesignProject, generateCode } from '../src/index.ts';
-
-const read = (file) =>
-  JSON.parse(readFileSync(new URL(`../designs/${file}`, import.meta.url), 'utf8'));
+import { header, meta } from './fixtures.mjs';
 
 test('Instances on different pages share a master and resolve variables independently', () => {
   const box = (x) => ({ x, y: 40, width: 80, height: 20 });
@@ -41,7 +38,7 @@ test('Instances on different pages share a master and resolve variables independ
       ]
     }
   };
-  const project = createDesignProject(file, read('finch/variables.json').meta);
+  const project = createDesignProject(file, meta);
   const dark = project.pageScene('b', { theme: '1:1' });
   const light = project.pageScene('c');
   assert.equal(dark.byId.get('one').fill, '#17191C');
@@ -51,9 +48,7 @@ test('Instances on different pages share a master and resolve variables independ
   assert.equal(master.children[0].absoluteBoundingBox.x, 15);
 });
 test('Vue exports compile the header and its shared Button in both style modes', async () => {
-  const root = createDesignProject(read('framekit/document.json'), {})
-    .pageScene('page:7')
-    .byId.get('15:270');
+  const root = createDesignProject(header, {}).pageScene('actions').byId.get('header');
   for (const styles of ['modules', 'tailwind']) {
     const { files } = await generateCode(root, { framework: 'vue', styles });
     assert.match(files['Design.vue'], /<Button\b/);

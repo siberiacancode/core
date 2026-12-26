@@ -2,9 +2,7 @@
 
 Inspect Figma JSON locally and export selected layers to HTML, React or Vue.
 
-[SiberiaCanCode](https://siberiacancode.dev/) · [Руководство на русском](docs/guide.ru.md)
-
-<!-- Add a screenshot of the viewer here. -->
+[SiberiaCanCode](https://siberiacancode.dev/)
 
 ## Installation
 
@@ -17,6 +15,8 @@ cd packages/design
 
 ## Usage
 
+Add your Figma REST response at `designs/my-project/document.json` before running the viewer.
+
 ```sh
 pnpm run ui designs --open
 ```
@@ -28,10 +28,10 @@ Choose a project, open a page and select a layer. In **Code**, choose a framewor
 Run the local CLI from the package directory. If you linked the package, you can also use `core-design` directly.
 
 ```sh
-pnpm --silent run cli ui designs/framekit/document.json --port 5180 --open
-pnpm --silent run cli validate designs/framekit
-pnpm --silent run cli list designs/framekit --page page:7
-pnpm --silent run cli export designs/framekit --node 15:270 --framework vue --css tailwind --out ./task-header
+pnpm --silent run cli ui designs/my-project/document.json --port 5180 --open
+pnpm --silent run cli validate designs/my-project
+pnpm --silent run cli list designs/my-project --page PAGE_ID
+pnpm --silent run cli export designs/my-project --node NODE_ID --framework vue --css tailwind --out ./output
 ```
 
 For automation, validate first and use the IDs returned by `list`. Errors exit with status 1. Omit `--out` for JSON on stdout. With `--out`, specify a new directory.

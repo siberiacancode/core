@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import {
@@ -13,11 +12,8 @@ import {
   world,
   zoomAt
 } from '../src/index.ts';
+import { comments, data, meta } from './fixtures.mjs';
 
-const fixture = (key) =>
-  JSON.parse(readFileSync(new URL(`../designs/finch/${key}.json`, import.meta.url)));
-const data = fixture('document');
-const meta = fixture('variables').meta;
 test('REST node selection keeps page and child IDs', () => {
   const node = data.document.children[0];
   assert.equal(
@@ -47,7 +43,7 @@ test('hit test returns deepest layer, ignores hidden nodes and clips overflow', 
   const n = hitTest(scene.roots, p);
   assert.equal(n.source.type, 'TEXT');
   n.source.visible = false;
-  assert.equal(hitTest(scene.roots, p).source.name, 'Balance card');
+  assert.equal(hitTest(scene.roots, p).source.name, 'card');
   assert.equal(hitTest(scene.roots, { x: -5, y: 1 }), undefined);
 });
 test('instance expands master into translated children without mutating JSON', () => {
@@ -63,7 +59,7 @@ test('zoom keeps the cursor fixed', () => {
   assert.deepEqual(screen(world(p, cam), zoomAt(cam, p, 2)), p);
 });
 test('comment anchors follow resized nodes and survive a missing target', () => {
-  const { target } = commentsSchema.parse(fixture('comments')).comments[0];
+  const { target } = commentsSchema.parse(comments).comments[0];
   const scene = buildScene(data, meta, '0:1');
   const node = scene.byId.get(target.nodeId);
   const start = anchor(target, scene);

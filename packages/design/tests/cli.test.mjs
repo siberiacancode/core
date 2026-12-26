@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { after, test } from 'node:test';
 import ts from 'typescript';
 
 import { buildScene, generateCode, validateDesign } from '../src/index.ts';
+import { comments, data, header as file, meta } from './fixtures.mjs';
 
 function cli(...args) {
   const result = spawnSync(
@@ -14,7 +15,9 @@ function cli(...args) {
   );
   return { status: result.status, ...JSON.parse(result.stdout) };
 }
-const file = JSON.parse(readFileSync('designs/framekit/document.json'));
+const project = mkdtempSync('./.test-design-');
+after(() => rmSync(project, { recursive: true }));
+writeFileSync(`${project}/document.json`, JSON.stringify(file));
 test('validation rejects invalid node fields and returns paths consistently in CLI', () => {
   const bad = {
     document: {
@@ -46,23 +49,24 @@ test('validation rejects invalid node fields and returns paths consistently in C
 test('input layer IDs and comments survive component extraction', () => {
   const validation = validateDesign(file);
   assert.deepEqual(validation.issues, []);
-  const scene = buildScene(file, validation.meta, 'page:7');
-  assert.equal(scene.roots.length, 15);
-  assert.equal([...scene.byId.values()].filter((n) => n.component).length, 141);
-  for (const t of JSON.parse(readFileSync('designs/framekit/comments.json')).comments)
-    if (t.target.nodeId) assert.ok(scene.byId.has(t.target.nodeId));
-  const list = cli('list', 'designs/framekit', '--page', 'page:7');
+  const scene = buildScene(file, validation.meta, 'actions');
+  assert.equal(scene.roots.length, 1);
+  assert.equal([...scene.byId.values()].filter((n) => n.component).length, 2);
+  const annotated = buildScene(data, meta, '0:1');
+  for (const t of comments.comments)
+    if (t.target.nodeId) assert.ok(annotated.byId.has(t.target.nodeId));
+  const list = cli('list', project, '--page', 'actions');
   assert.equal(list.status, 0);
-  assert.equal(list.pages[0].nodes.find((n) => n.id === '15:273').component, 'Button');
+  assert.equal(list.pages[0].nodes.find((n) => n.id === 'button0').component, 'Button');
 });
 test('CLI emits the same two button variants as the viewer with both React style modes', async () => {
-  const node = buildScene(file, { variables: {}, variableCollections: {} }, 'page:7').byId.get(
-    '15:270'
+  const node = buildScene(file, { variables: {}, variableCollections: {} }, 'actions').byId.get(
+    'header'
   );
   for (const styles of ['tailwind', 'modules']) {
     const r = await generateCode(node, { framework: 'react', styles });
     assert.equal(r.code.match(/<Button\b/g).length, 2);
-    assert.match(r.code, /label="Кластеры"/);
+    assert.match(r.code, /label="Отмена"/);
     assert.match(r.code, /variant="primary"/);
     assert.match(r.files['Components.tsx'], /export function Button/);
     for (const [name, source] of Object.entries(r.files))
@@ -71,23 +75,14 @@ test('CLI emits the same two button variants as the viewer with both React style
           ts.createSourceFile(name, source, ts.ScriptTarget.Latest).parseDiagnostics.length,
           0
         );
-    const out = cli(
-      'export',
-      'designs/framekit',
-      '--node',
-      node.id,
-      '--framework',
-      'react',
-      '--css',
-      styles
-    );
+    const out = cli('export', project, '--node', node.id, '--framework', 'react', '--css', styles);
     assert.equal(out.status, 0);
     assert.deepEqual(out.files, r.files);
   }
 });
 
 test('CLI resolves framework and CSS independently and keeps old commands working', () => {
-  const run = (...options) => cli('export', 'designs/framekit', '--node', '15:270', ...options);
+  const run = (...options) => cli('export', project, '--node', 'header', ...options);
   assert.equal(run().css, 'plain');
   assert.equal(run('--framework', 'vue').css, 'tailwind');
   assert.equal(run('--css', 'tailwind').format, 'html-tailwind');

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import ts from 'typescript';
 
 import { buildScene, generateCode, generateSource } from '../src/index.ts';
+import { images } from './fixtures.mjs';
 
 const layer = (source = {}, children = []) => ({
   source: { type: 'FRAME', ...source },
@@ -45,11 +45,8 @@ test('Auto Layout distinguishes HUG, FILL and non-flow children', async () => {
   ])
     assert.ok(css.includes(rule), rule);
 });
-test('OnlyUs FM reuses images and emits parseable TSX for both styling modes', async () => {
-  const load = (key) =>
-    JSON.parse(readFileSync(new URL(`../designs/framekit/${key}.json`, import.meta.url)));
-  const doc = load('document');
-  const root = buildScene(doc, load('variables').meta, doc.document.children[0].id).roots[0];
+test('Export reuses images and emits parseable TSX for both styling modes', async () => {
+  const root = buildScene(images, {}, 'images').roots[0];
   for (const styles of ['modules', 'tailwind']) {
     const result = await generateCode(root, { framework: 'react', styles });
     assert.equal(Object.keys(result.assets).length, 3);
