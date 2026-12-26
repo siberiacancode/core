@@ -36,7 +36,13 @@ export const useWorkspace = ({
   const [controls, setControls] = useState<HTMLDivElement | null>(null);
   const project = useMemo(() => createDesignProject(p.file, p.meta), [p.file, p.meta]);
   const { pages } = project;
-  const [page, setPage] = useState(pages[0].id);
+  const [initial] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('project') !== p.key) return;
+    const page = pages.find((pg) => pg.id === params.get('page'));
+    if (page) return { page: page.id, id: params.get('node-id') ?? '' };
+  });
+  const [page, setPage] = useState(initial?.page ?? pages[0].id);
   const [modes, setModes] = useState<Modes>({});
   const pageId = pages.find((n) => n.id === page)?.id ?? pages[0].id;
   const [fontRevision, setFontRevision] = useState(0);
@@ -54,8 +60,11 @@ export const useWorkspace = ({
     }
     // eslint-disable-next-line react/exhaustive-deps -- Recompute HUG metrics when local fonts load.
   }, [project, pageId, modes, fontRevision]);
-  const [ids, setIds] = useState<string[]>([]);
-  const [focus, setFocus] = useState<{ id: string; zoom?: boolean }>({ id: '' });
+  const [ids, setIds] = useState<string[]>(() => (initial?.id ? [initial.id] : []));
+  const [focus, setFocus] = useState<{ id: string; zoom?: boolean }>(() => ({
+    id: initial?.id ?? '',
+    zoom: true
+  }));
   const [tab, setTab] = useState('Design');
   const [filter, setFilter] = useState('');
   const [mark, setMark] = useState(true);
@@ -160,6 +169,19 @@ export const useWorkspace = ({
   }, [message]);
   const selection =
     typeof result === 'string' ? [] : ids.flatMap((id) => result.byId.get(id) ?? []);
+  const selected = selection.at(-1);
+  const nodeId = selected?.id;
+  const href = useMemo(() => {
+    const url = new URL(location.href);
+    url.searchParams.set('project', p.key);
+    url.searchParams.set('page', pageId);
+    if (nodeId) url.searchParams.set('node-id', nodeId);
+    else url.searchParams.delete('node-id');
+    return url.href;
+  }, [p.key, pageId, nodeId]);
+  useEffect(() => {
+    if (href !== location.href) history.replaceState(history.state, '', href);
+  }, [href]);
   const layerList = useContextMenu<HTMLDivElement>((pos, e) => {
     const id = (e.target as Element).closest<HTMLElement>('[data-layer-id]')?.dataset.layerId;
     if (id && typeof result !== 'string' && result.byId.has(id)) openMenu(pos, id);
@@ -189,7 +211,17 @@ export const useWorkspace = ({
   if (typeof result === 'string') return result;
   const scene = result;
 
-  const selected = selection.at(-1);
+  const componentId = selected?.source.componentId;
+  const componentPage = componentId && project.componentPages.get(componentId);
+  const goToComponent =
+    componentId && componentPage
+      ? () => {
+          setPage(componentPage);
+          pick(componentId);
+          setFocus({ id: componentId, zoom: true });
+          if (innerWidth <= 900) closeLeft();
+        }
+      : undefined;
   const active = p.threads.find((t) => t.id === thread);
   function pick(id: string, pan = false, add = false) {
     if (!pan) {
@@ -339,6 +371,8 @@ export const useWorkspace = ({
     functions: {
       setMenu,
       openMenu,
+      goToComponent,
+      copyLink: () => copy(href),
       setControls,
       setPage,
       setModes,

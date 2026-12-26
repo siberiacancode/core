@@ -39,6 +39,7 @@ test('Instances on different pages share a master and resolve variables independ
     }
   };
   const project = createDesignProject(file, meta);
+  assert.equal(project.componentPages.get('button'), 'a');
   const dark = project.pageScene('b', { theme: '1:1' });
   const light = project.pageScene('c');
   assert.equal(dark.byId.get('one').fill, '#17191C');

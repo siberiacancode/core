@@ -4,6 +4,7 @@ import { hideBin } from 'yargs/helpers';
 
 import packageJson from '../package.json' with { type: 'json' };
 import { exportDesign } from './export.ts';
+import { images } from './images.ts';
 import { list } from './list.ts';
 import { ui } from './ui.ts';
 import { validate } from './validate.ts';
@@ -15,6 +16,7 @@ export const cli = async () =>
     .command(ui)
     .command(validate)
     .command(list)
+    .command(images)
     .command(exportDesign)
     .demandCommand(1)
     .strict()

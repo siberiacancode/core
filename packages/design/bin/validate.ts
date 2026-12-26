@@ -4,7 +4,7 @@ import { loadProject, print, projectOptions } from './project.ts';
 
 export const validate = {
   command: 'validate <input>',
-  describe: 'Validate a design document and its variables',
+  describe: 'Validate a design document, variables and image fills',
   builder: projectOptions,
   handler: async (options: ProjectOptions) => {
     const result = await loadProject(options);

@@ -32,6 +32,7 @@ export const Stage = (props: UseStageParams) => {
     `${
       Math.round(n.box.width) + (n.source.layoutSizingHorizontal === 'HUG' ? ' Hug' : '')
     } × ${Math.round(n.box.height)}${n.source.layoutSizingVertical === 'HUG' ? ' Hug' : ''}`;
+  const captionSize = Math.min(11, Math.max(8, 11 * Math.sqrt(state.cam.zoom)));
   const outline = (n: SceneNode, sel: boolean) => {
     const p = screen(n.box, state.cam);
     return (
@@ -53,7 +54,11 @@ export const Stage = (props: UseStageParams) => {
             <i />
           </>
         )}
-        {sel && state.preview.length === 1 && <b className='selection-name'>{n.source.name}</b>}
+        {sel && state.preview.length === 1 && n.box.width * state.cam.zoom >= 32 && (
+          <b className='selection-name' style={{ fontSize: captionSize }}>
+            {n.source.name}
+          </b>
+        )}
         {((sel && state.preview.length === 1) || (!sel && state.tool === 'i')) && (
           <span>
             {!sel && `${n.source.name} · `}
@@ -63,20 +68,6 @@ export const Stage = (props: UseStageParams) => {
       </div>
     );
   };
-  let measureLine = state.line;
-  if (state.alt && selected && state.under && selected !== state.under) {
-    const a = selected.box;
-    const b = state.under.box;
-    const axis = (x: number, w: number, y: number, v: number) =>
-      x + w < y ? [x + w, y] : y + v < x ? [x, y + v] : [x, y];
-    const [x, x2] = axis(a.x, a.width, b.x, b.width);
-    const [y, y2] = axis(a.y, a.height, b.y, b.height);
-    measureLine = [
-      { x, y },
-      { x: x2, y: y2 }
-    ];
-  }
-  const [a, b] = measureLine.map((p) => screen(p, state.cam));
   return (
     <main ref={refs.stageRef}>
       {state.warning && (
@@ -97,13 +88,7 @@ export const Stage = (props: UseStageParams) => {
       <div
         ref={refs.surfaceRef}
         className={
-          state.space || state.tool === 'h'
-            ? 'pan'
-            : state.tool === 'c'
-              ? 'comment-mode'
-              : state.tool === 'm'
-                ? 'ruler'
-                : ''
+          state.space || state.tool === 'h' ? 'pan' : state.tool === 'c' ? 'comment-mode' : ''
         }
         aria-label='Design canvas'
         data-surface=''
@@ -135,11 +120,19 @@ export const Stage = (props: UseStageParams) => {
       </div>
       {scene.roots.map((n) => {
         const p = screen(n.box, state.cam);
+        const width = n.box.width * state.cam.zoom;
+        if (width < 32 || n.source.visible === false) return null;
         return (
           <button
             key={n.id}
+            style={{
+              left: p.x,
+              top: p.y - captionSize - 6,
+              maxWidth: width,
+              fontSize: captionSize
+            }}
             className={`caption ${n === selected ? 'blue' : ''}`}
-            style={{ left: p.x, top: p.y - 23 }}
+            title={n.source.name}
             onClick={(e) => pick(n.id, false, e.shiftKey)}
             onContextMenu={(e) => {
               e.preventDefault();
@@ -193,14 +186,6 @@ export const Stage = (props: UseStageParams) => {
             {editor}
           </div>
         </>
-      )}
-      {a && b && (
-        <svg className='measure'>
-          <line x1={a.x} x2={b.x} y1={a.y} y2={b.y} />
-          <text x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 - 6}>
-            {Math.round(Math.hypot(a.x - b.x, a.y - b.y) / state.cam.zoom)} px
-          </text>
-        </svg>
       )}
       {mark &&
         threads.map((t, i) => {

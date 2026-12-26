@@ -1,3 +1,4 @@
+import { useLocalStorage } from '@siberiacancode/reactuse';
 import { useEffect, useState } from 'react';
 import snapshot from 'virtual:designs';
 
@@ -18,9 +19,9 @@ function initial() {
 
 export const useApp = () => {
   const [projects, setProjects] = useState<Project[]>(initial);
-  const [key, setKey] = useState('');
+  const [key, setKey] = useState(() => new URLSearchParams(location.search).get('project') ?? '');
   const [error, setError] = useState('');
-  const [dark, setDark] = useState(false);
+  const { value: dark = false, set: setDark } = useLocalStorage<boolean>('core.design.dark', false);
   const current = projects.find((p) => p.key === key) ?? projects[0];
   useEffect(() => {
     if (!localServer) return;
@@ -65,8 +66,16 @@ export const useApp = () => {
     } else localStorage.setItem(keyFor(p), JSON.stringify(threads));
     setProjects((all) => all.map((item) => (item.key === p.key ? p : item)));
   }
-  const [left, setLeft] = useState(false);
-  const [right, setRight] = useState(window.innerWidth > 900);
+  const desktop = window.innerWidth > 900;
+  const layout = desktop ? 'desktop' : 'mobile';
+  const { value: left = false, set: setLeft } = useLocalStorage<boolean>(
+    `core.design.${layout}.left`,
+    false
+  );
+  const { value: right = desktop, set: setRight } = useLocalStorage<boolean>(
+    `core.design.${layout}.right`,
+    desktop
+  );
 
   return {
     state: { projects, error, dark, current, left, right },

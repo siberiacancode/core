@@ -86,3 +86,84 @@ test('SVG paint identifiers are scoped per root and markup does not contain scri
   assert.match(b, /url\(#paintroot1_layer1\)/);
   assert.doesNotMatch(a, /<script/);
 });
+
+const red = { r: 1, g: 0, b: 0, a: 1 };
+const blue = { r: 0, g: 0, b: 1, a: 1 };
+const handles = [
+  { x: 0.5, y: 0.5 },
+  { x: 1, y: 0.5 },
+  { x: 0.5, y: 1 }
+];
+const stops = [
+  { position: 0, color: red },
+  { position: 1, color: blue }
+];
+
+test('REST gradients use handle offsets, dimensions and paint opacity', async () => {
+  for (const [type, expected] of [
+    ['GRADIENT_LINEAR', 'linear-gradient(90deg, #FF000080 50%, #0000FF80 100%)'],
+    [
+      'GRADIENT_RADIAL',
+      'radial-gradient(ellipse 170px 100px at 50% 50%, #FF000080 0%, #0000FF80 100%)'
+    ],
+    ['GRADIENT_ANGULAR', 'conic-gradient(from 90deg at 50% 50%, #FF000080 0%, #0000FF80 100%)']
+  ]) {
+    const fill = { type, opacity: 0.5, gradientStops: stops, gradientHandlePositions: handles };
+    const layer = { id: 'g', type: 'FRAME', absoluteBoundingBox: box, fills: [fill] };
+    const root = tree([layer]);
+    assert.ok(generateSource(root).css.includes(expected));
+    const tw = await generateCode(root, { framework: 'html', styles: 'tailwind' });
+    assert.match(tw.files['styles.css'], /background-image:/);
+    const vector = tree([
+      { ...layer, type: 'VECTOR', fillGeometry: [{ path: 'M0 0L340 200L0 200Z' }] }
+    ]);
+    assert.match(generateSource(vector).markup, /fill="url\(#paintlayer1\)"/);
+  }
+});
+
+test('one-sided borders and negative Auto Layout spacing only affect the intended edges and siblings', () => {
+  const root = tree([
+    {
+      id: 'parent',
+      type: 'FRAME',
+      absoluteBoundingBox: box,
+      layoutMode: 'HORIZONTAL',
+      itemSpacing: -8,
+      strokes: [{ type: 'SOLID', color: red }],
+      individualStrokeWeights: { top: 1, bottom: 0, left: 0, right: 0 },
+      children: ['a', 'b', 'c'].map((id) => ({
+        id,
+        type: 'RECTANGLE',
+        absoluteBoundingBox: box,
+        layoutPositioning: id === 'b' ? 'ABSOLUTE' : 'AUTO'
+      }))
+    }
+  ]);
+  const { css } = generateSource(root, { framework: 'html', styles: 'css', layout: 'adaptive' });
+  assert.match(css, /box-shadow: inset 0px 1px 0 #FF0000;/);
+  assert.equal(css.match(/margin-left: -8px/g).length, 1);
+  assert.doesNotMatch(generateSource(root).css, /margin-left/);
+});
+
+test('mixed text keeps unstyled suffix, escaping and alignment across exports', () => {
+  const root = tree([
+    {
+      id: 'text',
+      type: 'TEXT',
+      absoluteBoundingBox: box,
+      characters: 'A<BC',
+      style: { textAlignVertical: 'CENTER' },
+      characterStyleOverrides: [0, 1, 1],
+      styleOverrideTable: {
+        1: { fontFamily: 'Pixelify Sans', fontSize: 20, fills: [{ type: 'SOLID', color: blue }] }
+      }
+    }
+  ]);
+  const { markup } = generateSource(root);
+  assert.match(markup, /A<span style="[^"]*Pixelify Sans[^"]*#0000FF">&lt;B<\/span>C/);
+  for (const framework of ['react', 'vue']) {
+    const { code } = generateSource(root, { framework, styles: 'modules' });
+    assert.match(code, /Pixelify Sans/);
+    assert.doesNotMatch(code, /<B/);
+  }
+});

@@ -28,6 +28,10 @@ export async function prepareFonts(nodes: SceneNode[] = []) {
       const chars = families.get(name) ?? new Set<string>();
       for (const c of node.source.characters ?? '') chars.add(c);
       families.set(name, chars);
+      for (const run of Object.values(node.source.styleOverrideTable ?? {})) {
+        if (run.fontFamily && !families.has(run.fontFamily))
+          families.set(run.fontFamily, new Set(chars));
+      }
     }
     node.children.forEach(collect);
   }

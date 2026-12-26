@@ -70,8 +70,6 @@ export const useStage = ({
   const [hover, setHover] = useState('');
   const [tool, setTool] = useState('v');
   const [space, setSpace] = useState(false);
-  const [alt, setAlt] = useState(false);
-  const [line, setLine] = useState<Point[]>([]);
   const [frame, setFrame] = useState<Document>();
   const { w, h } = size;
   const mid = { x: w / 2, y: h / 2 - 18 };
@@ -206,7 +204,6 @@ export const useStage = ({
   function change(t: string) {
     clicks.reset();
     setTool(t);
-    setLine([]);
     setHover('');
   }
   function zoom(factor: number, p = mid) {
@@ -238,7 +235,6 @@ export const useStage = ({
     if (e.defaultPrevented || document.querySelector('.layer-menu, .code-preview')) return;
     if ((e.target as HTMLElement)?.closest('input,textarea,select') || e.metaKey || e.ctrlKey)
       return;
-    if (e.key === 'Alt') setAlt(true);
     if (e.code === 'Space') {
       e.preventDefault();
       setSpace(true);
@@ -269,11 +265,9 @@ export const useStage = ({
   }
   function up(e: KeyboardEvent) {
     if (e.code === 'Space') setSpace(false);
-    if (e.key === 'Alt') setAlt(false);
   }
   function reset() {
     clicks.reset();
-    setAlt(false);
     setSpace(false);
     dragRef.current = null;
   }
@@ -304,10 +298,6 @@ export const useStage = ({
     }
     if (editor && tool === 'c') {
       popupRef.current?.querySelector('textarea')?.focus();
-      return;
-    }
-    if (tool === 'm') {
-      setLine([p, p]);
       return;
     }
     if (tool === 'c') {
@@ -367,8 +357,7 @@ export const useStage = ({
       return;
     }
     const p = world(at, cam);
-    if (tool === 'm' && e.buttons === 1 && line.length) setLine([line[0], p]);
-    else if (startRef.current) {
+    if (startRef.current) {
       const from = startRef.current.at;
       if (Math.hypot(from.x - p.x, from.y - p.y) * cam.zoom > 4) {
         setArea(selectionRect(from, p));
@@ -376,7 +365,7 @@ export const useStage = ({
       }
     } else {
       const hit = rendererRef.current?.hit(at, 'hover');
-      const target = e.ctrlKey || e.metaKey || tool === 'i' || alt ? hit : targetAt(hit, selected);
+      const target = e.ctrlKey || e.metaKey || tool === 'i' ? hit : targetAt(hit, selected);
       setHover(target?.id ?? '');
     }
   }
@@ -391,8 +380,6 @@ export const useStage = ({
 
       tool,
       space,
-      alt,
-      line,
 
       under,
       area,

@@ -61,6 +61,8 @@ export const Workspace = (props: UseWorkspaceParams) => {
           close={() => functions.setMenu(undefined)}
           comment={() => functions.comment(state.nodeTarget)}
           copy={functions.copy}
+          copyLink={functions.copyLink}
+          goToComponent={functions.goToComponent}
           notify={functions.setMessage}
           parent={(id) => functions.pick(id, true)}
           position={state.menu}
@@ -369,9 +371,6 @@ export const Workspace = (props: UseWorkspaceParams) => {
                     }
                   />
                 )}
-                {state.scene.warnings.map((w) => (
-                  <p key={w}>{w}</p>
-                ))}
               </Tabs.Panel>
               <Tabs.Panel value='Variables'>
                 {Object.values(p.meta.variableCollections).map((c) => (

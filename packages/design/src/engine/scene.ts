@@ -2,11 +2,15 @@ import type {
   Node as FigmaNode,
   GetFileResponse,
   GetLocalVariablesResponse,
+  GradientPaint,
+  ImagePaint,
   Rectangle,
-  RGBA
+  RGBA,
+  StrokeWeights
 } from '@figma/rest-api-spec';
 
 import { measureHugText } from './fonts.ts';
+import { imageBytes } from './images.ts';
 
 export type { GetFileResponse, GetLocalVariablesResponse };
 export interface Point {
@@ -36,10 +40,16 @@ export interface Variables {
   >;
 }
 interface Paint {
+  blendMode?: ImagePaint['blendMode'];
   boundVariables?: { color?: Alias };
   color?: RGBA;
+  gradientHandlePositions?: GradientPaint['gradientHandlePositions'];
+  gradientStops?: GradientPaint['gradientStops'];
   imageRef?: string;
+  imageTransform?: ImagePaint['imageTransform'];
   opacity?: number;
+  scaleMode?: ImagePaint['scaleMode'];
+  scalingFactor?: number;
   type: string;
   visible?: boolean;
 }
@@ -47,6 +57,7 @@ export interface Layer {
   absoluteBoundingBox?: Box | null;
   boundVariables?: Record<string, Alias | Alias[]>;
   characters?: string;
+  characterStyleOverrides?: number[];
   children?: Layer[];
   clipsContent?: boolean;
   componentId?: string;
@@ -68,6 +79,7 @@ export interface Layer {
   fills?: Paint[];
   id: string;
   imageKey?: string;
+  individualStrokeWeights?: StrokeWeights;
   interactions?: {
     trigger: { type: string } | null;
     actions?: { navigation?: string; destinationId?: string | null }[];
@@ -104,6 +116,10 @@ export interface Layer {
     lineHeightPx?: number;
     textAlignHorizontal?: string;
   };
+  styleOverrideTable?: Record<
+    string,
+    Layer['style'] & { fills?: Paint[]; fontStyle?: string; lineHeightPercentFontSize?: number }
+  >;
   type: FigmaNode['type'];
   visible?: boolean;
 }
@@ -153,6 +169,7 @@ export interface SceneNode {
   source: Layer;
   states?: Partial<Record<'active' | 'hover', Layer>>;
   stroke?: string;
+  strokeImageData?: string;
 }
 export function bounds(nodes: SceneNode[]): Box {
   if (!nodes.length) return { x: 0, y: 0, width: 1, height: 1 };
@@ -167,13 +184,19 @@ export function bounds(nodes: SceneNode[]): Box {
 }
 // A document owns its definitions. A page only owns the instances rendered on it.
 export const createDesignProject = (file: FileData, meta: Variables) => {
+  const images = new Map(
+    Object.entries(file.images ?? {}).map(([key, value]) => [key, imageBytes(value)])
+  );
   const index = new Map<string, Layer>();
   const sets = new Map<string, Layer>();
-  function collect(n: Layer) {
+  const componentPages = new Map<string, string>();
+  function collect(n: Layer, pageId?: string) {
+    if (n.type === 'CANVAS') pageId = n.id;
+    if (pageId && n.type === 'COMPONENT') componentPages.set(n.id, pageId);
     if (n.type === 'COMPONENT_SET') for (const c of n.children ?? []) sets.set(c.id, n);
     if (!n.id || index.has(n.id)) throw new Error(`Missing or duplicate id ${n.id}`);
     index.set(n.id, n);
-    n.children?.forEach(collect);
+    n.children?.forEach((child) => collect(child, pageId));
   }
   collect(file.document);
   const pages = file.document.children?.filter((n) => n.type === 'CANVAS') ?? [];
@@ -250,10 +273,26 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
       if (!b && s.type === 'TEXT') measureHugText(s, box);
       const imageKey =
         s.imageKey ?? s.fills?.find((p) => p.visible !== false && p.type === 'IMAGE')?.imageRef;
+      const strokeKey = s.strokes?.find((p) => p.visible !== false && p.type === 'IMAGE')?.imageRef;
+      const imageData = imageKey ? images.get(imageKey) : undefined;
+      const strokeImageData = strokeKey ? images.get(strokeKey) : undefined;
       function paint(key: 'fills' | 'strokes') {
         const p = s[key]?.find((p) => p.visible !== false);
         if (!p) return;
-        if (p.type === 'IMAGE' && imageKey && file.images?.[imageKey]) return;
+        if (p.type === 'IMAGE') return;
+        if (
+          (key === 'fills' || (s.type !== 'VECTOR' && s.type !== 'TEXT')) &&
+          ['GRADIENT_ANGULAR', 'GRADIENT_LINEAR', 'GRADIENT_RADIAL'].includes(p.type) &&
+          p.gradientHandlePositions?.length === 3 &&
+          p.gradientStops?.length
+        ) {
+          const gradientStops = p.gradientStops.map((stop) => {
+            const color = read(key, stop.boundVariables?.color);
+            return typeof color === 'object' ? { ...stop, color } : stop;
+          });
+          s[key] = s[key]?.map((fill) => (fill === p ? { ...fill, gradientStops } : fill));
+          return;
+        }
         if (p.type !== 'SOLID') {
           warnings.add(`Unsupported paint ${p.type}`);
           return;
@@ -264,7 +303,8 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
         return color ? hex(color, p.opacity) : undefined;
       }
       const n: SceneNode = {
-        imageData: imageKey ? file.images?.[imageKey] : undefined,
+        imageData,
+        strokeImageData,
         id,
         source: s,
         box,
@@ -335,7 +375,7 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
     );
     return { roots, byId, warnings: [...warnings], box: bounds(roots) };
   };
-  return { pages, pageScene, variables: meta };
+  return { pages, pageScene, componentPages, variables: meta };
 };
 export const buildScene = (
   file: FileData,
