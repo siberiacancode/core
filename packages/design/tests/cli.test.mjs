@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { test } from 'node:test';
+import ts from 'typescript';
+
+import { buildScene, generateCode, validateDesign } from '../src/index.ts';
+
+function cli(...args) {
+  const result = spawnSync(
+    process.execPath,
+    ['--experimental-strip-types', 'src/cli.ts', ...args],
+    { encoding: 'utf8' }
+  );
+  return { status: result.status, ...JSON.parse(result.stdout) };
+}
+const file = JSON.parse(readFileSync('designs/framekit/document.json'));
+test('validation rejects invalid node fields and returns paths consistently in CLI', () => {
+  const bad = {
+    document: {
+      type: 'CANVAS',
+      id: 'pg',
+      name: 'test',
+      children: [
+        { id: 'a', name: 'X', type: 'TEXT', opacity: 2 },
+        { id: 'b', type: 'INSTANCE', name: 'broken', componentId: 'missing' }
+      ]
+    }
+  };
+  const check = validateDesign(bad);
+  assert.equal(check.valid, false);
+  assert.deepEqual(
+    check.issues.filter((i) => i.severity === 'error').map((i) => i.path),
+    ['document.children[0].opacity', 'document.children[1].componentId']
+  );
+  const dir = mkdtempSync('./.test-design-');
+  try {
+    writeFileSync(`${dir}/document.json`, JSON.stringify(bad));
+    const res = cli('validate', dir);
+    assert.equal(res.status, 1);
+    assert.deepEqual(res.issues, check.issues);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+test('input layer IDs and comments survive component extraction', () => {
+  const validation = validateDesign(file);
+  assert.deepEqual(validation.issues, []);
+  const scene = buildScene(file, validation.meta, 'page:7');
+  assert.equal(scene.roots.length, 15);
+  assert.equal([...scene.byId.values()].filter((n) => n.component).length, 141);
+  for (const t of JSON.parse(readFileSync('designs/framekit/comments.json')).comments)
+    if (t.target.nodeId) assert.ok(scene.byId.has(t.target.nodeId));
+  const list = cli('list', 'designs/framekit', '--page', 'page:7');
+  assert.equal(list.status, 0);
+  assert.equal(list.pages[0].nodes.find((n) => n.id === '15:273').component, 'Button');
+});
+test('CLI emits the same two button variants as the viewer with both React style modes', async () => {
+  const node = buildScene(file, { variables: {}, variableCollections: {} }, 'page:7').byId.get(
+    '15:270'
+  );
+  for (const styles of ['tailwind', 'modules']) {
+    const r = await generateCode(node, { framework: 'react', styles });
+    assert.equal(r.code.match(/<Button\b/g).length, 2);
+    assert.match(r.code, /label="Кластеры"/);
+    assert.match(r.code, /variant="primary"/);
+    assert.match(r.files['Components.tsx'], /export function Button/);
+    for (const [name, source] of Object.entries(r.files))
+      if (name.endsWith('tsx'))
+        assert.equal(
+          ts.createSourceFile(name, source, ts.ScriptTarget.Latest).parseDiagnostics.length,
+          0
+        );
+    const out = cli(
+      'export',
+      'designs/framekit',
+      '--node',
+      node.id,
+      '--framework',
+      'react',
+      '--css',
+      styles
+    );
+    assert.equal(out.status, 0);
+    assert.deepEqual(out.files, r.files);
+  }
+});
+
+test('CLI resolves framework and CSS independently and keeps old commands working', () => {
+  const run = (...options) => cli('export', 'designs/framekit', '--node', '15:270', ...options);
+  assert.equal(run().css, 'plain');
+  assert.equal(run('--framework', 'vue').css, 'tailwind');
+  assert.equal(run('--css', 'tailwind').format, 'html-tailwind');
+  const vue = run('--framework', 'vue', '--css', 'modules');
+  assert.ok(vue.files['Design.vue']);
+  assert.deepEqual(vue.files, run('--format', 'vue-modules').files);
+  assert.ok(run('--format', 'json').files['node.json']);
+  for (const args of [
+    ['--framework', 'html', '--css', 'modules'],
+    ['--framework', 'react', '--css', 'plain'],
+    ['--framework', 'other'],
+    ['--format', 'json', '--css', 'tailwind']
+  ]) {
+    const failure = run(...args);
+    assert.equal(failure.status, 1);
+    assert.match(failure.issues[0].message, /--css|--framework/);
+  }
+});

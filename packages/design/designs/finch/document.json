@@ -1,0 +1,3773 @@
+{
+  "name": "Finch Mobile",
+  "document": {
+    "type": "DOCUMENT",
+    "id": "0:0",
+    "name": "Document",
+    "children": [
+      {
+        "id": "0:1",
+        "name": "Mobile app",
+        "type": "CANVAS",
+        "children": [
+          {
+            "id": "4:111",
+            "type": "FRAME",
+            "name": "01 / Home",
+            "absoluteBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 360,
+              "height": 726
+            },
+            "clipsContent": true,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1
+                },
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:surface"
+                  }
+                }
+              }
+            ],
+            "cornerRadius": 32,
+            "children": [
+              {
+                "id": "4:1",
+                "type": "TEXT",
+                "name": "9:41",
+                "absoluteBoundingBox": {
+                  "x": 26,
+                  "y": 14,
+                  "width": 32,
+                  "height": 18
+                },
+                "characters": "9:41",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": 700,
+                  "lineHeightPx": 18,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:2",
+                "type": "VECTOR",
+                "name": "Signal",
+                "absoluteBoundingBox": {
+                  "x": 273,
+                  "y": 17,
+                  "width": 33,
+                  "height": 11
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M0 10V7M4 10V5M8 10V3M12 10V1 M19 3Q25 -2 31 3 M22 6Q25 3 28 6M25 9v.1",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ],
+                "strokeWeight": 2.4
+              },
+              {
+                "id": "4:3",
+                "type": "RECTANGLE",
+                "name": "Battery",
+                "absoluteBoundingBox": {
+                  "x": 312,
+                  "y": 17,
+                  "width": 20,
+                  "height": 11
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 3
+              },
+              {
+                "id": "4:4",
+                "type": "RECTANGLE",
+                "name": "Terminal",
+                "absoluteBoundingBox": {
+                  "x": 333,
+                  "y": 20,
+                  "width": 2,
+                  "height": 5
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 1
+              },
+              {
+                "id": "4:5",
+                "type": "RECTANGLE",
+                "name": "Profile",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 54,
+                  "width": 38,
+                  "height": 38
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.7568627450980392,
+                      "g": 0.9803921568627451,
+                      "b": 0.45098039215686275,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:accent"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 19
+              },
+              {
+                "id": "4:6",
+                "type": "TEXT",
+                "name": "AJ",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 62,
+                  "width": 38,
+                  "height": 20
+                },
+                "characters": "AJ",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 15,
+                  "fontWeight": 700,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.08627450980392157,
+                      "g": 0.12941176470588237,
+                      "b": 0.09411764705882353,
+                      "a": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:7",
+                "type": "TEXT",
+                "name": "Hi, Alex",
+                "absoluteBoundingBox": {
+                  "x": 69,
+                  "y": 57,
+                  "width": 100,
+                  "height": 27
+                },
+                "characters": "Hi, Alex",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 22,
+                  "fontWeight": 650,
+                  "lineHeightPx": 27,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:8",
+                "type": "RECTANGLE",
+                "name": "Alerts",
+                "absoluteBoundingBox": {
+                  "x": 300,
+                  "y": 54,
+                  "width": 40,
+                  "height": 40
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.9529411764705882,
+                      "g": 0.9568627450980393,
+                      "b": 0.9647058823529412,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:soft"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 20
+              },
+              {
+                "id": "4:9",
+                "type": "VECTOR",
+                "name": "Bell",
+                "absoluteBoundingBox": {
+                  "x": 310,
+                  "y": 64,
+                  "width": 20,
+                  "height": 20
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M3 14Q5 12 5 7A5 5 0 0 1 15 7Q15 12 17 14Z M8 17Q10 19 12 17",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ],
+                "strokeWeight": 1.8
+              },
+              {
+                "id": "4:17",
+                "type": "FRAME",
+                "name": "Balance card",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 122,
+                  "width": 320,
+                  "height": 180
+                },
+                "clipsContent": true,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09019607843137255,
+                      "g": 0.14901960784313725,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:card"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 22,
+                "children": [
+                  {
+                    "id": "4:10",
+                    "type": "TEXT",
+                    "name": "Total balance",
+                    "absoluteBoundingBox": {
+                      "x": 40,
+                      "y": 140,
+                      "width": 96,
+                      "height": 18
+                    },
+                    "characters": "Total balance",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": 500,
+                      "lineHeightPx": 18,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.807843137254902,
+                          "g": 0.8549019607843137,
+                          "b": 0.8235294117647058,
+                          "a": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:11",
+                    "type": "TEXT",
+                    "name": "$24,860.00",
+                    "absoluteBoundingBox": {
+                      "x": 39,
+                      "y": 163,
+                      "width": 179,
+                      "height": 37
+                    },
+                    "characters": "$24,860.00",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 32,
+                      "fontWeight": 600,
+                      "lineHeightPx": 37,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1.0,
+                          "g": 1.0,
+                          "b": 1.0,
+                          "a": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:12",
+                    "type": "VECTOR",
+                    "name": "Growth",
+                    "absoluteBoundingBox": {
+                      "x": 252,
+                      "y": 176,
+                      "width": 10,
+                      "height": 10
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M0 10L10 0M1 0H10V9",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.7568627450980392,
+                          "g": 0.9803921568627451,
+                          "b": 0.45098039215686275,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:accent"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:13",
+                    "type": "TEXT",
+                    "name": "12.4%",
+                    "absoluteBoundingBox": {
+                      "x": 268,
+                      "y": 172,
+                      "width": 39,
+                      "height": 18
+                    },
+                    "characters": "12.4%",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": 600,
+                      "lineHeightPx": 18,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.7568627450980392,
+                          "g": 0.9803921568627451,
+                          "b": 0.45098039215686275,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:accent"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:14",
+                    "type": "VECTOR",
+                    "name": "Area",
+                    "absoluteBoundingBox": {
+                      "x": 30,
+                      "y": 214,
+                      "width": 300,
+                      "height": 75
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M0 61 L14 52 L26 57 L40 49 L55 49 L69 35 L82 40 L95 32 L110 42 L123 38 L136 49 L152 40 L165 41 L180 25 L195 29 L210 17 L226 24 L242 20 L253 26 L271 11 L282 16 L300 2 V75 H0Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [],
+                    "strokeWeight": 1.8,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.17254901960784313,
+                          "g": 0.2627450980392157,
+                          "b": 0.1843137254901961,
+                          "a": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:15",
+                    "type": "VECTOR",
+                    "name": "Balance curve",
+                    "absoluteBoundingBox": {
+                      "x": 30,
+                      "y": 214,
+                      "width": 300,
+                      "height": 65
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M0 61 L14 52 L26 57 L40 49 L55 49 L69 35 L82 40 L95 32 L110 42 L123 38 L136 49 L152 40 L165 41 L180 25 L195 29 L210 17 L226 24 L242 20 L253 26 L271 11 L282 16 L300 2",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.7568627450980392,
+                          "g": 0.9803921568627451,
+                          "b": 0.45098039215686275,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:accent"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 2.5
+                  },
+                  {
+                    "id": "4:16",
+                    "type": "RECTANGLE",
+                    "name": "Today",
+                    "absoluteBoundingBox": {
+                      "x": 326,
+                      "y": 212,
+                      "width": 8,
+                      "height": 8
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.7568627450980392,
+                          "g": 0.9803921568627451,
+                          "b": 0.45098039215686275,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:accent"
+                          }
+                        }
+                      }
+                    ],
+                    "cornerRadius": 4
+                  }
+                ]
+              },
+              {
+                "id": "4:21",
+                "type": "FRAME",
+                "name": "Send",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 332,
+                  "width": 76,
+                  "height": 76
+                },
+                "children": [
+                  {
+                    "id": "4:18",
+                    "type": "RECTANGLE",
+                    "name": "Background",
+                    "absoluteBoundingBox": {
+                      "x": 35,
+                      "y": 332,
+                      "width": 46,
+                      "height": 46
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.9529411764705882,
+                          "g": 0.9568627450980393,
+                          "b": 0.9647058823529412,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:soft"
+                          }
+                        }
+                      }
+                    ],
+                    "cornerRadius": 23
+                  },
+                  {
+                    "id": "4:19",
+                    "type": "VECTOR",
+                    "name": "Icon",
+                    "absoluteBoundingBox": {
+                      "x": 48,
+                      "y": 345,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M4 16L16 4 M5 4H16V15",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:20",
+                    "type": "TEXT",
+                    "name": "Send",
+                    "absoluteBoundingBox": {
+                      "x": 20,
+                      "y": 386,
+                      "width": 76,
+                      "height": 17
+                    },
+                    "characters": "Send",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": 550,
+                      "lineHeightPx": 17,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:25",
+                "type": "FRAME",
+                "name": "Request",
+                "absoluteBoundingBox": {
+                  "x": 101,
+                  "y": 332,
+                  "width": 76,
+                  "height": 76
+                },
+                "children": [
+                  {
+                    "id": "4:22",
+                    "type": "RECTANGLE",
+                    "name": "Background",
+                    "absoluteBoundingBox": {
+                      "x": 116,
+                      "y": 332,
+                      "width": 46,
+                      "height": 46
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.9529411764705882,
+                          "g": 0.9568627450980393,
+                          "b": 0.9647058823529412,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:soft"
+                          }
+                        }
+                      }
+                    ],
+                    "cornerRadius": 23
+                  },
+                  {
+                    "id": "4:23",
+                    "type": "VECTOR",
+                    "name": "Icon",
+                    "absoluteBoundingBox": {
+                      "x": 129,
+                      "y": 345,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M16 4L4 16 M4 5V16H15",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:24",
+                    "type": "TEXT",
+                    "name": "Request",
+                    "absoluteBoundingBox": {
+                      "x": 101,
+                      "y": 386,
+                      "width": 76,
+                      "height": 17
+                    },
+                    "characters": "Request",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": 550,
+                      "lineHeightPx": 17,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:29",
+                "type": "FRAME",
+                "name": "Add money",
+                "absoluteBoundingBox": {
+                  "x": 182,
+                  "y": 332,
+                  "width": 76,
+                  "height": 76
+                },
+                "children": [
+                  {
+                    "id": "4:26",
+                    "type": "RECTANGLE",
+                    "name": "Background",
+                    "absoluteBoundingBox": {
+                      "x": 197,
+                      "y": 332,
+                      "width": 46,
+                      "height": 46
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.9529411764705882,
+                          "g": 0.9568627450980393,
+                          "b": 0.9647058823529412,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:soft"
+                          }
+                        }
+                      }
+                    ],
+                    "cornerRadius": 23
+                  },
+                  {
+                    "id": "4:27",
+                    "type": "VECTOR",
+                    "name": "Icon",
+                    "absoluteBoundingBox": {
+                      "x": 210,
+                      "y": 345,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M10 3V17M3 10H17",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:28",
+                    "type": "TEXT",
+                    "name": "Add money",
+                    "absoluteBoundingBox": {
+                      "x": 182,
+                      "y": 386,
+                      "width": 76,
+                      "height": 17
+                    },
+                    "characters": "Add money",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": 550,
+                      "lineHeightPx": 17,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:33",
+                "type": "FRAME",
+                "name": "More",
+                "absoluteBoundingBox": {
+                  "x": 263,
+                  "y": 332,
+                  "width": 76,
+                  "height": 76
+                },
+                "children": [
+                  {
+                    "id": "4:30",
+                    "type": "RECTANGLE",
+                    "name": "Background",
+                    "absoluteBoundingBox": {
+                      "x": 278,
+                      "y": 332,
+                      "width": 46,
+                      "height": 46
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.9529411764705882,
+                          "g": 0.9568627450980393,
+                          "b": 0.9647058823529412,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:soft"
+                          }
+                        }
+                      }
+                    ],
+                    "cornerRadius": 23
+                  },
+                  {
+                    "id": "4:31",
+                    "type": "VECTOR",
+                    "name": "Icon",
+                    "absoluteBoundingBox": {
+                      "x": 291,
+                      "y": 345,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M3 10h.3M10 10h.3M17 10h.3",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:32",
+                    "type": "TEXT",
+                    "name": "More",
+                    "absoluteBoundingBox": {
+                      "x": 263,
+                      "y": 386,
+                      "width": 76,
+                      "height": 17
+                    },
+                    "characters": "More",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": 550,
+                      "lineHeightPx": 17,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:34",
+                "type": "TEXT",
+                "name": "Recent activity",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 425,
+                  "width": 152,
+                  "height": 23
+                },
+                "characters": "Recent activity",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 18,
+                  "fontWeight": 650,
+                  "lineHeightPx": 23,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:35",
+                "type": "TEXT",
+                "name": "See all",
+                "absoluteBoundingBox": {
+                  "x": 300,
+                  "y": 430,
+                  "width": 49,
+                  "height": 17
+                },
+                "characters": "See all",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": 500,
+                  "lineHeightPx": 17,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.4549019607843137,
+                      "g": 0.47058823529411764,
+                      "b": 0.49411764705882355,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:muted"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:41",
+                "type": "FRAME",
+                "name": "Spotify",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 464,
+                  "width": 320,
+                  "height": 57
+                },
+                "children": [
+                  {
+                    "id": "4:36",
+                    "type": "RECTANGLE",
+                    "name": "Avatar",
+                    "absoluteBoundingBox": {
+                      "x": 20,
+                      "y": 470,
+                      "width": 40,
+                      "height": 40
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.6980392156862745,
+                          "g": 0.9529411764705882,
+                          "b": 0.7372549019607844,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "cornerRadius": 20
+                  },
+                  {
+                    "id": "4:37",
+                    "type": "TEXT",
+                    "name": "♫",
+                    "absoluteBoundingBox": {
+                      "x": 20,
+                      "y": 478,
+                      "width": 40,
+                      "height": 23
+                    },
+                    "characters": "♫",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 18,
+                      "fontWeight": 700,
+                      "lineHeightPx": 23,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.13725490196078433,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:38",
+                    "type": "TEXT",
+                    "name": "Spotify",
+                    "absoluteBoundingBox": {
+                      "x": 72,
+                      "y": 470,
+                      "width": 57,
+                      "height": 19
+                    },
+                    "characters": "Spotify",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:39",
+                    "type": "TEXT",
+                    "name": "Subscription",
+                    "absoluteBoundingBox": {
+                      "x": 72,
+                      "y": 491,
+                      "width": 82,
+                      "height": 17
+                    },
+                    "characters": "Subscription",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": 450,
+                      "lineHeightPx": 17,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:40",
+                    "type": "TEXT",
+                    "name": "−$10.99",
+                    "absoluteBoundingBox": {
+                      "x": 234,
+                      "y": 479,
+                      "width": 106,
+                      "height": 19
+                    },
+                    "characters": "−$10.99",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "RIGHT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:47",
+                "type": "FRAME",
+                "name": "Emma Wilson",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 524,
+                  "width": 320,
+                  "height": 57
+                },
+                "children": [
+                  {
+                    "id": "4:42",
+                    "type": "RECTANGLE",
+                    "name": "Avatar",
+                    "absoluteBoundingBox": {
+                      "x": 20,
+                      "y": 530,
+                      "width": 40,
+                      "height": 40
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.8705882352941177,
+                          "g": 0.8274509803921568,
+                          "b": 1.0,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "cornerRadius": 20
+                  },
+                  {
+                    "id": "4:43",
+                    "type": "TEXT",
+                    "name": "E",
+                    "absoluteBoundingBox": {
+                      "x": 20,
+                      "y": 538,
+                      "width": 40,
+                      "height": 23
+                    },
+                    "characters": "E",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 18,
+                      "fontWeight": 700,
+                      "lineHeightPx": 23,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.13725490196078433,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:44",
+                    "type": "TEXT",
+                    "name": "Emma Wilson",
+                    "absoluteBoundingBox": {
+                      "x": 72,
+                      "y": 530,
+                      "width": 88,
+                      "height": 19
+                    },
+                    "characters": "Emma Wilson",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:45",
+                    "type": "TEXT",
+                    "name": "Transfer",
+                    "absoluteBoundingBox": {
+                      "x": 72,
+                      "y": 551,
+                      "width": 56,
+                      "height": 17
+                    },
+                    "characters": "Transfer",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": 450,
+                      "lineHeightPx": 17,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:46",
+                    "type": "TEXT",
+                    "name": "+$850.00",
+                    "absoluteBoundingBox": {
+                      "x": 234,
+                      "y": 539,
+                      "width": 106,
+                      "height": 19
+                    },
+                    "characters": "+$850.00",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "RIGHT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:53",
+                "type": "FRAME",
+                "name": "Blue Bottle",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 584,
+                  "width": 320,
+                  "height": 57
+                },
+                "children": [
+                  {
+                    "id": "4:48",
+                    "type": "RECTANGLE",
+                    "name": "Avatar",
+                    "absoluteBoundingBox": {
+                      "x": 20,
+                      "y": 590,
+                      "width": 40,
+                      "height": 40
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.796078431372549,
+                          "g": 0.9058823529411765,
+                          "b": 1.0,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "cornerRadius": 20
+                  },
+                  {
+                    "id": "4:49",
+                    "type": "TEXT",
+                    "name": "B",
+                    "absoluteBoundingBox": {
+                      "x": 20,
+                      "y": 598,
+                      "width": 40,
+                      "height": 23
+                    },
+                    "characters": "B",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 18,
+                      "fontWeight": 700,
+                      "lineHeightPx": 23,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.13725490196078433,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:50",
+                    "type": "TEXT",
+                    "name": "Blue Bottle",
+                    "absoluteBoundingBox": {
+                      "x": 72,
+                      "y": 590,
+                      "width": 88,
+                      "height": 19
+                    },
+                    "characters": "Blue Bottle",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:51",
+                    "type": "TEXT",
+                    "name": "Coffee",
+                    "absoluteBoundingBox": {
+                      "x": 72,
+                      "y": 611,
+                      "width": 43,
+                      "height": 17
+                    },
+                    "characters": "Coffee",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": 450,
+                      "lineHeightPx": 17,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:52",
+                    "type": "TEXT",
+                    "name": "−$6.50",
+                    "absoluteBoundingBox": {
+                      "x": 234,
+                      "y": 599,
+                      "width": 106,
+                      "height": 19
+                    },
+                    "characters": "−$6.50",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "RIGHT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:64",
+                "type": "FRAME",
+                "name": "Tab bar",
+                "absoluteBoundingBox": {
+                  "x": 0,
+                  "y": 646,
+                  "width": 360,
+                  "height": 80
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:surface"
+                      }
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "id": "4:54",
+                    "type": "RECTANGLE",
+                    "name": "Divider",
+                    "absoluteBoundingBox": {
+                      "x": 0,
+                      "y": 646,
+                      "width": 360,
+                      "height": 1
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.9254901960784314,
+                          "g": 0.9333333333333333,
+                          "b": 0.9411764705882353,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:line"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:55",
+                    "type": "VECTOR",
+                    "name": "Home",
+                    "absoluteBoundingBox": {
+                      "x": 35,
+                      "y": 662,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M2 9L10 2L18 9V18H12V12H8V18H2Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:56",
+                    "type": "TEXT",
+                    "name": "Home",
+                    "absoluteBoundingBox": {
+                      "x": 0,
+                      "y": 687,
+                      "width": 90,
+                      "height": 15
+                    },
+                    "characters": "Home",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": 600,
+                      "lineHeightPx": 15,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:57",
+                    "type": "VECTOR",
+                    "name": "Insights",
+                    "absoluteBoundingBox": {
+                      "x": 125,
+                      "y": 662,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M3 17V11M10 17V3M17 17V7",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:58",
+                    "type": "TEXT",
+                    "name": "Insights",
+                    "absoluteBoundingBox": {
+                      "x": 90,
+                      "y": 687,
+                      "width": 90,
+                      "height": 15
+                    },
+                    "characters": "Insights",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": 600,
+                      "lineHeightPx": 15,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:59",
+                    "type": "VECTOR",
+                    "name": "Cards",
+                    "absoluteBoundingBox": {
+                      "x": 215,
+                      "y": 662,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M1 4H19V17H1Z M1 8H19 M5 13H9",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:60",
+                    "type": "TEXT",
+                    "name": "Cards",
+                    "absoluteBoundingBox": {
+                      "x": 180,
+                      "y": 687,
+                      "width": 90,
+                      "height": 15
+                    },
+                    "characters": "Cards",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": 600,
+                      "lineHeightPx": 15,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:61",
+                    "type": "VECTOR",
+                    "name": "Profile",
+                    "absoluteBoundingBox": {
+                      "x": 305,
+                      "y": 662,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M6 6a4 4 0 1 1 8 0a4 4 0 1 1 -8 0 M2 18Q3 12 10 12Q17 12 18 18",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:62",
+                    "type": "TEXT",
+                    "name": "Profile",
+                    "absoluteBoundingBox": {
+                      "x": 270,
+                      "y": 687,
+                      "width": 90,
+                      "height": 15
+                    },
+                    "characters": "Profile",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": 600,
+                      "lineHeightPx": 15,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:63",
+                    "type": "RECTANGLE",
+                    "name": "Home indicator",
+                    "absoluteBoundingBox": {
+                      "x": 121,
+                      "y": 715,
+                      "width": 118,
+                      "height": 4
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ],
+                    "cornerRadius": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "4:112",
+            "type": "FRAME",
+            "name": "02 / Insights",
+            "absoluteBoundingBox": {
+              "x": 416,
+              "y": 0,
+              "width": 360,
+              "height": 726
+            },
+            "clipsContent": true,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1
+                },
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:surface"
+                  }
+                }
+              }
+            ],
+            "cornerRadius": 32,
+            "children": [
+              {
+                "id": "4:65",
+                "type": "TEXT",
+                "name": "9:41",
+                "absoluteBoundingBox": {
+                  "x": 442,
+                  "y": 14,
+                  "width": 32,
+                  "height": 18
+                },
+                "characters": "9:41",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": 700,
+                  "lineHeightPx": 18,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:66",
+                "type": "VECTOR",
+                "name": "Signal",
+                "absoluteBoundingBox": {
+                  "x": 689,
+                  "y": 17,
+                  "width": 33,
+                  "height": 11
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M0 10V7M4 10V5M8 10V3M12 10V1 M19 3Q25 -2 31 3 M22 6Q25 3 28 6M25 9v.1",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ],
+                "strokeWeight": 2.4
+              },
+              {
+                "id": "4:67",
+                "type": "RECTANGLE",
+                "name": "Battery",
+                "absoluteBoundingBox": {
+                  "x": 728,
+                  "y": 17,
+                  "width": 20,
+                  "height": 11
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 3
+              },
+              {
+                "id": "4:68",
+                "type": "RECTANGLE",
+                "name": "Terminal",
+                "absoluteBoundingBox": {
+                  "x": 749,
+                  "y": 20,
+                  "width": 2,
+                  "height": 5
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 1
+              },
+              {
+                "id": "4:69",
+                "type": "TEXT",
+                "name": "Insights",
+                "absoluteBoundingBox": {
+                  "x": 436,
+                  "y": 55,
+                  "width": 117,
+                  "height": 31
+                },
+                "characters": "Insights",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 26,
+                  "fontWeight": 650,
+                  "lineHeightPx": 31,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:70",
+                "type": "RECTANGLE",
+                "name": "Period",
+                "absoluteBoundingBox": {
+                  "x": 650,
+                  "y": 54,
+                  "width": 106,
+                  "height": 38
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.9529411764705882,
+                      "g": 0.9568627450980393,
+                      "b": 0.9647058823529412,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:soft"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 19
+              },
+              {
+                "id": "4:71",
+                "type": "TEXT",
+                "name": "This month",
+                "absoluteBoundingBox": {
+                  "x": 663,
+                  "y": 64,
+                  "width": 69,
+                  "height": 17
+                },
+                "characters": "This month",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": 550,
+                  "lineHeightPx": 17,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:72",
+                "type": "VECTOR",
+                "name": "Expand",
+                "absoluteBoundingBox": {
+                  "x": 730,
+                  "y": 68,
+                  "width": 9,
+                  "height": 7
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M0 1L4 5L8 1",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ],
+                "strokeWeight": 1.8
+              },
+              {
+                "id": "4:73",
+                "type": "TEXT",
+                "name": "Spending",
+                "absoluteBoundingBox": {
+                  "x": 436,
+                  "y": 405,
+                  "width": 82,
+                  "height": 23
+                },
+                "characters": "Spending",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 18,
+                  "fontWeight": 650,
+                  "lineHeightPx": 23,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:74",
+                "type": "VECTOR",
+                "name": "Shopping",
+                "absoluteBoundingBox": {
+                  "x": 475,
+                  "y": 126,
+                  "width": 242,
+                  "height": 242
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M121.000 17.000 A104 104 0 0 1 174.707 210.059",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.6941176470588235,
+                      "g": 0.9254901960784314,
+                      "b": 0.4392156862745098,
+                      "a": 1
+                    }
+                  }
+                ],
+                "strokeWeight": 24
+              },
+              {
+                "id": "4:79",
+                "type": "FRAME",
+                "name": "Shopping",
+                "absoluteBoundingBox": {
+                  "x": 436,
+                  "y": 450,
+                  "width": 320,
+                  "height": 38
+                },
+                "children": [
+                  {
+                    "id": "4:75",
+                    "type": "RECTANGLE",
+                    "name": "Key",
+                    "absoluteBoundingBox": {
+                      "x": 436,
+                      "y": 462,
+                      "width": 12,
+                      "height": 12
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.6941176470588235,
+                          "g": 0.9254901960784314,
+                          "b": 0.4392156862745098,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "cornerRadius": 4
+                  },
+                  {
+                    "id": "4:76",
+                    "type": "TEXT",
+                    "name": "Shopping",
+                    "absoluteBoundingBox": {
+                      "x": 460,
+                      "y": 458,
+                      "width": 65,
+                      "height": 19
+                    },
+                    "characters": "Shopping",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 550,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:77",
+                    "type": "TEXT",
+                    "name": "42%",
+                    "absoluteBoundingBox": {
+                      "x": 599,
+                      "y": 459,
+                      "width": 24,
+                      "height": 18
+                    },
+                    "characters": "42%",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": 450,
+                      "lineHeightPx": 18,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:78",
+                    "type": "TEXT",
+                    "name": "$1,218.00",
+                    "absoluteBoundingBox": {
+                      "x": 645,
+                      "y": 458,
+                      "width": 111,
+                      "height": 19
+                    },
+                    "characters": "$1,218.00",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "RIGHT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:80",
+                "type": "VECTOR",
+                "name": "Housing",
+                "absoluteBoundingBox": {
+                  "x": 475,
+                  "y": 126,
+                  "width": 242,
+                  "height": 242
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M171.102 212.136 A104 104 0 0 1 23.454 157.067",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.7411764705882353,
+                      "g": 0.6431372549019608,
+                      "b": 0.984313725490196,
+                      "a": 1
+                    }
+                  }
+                ],
+                "strokeWeight": 24
+              },
+              {
+                "id": "4:85",
+                "type": "FRAME",
+                "name": "Housing",
+                "absoluteBoundingBox": {
+                  "x": 436,
+                  "y": 498,
+                  "width": 320,
+                  "height": 38
+                },
+                "children": [
+                  {
+                    "id": "4:81",
+                    "type": "RECTANGLE",
+                    "name": "Key",
+                    "absoluteBoundingBox": {
+                      "x": 436,
+                      "y": 510,
+                      "width": 12,
+                      "height": 12
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.7411764705882353,
+                          "g": 0.6431372549019608,
+                          "b": 0.984313725490196,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "cornerRadius": 4
+                  },
+                  {
+                    "id": "4:82",
+                    "type": "TEXT",
+                    "name": "Housing",
+                    "absoluteBoundingBox": {
+                      "x": 460,
+                      "y": 506,
+                      "width": 57,
+                      "height": 19
+                    },
+                    "characters": "Housing",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 550,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:83",
+                    "type": "TEXT",
+                    "name": "28%",
+                    "absoluteBoundingBox": {
+                      "x": 599,
+                      "y": 507,
+                      "width": 24,
+                      "height": 18
+                    },
+                    "characters": "28%",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": 450,
+                      "lineHeightPx": 18,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:84",
+                    "type": "TEXT",
+                    "name": "$812.00",
+                    "absoluteBoundingBox": {
+                      "x": 645,
+                      "y": 506,
+                      "width": 111,
+                      "height": 19
+                    },
+                    "characters": "$812.00",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "RIGHT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:86",
+                "type": "VECTOR",
+                "name": "Food & drink",
+                "absoluteBoundingBox": {
+                  "x": 475,
+                  "y": 126,
+                  "width": 242,
+                  "height": 242
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M22.090 153.138 A104 104 0 0 1 46.832 48.095",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 0.7803921568627451,
+                      "b": 0.4588235294117647,
+                      "a": 1
+                    }
+                  }
+                ],
+                "strokeWeight": 24
+              },
+              {
+                "id": "4:91",
+                "type": "FRAME",
+                "name": "Food & drink",
+                "absoluteBoundingBox": {
+                  "x": 436,
+                  "y": 546,
+                  "width": 320,
+                  "height": 38
+                },
+                "children": [
+                  {
+                    "id": "4:87",
+                    "type": "RECTANGLE",
+                    "name": "Key",
+                    "absoluteBoundingBox": {
+                      "x": 436,
+                      "y": 558,
+                      "width": 12,
+                      "height": 12
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 1.0,
+                          "g": 0.7803921568627451,
+                          "b": 0.4588235294117647,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "cornerRadius": 4
+                  },
+                  {
+                    "id": "4:88",
+                    "type": "TEXT",
+                    "name": "Food & drink",
+                    "absoluteBoundingBox": {
+                      "x": 460,
+                      "y": 554,
+                      "width": 95,
+                      "height": 19
+                    },
+                    "characters": "Food & drink",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 550,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:89",
+                    "type": "TEXT",
+                    "name": "18%",
+                    "absoluteBoundingBox": {
+                      "x": 599,
+                      "y": 555,
+                      "width": 24,
+                      "height": 18
+                    },
+                    "characters": "18%",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": 450,
+                      "lineHeightPx": 18,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:90",
+                    "type": "TEXT",
+                    "name": "$522.00",
+                    "absoluteBoundingBox": {
+                      "x": 645,
+                      "y": 554,
+                      "width": 111,
+                      "height": 19
+                    },
+                    "characters": "$522.00",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "RIGHT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:92",
+                "type": "VECTOR",
+                "name": "Transport",
+                "absoluteBoundingBox": {
+                  "x": 475,
+                  "y": 126,
+                  "width": 242,
+                  "height": 242
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M49.807 45.187 A104 104 0 0 1 116.841 17.083",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.5372549019607843,
+                      "g": 0.807843137254902,
+                      "b": 0.9803921568627451,
+                      "a": 1
+                    }
+                  }
+                ],
+                "strokeWeight": 24
+              },
+              {
+                "id": "4:97",
+                "type": "FRAME",
+                "name": "Transport",
+                "absoluteBoundingBox": {
+                  "x": 436,
+                  "y": 594,
+                  "width": 320,
+                  "height": 38
+                },
+                "children": [
+                  {
+                    "id": "4:93",
+                    "type": "RECTANGLE",
+                    "name": "Key",
+                    "absoluteBoundingBox": {
+                      "x": 436,
+                      "y": 606,
+                      "width": 12,
+                      "height": 12
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.5372549019607843,
+                          "g": 0.807843137254902,
+                          "b": 0.9803921568627451,
+                          "a": 1
+                        }
+                      }
+                    ],
+                    "cornerRadius": 4
+                  },
+                  {
+                    "id": "4:94",
+                    "type": "TEXT",
+                    "name": "Transport",
+                    "absoluteBoundingBox": {
+                      "x": 460,
+                      "y": 602,
+                      "width": 72,
+                      "height": 19
+                    },
+                    "characters": "Transport",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 550,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:95",
+                    "type": "TEXT",
+                    "name": "12%",
+                    "absoluteBoundingBox": {
+                      "x": 599,
+                      "y": 603,
+                      "width": 24,
+                      "height": 18
+                    },
+                    "characters": "12%",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": 450,
+                      "lineHeightPx": 18,
+                      "textAlignHorizontal": "LEFT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:96",
+                    "type": "TEXT",
+                    "name": "$348.00",
+                    "absoluteBoundingBox": {
+                      "x": 645,
+                      "y": 602,
+                      "width": 111,
+                      "height": 19
+                    },
+                    "characters": "$348.00",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 14,
+                      "fontWeight": 600,
+                      "lineHeightPx": 19,
+                      "textAlignHorizontal": "RIGHT"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4:98",
+                "type": "TEXT",
+                "name": "Total spent",
+                "absoluteBoundingBox": {
+                  "x": 516,
+                  "y": 217,
+                  "width": 160,
+                  "height": 19
+                },
+                "characters": "Total spent",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 14,
+                  "fontWeight": 450,
+                  "lineHeightPx": 19,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.4549019607843137,
+                      "g": 0.47058823529411764,
+                      "b": 0.49411764705882355,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:muted"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:99",
+                "type": "TEXT",
+                "name": "$2,900",
+                "absoluteBoundingBox": {
+                  "x": 499,
+                  "y": 240,
+                  "width": 194,
+                  "height": 35
+                },
+                "characters": "$2,900",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 30,
+                  "fontWeight": 650,
+                  "lineHeightPx": 35,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.09411764705882353,
+                      "g": 0.10588235294117647,
+                      "b": 0.12549019607843137,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:110",
+                "type": "FRAME",
+                "name": "Tab bar",
+                "absoluteBoundingBox": {
+                  "x": 416,
+                  "y": 646,
+                  "width": 360,
+                  "height": 80
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:surface"
+                      }
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "id": "4:100",
+                    "type": "RECTANGLE",
+                    "name": "Divider",
+                    "absoluteBoundingBox": {
+                      "x": 416,
+                      "y": 646,
+                      "width": 360,
+                      "height": 1
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.9254901960784314,
+                          "g": 0.9333333333333333,
+                          "b": 0.9411764705882353,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:line"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:101",
+                    "type": "VECTOR",
+                    "name": "Home",
+                    "absoluteBoundingBox": {
+                      "x": 451,
+                      "y": 662,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M2 9L10 2L18 9V18H12V12H8V18H2Z",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:102",
+                    "type": "TEXT",
+                    "name": "Home",
+                    "absoluteBoundingBox": {
+                      "x": 416,
+                      "y": 687,
+                      "width": 90,
+                      "height": 15
+                    },
+                    "characters": "Home",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": 600,
+                      "lineHeightPx": 15,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:103",
+                    "type": "VECTOR",
+                    "name": "Insights",
+                    "absoluteBoundingBox": {
+                      "x": 541,
+                      "y": 662,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M3 17V11M10 17V3M17 17V7",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:104",
+                    "type": "TEXT",
+                    "name": "Insights",
+                    "absoluteBoundingBox": {
+                      "x": 506,
+                      "y": 687,
+                      "width": 90,
+                      "height": 15
+                    },
+                    "characters": "Insights",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": 600,
+                      "lineHeightPx": 15,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:105",
+                    "type": "VECTOR",
+                    "name": "Cards",
+                    "absoluteBoundingBox": {
+                      "x": 631,
+                      "y": 662,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M1 4H19V17H1Z M1 8H19 M5 13H9",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:106",
+                    "type": "TEXT",
+                    "name": "Cards",
+                    "absoluteBoundingBox": {
+                      "x": 596,
+                      "y": 687,
+                      "width": 90,
+                      "height": 15
+                    },
+                    "characters": "Cards",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": 600,
+                      "lineHeightPx": 15,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:107",
+                    "type": "VECTOR",
+                    "name": "Profile",
+                    "absoluteBoundingBox": {
+                      "x": 721,
+                      "y": 662,
+                      "width": 20,
+                      "height": 20
+                    },
+                    "fillGeometry": [
+                      {
+                        "path": "M6 6a4 4 0 1 1 8 0a4 4 0 1 1 -8 0 M2 18Q3 12 10 12Q17 12 18 18",
+                        "windingRule": "NONZERO"
+                      }
+                    ],
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ],
+                    "strokeWeight": 1.8
+                  },
+                  {
+                    "id": "4:108",
+                    "type": "TEXT",
+                    "name": "Profile",
+                    "absoluteBoundingBox": {
+                      "x": 686,
+                      "y": 687,
+                      "width": 90,
+                      "height": 15
+                    },
+                    "characters": "Profile",
+                    "style": {
+                      "fontFamily": "Geist",
+                      "fontSize": 10,
+                      "fontWeight": 600,
+                      "lineHeightPx": 15,
+                      "textAlignHorizontal": "CENTER"
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.4549019607843137,
+                          "g": 0.47058823529411764,
+                          "b": 0.49411764705882355,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:muted"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4:109",
+                    "type": "RECTANGLE",
+                    "name": "Home indicator",
+                    "absoluteBoundingBox": {
+                      "x": 537,
+                      "y": 715,
+                      "width": 118,
+                      "height": 4
+                    },
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.09411764705882353,
+                          "g": 0.10588235294117647,
+                          "b": 0.12549019607843137,
+                          "a": 1
+                        },
+                        "boundVariables": {
+                          "color": {
+                            "type": "VARIABLE_ALIAS",
+                            "id": "VariableID:ink"
+                          }
+                        }
+                      }
+                    ],
+                    "cornerRadius": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0:2",
+        "name": "Components",
+        "type": "CANVAS",
+        "children": [
+          {
+            "id": "4:120",
+            "type": "COMPONENT",
+            "name": "Balance card",
+            "absoluteBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 320,
+              "height": 180
+            },
+            "clipsContent": true,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 0.09019607843137255,
+                  "g": 0.14901960784313725,
+                  "b": 0.12549019607843137,
+                  "a": 1
+                },
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:card"
+                  }
+                }
+              }
+            ],
+            "cornerRadius": 22,
+            "children": [
+              {
+                "id": "4:113",
+                "type": "TEXT",
+                "name": "Total balance",
+                "absoluteBoundingBox": {
+                  "x": 20,
+                  "y": 18,
+                  "width": 96,
+                  "height": 18
+                },
+                "characters": "Total balance",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": 500,
+                  "lineHeightPx": 18,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.807843137254902,
+                      "g": 0.8549019607843137,
+                      "b": 0.8235294117647058,
+                      "a": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:114",
+                "type": "TEXT",
+                "name": "$24,860.00",
+                "absoluteBoundingBox": {
+                  "x": 19,
+                  "y": 41,
+                  "width": 179,
+                  "height": 37
+                },
+                "characters": "$24,860.00",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 32,
+                  "fontWeight": 600,
+                  "lineHeightPx": 37,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 1.0,
+                      "g": 1.0,
+                      "b": 1.0,
+                      "a": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:115",
+                "type": "VECTOR",
+                "name": "Growth",
+                "absoluteBoundingBox": {
+                  "x": 232,
+                  "y": 54,
+                  "width": 10,
+                  "height": 10
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M0 10L10 0M1 0H10V9",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.7568627450980392,
+                      "g": 0.9803921568627451,
+                      "b": 0.45098039215686275,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:accent"
+                      }
+                    }
+                  }
+                ],
+                "strokeWeight": 1.8
+              },
+              {
+                "id": "4:116",
+                "type": "TEXT",
+                "name": "12.4%",
+                "absoluteBoundingBox": {
+                  "x": 248,
+                  "y": 50,
+                  "width": 39,
+                  "height": 18
+                },
+                "characters": "12.4%",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": 600,
+                  "lineHeightPx": 18,
+                  "textAlignHorizontal": "LEFT"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.7568627450980392,
+                      "g": 0.9803921568627451,
+                      "b": 0.45098039215686275,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:accent"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:117",
+                "type": "VECTOR",
+                "name": "Area",
+                "absoluteBoundingBox": {
+                  "x": 10,
+                  "y": 92,
+                  "width": 300,
+                  "height": 75
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M0 61 L14 52 L26 57 L40 49 L55 49 L69 35 L82 40 L95 32 L110 42 L123 38 L136 49 L152 40 L165 41 L180 25 L195 29 L210 17 L226 24 L242 20 L253 26 L271 11 L282 16 L300 2 V75 H0Z",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [],
+                "strokeWeight": 1.8,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.17254901960784313,
+                      "g": 0.2627450980392157,
+                      "b": 0.1843137254901961,
+                      "a": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4:118",
+                "type": "VECTOR",
+                "name": "Balance curve",
+                "absoluteBoundingBox": {
+                  "x": 10,
+                  "y": 92,
+                  "width": 300,
+                  "height": 65
+                },
+                "fillGeometry": [
+                  {
+                    "path": "M0 61 L14 52 L26 57 L40 49 L55 49 L69 35 L82 40 L95 32 L110 42 L123 38 L136 49 L152 40 L165 41 L180 25 L195 29 L210 17 L226 24 L242 20 L253 26 L271 11 L282 16 L300 2",
+                    "windingRule": "NONZERO"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.7568627450980392,
+                      "g": 0.9803921568627451,
+                      "b": 0.45098039215686275,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:accent"
+                      }
+                    }
+                  }
+                ],
+                "strokeWeight": 2.5
+              },
+              {
+                "id": "4:119",
+                "type": "RECTANGLE",
+                "name": "Today",
+                "absoluteBoundingBox": {
+                  "x": 306,
+                  "y": 90,
+                  "width": 8,
+                  "height": 8
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.7568627450980392,
+                      "g": 0.9803921568627451,
+                      "b": 0.45098039215686275,
+                      "a": 1
+                    },
+                    "boundVariables": {
+                      "color": {
+                        "type": "VARIABLE_ALIAS",
+                        "id": "VariableID:accent"
+                      }
+                    }
+                  }
+                ],
+                "cornerRadius": 4
+              }
+            ]
+          },
+          {
+            "id": "4:121",
+            "type": "INSTANCE",
+            "name": "Balance / instance",
+            "absoluteBoundingBox": {
+              "x": 365,
+              "y": 0,
+              "width": 320,
+              "height": 180
+            },
+            "componentId": "4:120",
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 0.09019607843137255,
+                  "g": 0.14901960784313725,
+                  "b": 0.12549019607843137,
+                  "a": 1
+                },
+                "boundVariables": {
+                  "color": {
+                    "type": "VARIABLE_ALIAS",
+                    "id": "VariableID:card"
+                  }
+                }
+              }
+            ],
+            "cornerRadius": 22
+          }
+        ]
+      }
+    ]
+  }
+}

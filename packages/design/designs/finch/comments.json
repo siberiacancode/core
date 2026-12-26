@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "review-01",
+      "author": "Alex",
+      "message": "Проверить контраст графика в тёмной теме.",
+      "status": "open",
+      "target": {
+        "type": "NODE",
+        "pageId": "0:1",
+        "nodeId": "4:17",
+        "position": {
+          "x": 0.98,
+          "y": 0.14
+        }
+      },
+      "createdAt": "2026-12-25T10:00:00Z",
+      "replies": []
+    }
+  ]
+}

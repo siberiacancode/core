@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "variables": {
+      "VariableID:surface": {
+        "id": "VariableID:surface",
+        "name": "color/surface",
+        "resolvedType": "COLOR",
+        "variableCollectionId": "theme",
+        "valuesByMode": {
+          "1:0": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1
+          },
+          "1:1": {
+            "r": 0.09019607843137255,
+            "g": 0.09803921568627451,
+            "b": 0.10980392156862745,
+            "a": 1
+          }
+        }
+      },
+      "VariableID:ink": {
+        "id": "VariableID:ink",
+        "name": "color/ink",
+        "resolvedType": "COLOR",
+        "variableCollectionId": "theme",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.09411764705882353,
+            "g": 0.10588235294117647,
+            "b": 0.12549019607843137,
+            "a": 1
+          },
+          "1:1": {
+            "r": 0.9725490196078431,
+            "g": 0.9764705882352941,
+            "b": 0.9764705882352941,
+            "a": 1
+          }
+        }
+      },
+      "VariableID:muted": {
+        "id": "VariableID:muted",
+        "name": "color/muted",
+        "resolvedType": "COLOR",
+        "variableCollectionId": "theme",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.4549019607843137,
+            "g": 0.47058823529411764,
+            "b": 0.49411764705882355,
+            "a": 1
+          },
+          "1:1": {
+            "r": 0.6901960784313725,
+            "g": 0.7098039215686275,
+            "b": 0.7333333333333333,
+            "a": 1
+          }
+        }
+      },
+      "VariableID:soft": {
+        "id": "VariableID:soft",
+        "name": "color/soft",
+        "resolvedType": "COLOR",
+        "variableCollectionId": "theme",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.9529411764705882,
+            "g": 0.9568627450980393,
+            "b": 0.9647058823529412,
+            "a": 1
+          },
+          "1:1": {
+            "r": 0.1607843137254902,
+            "g": 0.17254901960784313,
+            "b": 0.19215686274509805,
+            "a": 1
+          }
+        }
+      },
+      "VariableID:line": {
+        "id": "VariableID:line",
+        "name": "color/line",
+        "resolvedType": "COLOR",
+        "variableCollectionId": "theme",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.9254901960784314,
+            "g": 0.9333333333333333,
+            "b": 0.9411764705882353,
+            "a": 1
+          },
+          "1:1": {
+            "r": 0.18823529411764706,
+            "g": 0.2,
+            "b": 0.2235294117647059,
+            "a": 1
+          }
+        }
+      },
+      "VariableID:accent": {
+        "id": "VariableID:accent",
+        "name": "color/accent",
+        "resolvedType": "COLOR",
+        "variableCollectionId": "theme",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.7568627450980392,
+            "g": 0.9803921568627451,
+            "b": 0.45098039215686275,
+            "a": 1
+          },
+          "1:1": {
+            "r": 0.7568627450980392,
+            "g": 0.9803921568627451,
+            "b": 0.45098039215686275,
+            "a": 1
+          }
+        }
+      },
+      "VariableID:card": {
+        "id": "VariableID:card",
+        "name": "color/card",
+        "resolvedType": "COLOR",
+        "variableCollectionId": "theme",
+        "valuesByMode": {
+          "1:0": {
+            "r": 0.09019607843137255,
+            "g": 0.14901960784313725,
+            "b": 0.12549019607843137,
+            "a": 1
+          },
+          "1:1": {
+            "r": 0.14901960784313725,
+            "g": 0.2196078431372549,
+            "b": 0.1803921568627451,
+            "a": 1
+          }
+        }
+      }
+    },
+    "variableCollections": {
+      "theme": {
+        "id": "theme",
+        "name": "Theme",
+        "defaultModeId": "1:0",
+        "modes": [
+          {
+            "modeId": "1:0",
+            "name": "Light"
+          },
+          {
+            "modeId": "1:1",
+            "name": "Dark"
+          }
+        ]
+      }
+    }
+  }
+}
