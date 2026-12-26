@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import type { Layer, Variables } from './scene.ts';
 
+import { imageFillsSchema } from './images.ts';
 import { readDocument } from './import.ts';
 import { createDesignProject, resolveVariable } from './scene.ts';
 
@@ -48,6 +49,19 @@ const paints = z.array(
   z
     .object({
       type: z.string(),
+      blendMode: z.string().min(1).optional(),
+      scalingFactor: z.number().positive().optional(),
+      imageTransform: z.array(z.array(z.number()).length(3)).length(2).optional(),
+      gradientHandlePositions: z
+        .array(z.object({ x: z.number(), y: z.number() }))
+        .length(3)
+        .optional(),
+      gradientStops: z
+        .array(z.object({ position: unit, color: rgba }))
+        .min(1)
+        .optional(),
+      imageRef: z.string().min(1).optional(),
+      scaleMode: z.enum(['FILL', 'FIT', 'TILE', 'STRETCH']).optional(),
       color: rgba.optional(),
       opacity: unit.optional(),
       visible: z.boolean().optional()
@@ -86,6 +100,18 @@ const node = z.object({
   fills: paints.optional(),
   strokes: paints.optional(),
   strokeWeight: pos.optional(),
+  individualStrokeWeights: z.object({ top: pos, right: pos, bottom: pos, left: pos }).optional(),
+  characterStyleOverrides: z.array(z.number().int().nonnegative()).optional(),
+  styleOverrideTable: z
+    .record(
+      z.string(),
+      z.object({
+        fontFamily: z.string().optional(),
+        fontStyle: z.string().optional(),
+        fills: paints.optional()
+      })
+    )
+    .optional(),
   cornerRadius: pos.optional(),
   rectangleCornerRadii: z.array(pos).length(4).optional(),
   pathOffset: z.object({ x: z.number(), y: z.number() }).optional(),
@@ -155,7 +181,8 @@ const vars = z.object({
 });
 export function validateDesign(
   data: unknown,
-  variables: unknown = { variables: {}, variableCollections: {} }
+  variables: unknown = { variables: {}, variableCollections: {} },
+  imageFills?: unknown
 ) {
   const issues: Issue[] = [];
   const add = (
@@ -207,6 +234,18 @@ export function validateDesign(
     images?: unknown;
     name?: unknown;
   };
+  const response = imageFillsSchema.optional().safeParse(imageFills);
+  if (!response.success) {
+    for (const e of response.error.issues) add(['images.json', ...e.path].join('.'), e.message);
+  }
+  const images = response.data?.meta.images;
+  function checkImage(ref: string, path: string, id: string) {
+    if (!response.success) return;
+    if (!Object.hasOwn(images ?? {}, ref) && !Object.hasOwn(input.images ?? {}, ref))
+      add(path, 'Image missing from images map', id, 'warning');
+    else if (images?.[ref]?.startsWith('https://'))
+      add(path, 'Remote image requires local embedding for offline rendering', id, 'warning');
+  }
   const seen = new Map<string, Layer>();
   const refs: { layer: Layer; path: string }[] = [];
   function walk(layer: Layer, path: string, parent?: string, depth = 0) {
@@ -235,8 +274,20 @@ export function validateDesign(
       add(`${path}.type`, 'Expected DOCUMENT → CANVAS → layers', id);
     if (layer.type === 'COMPONENT_SET' && layer.children?.some((c) => c?.type !== 'COMPONENT'))
       add(`${path}.children`, 'Expected component variants', id);
-    if (layer.imageKey && !Object.hasOwn(input.images ?? {}, layer.imageKey))
-      add(`${path}.imageKey`, 'Image missing from images map', id, 'warning');
+    if (layer.imageKey) checkImage(layer.imageKey, `${path}.imageKey`, id);
+    for (const key of ['fills', 'strokes'] as const) {
+      layer[key]?.forEach((paint, index) => {
+        if (paint.type !== 'IMAGE') return;
+        const prefix = `${path}.${key}[${index}]`;
+        if (paint.imageRef) {
+          if (!paint.scaleMode) add(`${prefix}.scaleMode`, 'IMAGE requires scaleMode', id);
+          if (!paint.blendMode) add(`${prefix}.blendMode`, 'IMAGE requires blendMode', id);
+        }
+        const field = `${prefix}.imageRef`;
+        if (paint.imageRef) checkImage(paint.imageRef, field, id);
+        else if (!(key === 'fills' && layer.imageKey)) add(field, 'IMAGE requires imageRef', id);
+      });
+    }
     if (layer.type === 'TEXT' && layer.characters === undefined)
       add(`${path}.characters`, 'TEXT requires characters', id);
     if (layer.type === 'INSTANCE') {
@@ -275,6 +326,7 @@ export function validateDesign(
   if (!issues.some((i) => i.severity === 'error')) {
     try {
       const file = readDocument(data);
+      if (images) file.images = { ...file.images, ...images };
       const project = createDesignProject(file, meta);
       for (const page of project.pages) {
         const scene = project.pageScene(page.id);

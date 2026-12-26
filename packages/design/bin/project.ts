@@ -13,10 +13,12 @@ export const projectOptions = (args: Argv) =>
       demandOption: true,
       description: 'Path to a document or project directory'
     })
+    .option('images', { type: 'string', description: 'Path to a Figma image fills response' })
     .option('variables', { type: 'string', description: 'Path to the variables file' })
     .option('page', { type: 'string', description: 'Filter by page ID' });
 
 export interface ProjectOptions {
+  images?: string;
   input: string;
   page?: string;
   variables?: string;
@@ -30,14 +32,18 @@ async function load(path: string) {
     throw new Error(`${path} ${String(e)}`);
   }
 }
-export const loadProject = async ({ input, variables, page }: ProjectOptions) => {
+export const loadProject = async ({ input, variables, images, page }: ProjectOptions) => {
   const path = (await stat(input)).isDirectory() ? join(input, 'document.json') : input;
   const data = await load(path);
   const meta = await load(variables ?? join(dirname(path), 'variables.json')).catch((e) => {
     if (!variables && e.code === 'ENOENT') return undefined;
     throw e;
   });
-  const result = validateDesign(data, meta);
+  const fills = await load(images ?? join(dirname(path), 'images.json')).catch((e) => {
+    if (!images && e.code === 'ENOENT') return undefined;
+    throw e;
+  });
+  const result = validateDesign(data, meta, fills);
   const { valid, issues } = result;
   if (!result.valid) {
     print({ valid, issues });

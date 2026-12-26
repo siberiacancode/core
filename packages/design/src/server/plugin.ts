@@ -30,7 +30,9 @@ export async function scan(directory: string, filename?: string) {
       try {
         if (
           entries.some(
-            (e) => e.isSymbolicLink() && ['comments.json', 'variables.json'].includes(e.name)
+            (e) =>
+              e.isSymbolicLink() &&
+              ['comments.json', 'images.json', 'variables.json'].includes(e.name)
           )
         )
           throw new Error('Symlinks are unsupported');
@@ -39,7 +41,8 @@ export async function scan(directory: string, filename?: string) {
           variables: {},
           variableCollections: {}
         });
-        const result = validateDesign(raw, vars);
+        const images = await optional(join(dir, 'images.json'), undefined);
+        const result = validateDesign(raw, vars, images);
         if (!result.valid) {
           projects.push({ key, error: 'Invalid Figma JSON', issues: result.issues } as Project);
         } else {
@@ -88,7 +91,7 @@ export function design(directory = 'designs', filename?: string): Plugin {
       server.watcher.on('all', (_, file) => {
         if (
           file.startsWith(root) &&
-          (/(?:document|variables|comments)\.json$/.test(file) ||
+          (/(?:document|variables|images|comments)\.json$/.test(file) ||
             (filename && file === join(root, filename)))
         )
           server.ws.send({ type: 'custom', event: 'design-change' });

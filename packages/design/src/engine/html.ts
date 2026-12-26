@@ -1,7 +1,10 @@
 import type { SceneNode } from './scene.ts';
 
 import { reactComponents } from './components.ts';
+import { imageBytes } from './images.ts';
+import { gradient, stretchMatrix } from './paints.ts';
 import { hex } from './scene.ts';
+import { renderText } from './textRuns.ts';
 import { vueComponents, vueText } from './vue.ts';
 
 export type CodeOptions = (
@@ -81,7 +84,17 @@ function rules(n: SceneNode, parent: SceneNode | undefined, adaptive: boolean) {
     r.left = px(b.x - parent.box.x);
     r.top = px(b.y - parent.box.y);
   }
-  if (flow) r['flex-shrink'] = '0';
+  if (flow) {
+    r['flex-shrink'] = '0';
+    const gap = parent?.source.itemSpacing ?? 0;
+    if (
+      gap < 0 &&
+      parent?.children.find(
+        (c) => c.source.visible !== false && c.source.layoutPositioning !== 'ABSOLUTE'
+      ) !== n
+    )
+      r[p === 'HORIZONTAL' ? 'margin-left' : 'margin-top'] = px(gap);
+  }
   if (adaptive) {
     const resize = s.style?.textAutoResize;
     for (const dim of ['width', 'height'] as const) {
@@ -161,13 +174,30 @@ function rules(n: SceneNode, parent: SceneNode | undefined, adaptive: boolean) {
     }
   } else if (
     s.type === 'VECTOR' ||
-    (!n.children.length && !!(s.fillGeometry?.length || s.strokeGeometry?.length) && !n.imageData)
+    (!s.fills?.some((p) => p.type.startsWith('GRADIENT_')) &&
+      !n.children.length &&
+      !!(s.fillGeometry?.length || s.strokeGeometry?.length) &&
+      !n.imageData)
   )
     r.overflow = 'visible';
   else {
     if (color(n.fill)) r['background-color'] = n.fill!;
     const shadows: string[] = [];
-    if (color(n.stroke)) {
+    if (color(n.stroke) && s.individualStrokeWeights) {
+      const weights = s.individualStrokeWeights;
+      for (const [x, y] of [
+        [weights.left, 0],
+        [-weights.right, 0],
+        [0, weights.top],
+        [0, -weights.bottom]
+      ]) {
+        const inside = s.strokeAlign === 'OUTSIDE' ? 0 : s.strokeAlign === 'CENTER' ? 0.5 : 1;
+        if (!x && !y) continue;
+        if (inside) shadows.push(`inset ${px(x * inside)} ${px(y * inside)} 0 ${n.stroke}`);
+        if (inside < 1)
+          shadows.push(`${px(-x * (1 - inside))} ${px(-y * (1 - inside))} 0 ${n.stroke}`);
+      }
+    } else if (color(n.stroke)) {
       const w = s.strokeWeight ?? 1;
       const inside = s.strokeAlign === 'OUTSIDE' ? 0 : s.strokeAlign === 'CENTER' ? w / 2 : w;
       if (inside) shadows.push(`inset 0 0 0 ${px(inside)} ${n.stroke}`);
@@ -192,6 +222,14 @@ function rules(n: SceneNode, parent: SceneNode | undefined, adaptive: boolean) {
     else if (s.type === 'ELLIPSE' || s.cornerRadius)
       r['border-radius'] = s.type === 'ELLIPSE' ? '50%' : px(s.cornerRadius);
   }
+  const background = gradient(s, b);
+  if (background && s.type !== 'VECTOR') {
+    r['background-image'] = background;
+    if (s.type === 'TEXT') {
+      r['background-clip'] = 'text';
+      r.color = 'transparent';
+    }
+  }
   return r;
 }
 function vector(n: SceneNode, id: string, jsx: boolean) {
@@ -209,14 +247,43 @@ function vector(n: SceneNode, id: string, jsx: boolean) {
         )
         .join('')}</radialGradient></defs>`
     : '';
-  const fill = g ? `url(#${id})` : (color(n.fill) ?? 'none');
+  const paint = s.fills?.find((p) => p.visible !== false);
+  const background = gradient(s, n.box);
+  const handles = paint?.gradientHandlePositions;
+  let definition = grad;
+  if (background && handles && paint?.gradientStops) {
+    const stops = paint.gradientStops
+      .map(
+        (stop) =>
+          `<stop offset="${num(stop.position)}" ${prop('stop-color')}="${hex(stop.color, paint.opacity)}"/>`
+      )
+      .join('');
+    const [a, b, c] = handles.map((point) => ({
+      x: point.x * n.box.width,
+      y: point.y * n.box.height
+    }));
+    const transform = [b.x - a.x, b.y - a.y, c.x - a.x, c.y - a.y, a.x, a.y]
+      .map((v) => num(v))
+      .join(' ');
+    if (paint.type === 'GRADIENT_RADIAL')
+      definition = `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(${transform})">${stops}</radialGradient></defs>`;
+    else if (paint.type === 'GRADIENT_LINEAR')
+      definition = `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0" gradientTransform="matrix(${transform})">${stops}</linearGradient></defs>`;
+    else {
+      const css = jsx
+        ? `{{width:'100%',height:'100%',background:'${background}'}}`
+        : `"width:100%;height:100%;background:${background}"`;
+      definition = `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${num(n.box.width)}" height="${num(n.box.height)}"><foreignObject width="100%" height="100%"><div style=${css}></div></foreignObject></pattern></defs>`;
+    }
+  }
+  const fill = definition ? `url(#${id})` : (color(n.fill) ?? 'none');
   const stroke =
     color(n.stroke) && !s.strokeGeometry
       ? ` stroke="${n.stroke}" ${prop('stroke-width')}="${num(s.strokeWeight ?? 1)}" ${prop(
           'stroke-linejoin'
         )}="round" ${prop('stroke-linecap')}="round"`
       : '';
-  return `<g transform="translate(${num(s.pathOffset?.x)} ${num(s.pathOffset?.y)})">${grad}${(
+  return `<g transform="translate(${num(s.pathOffset?.x)} ${num(s.pathOffset?.y)})">${definition}${(
     s.fillGeometry ?? []
   )
     .map(
@@ -269,6 +336,7 @@ export function generateSource(
         );
         const changes = [
           'background-color',
+          'background-image',
           'border-radius',
           'box-shadow',
           'opacity',
@@ -304,16 +372,17 @@ export function generateSource(
           .join('\n')}\n}`
       );
     const svg =
-      s.type === 'VECTOR' ||
-      (!n.children.length &&
-        !!(s.fillGeometry?.length || s.strokeGeometry?.length) &&
-        !n.imageData &&
-        s.type !== 'TEXT');
+      !r['background-image'] &&
+      (s.type === 'VECTOR' ||
+        (!n.children.length &&
+          !!(s.fillGeometry?.length || s.strokeGeometry?.length) &&
+          !n.imageData &&
+          s.type !== 'TEXT'));
     const tag = svg ? 'svg' : s.type === 'TEXT' ? 'span' : 'div';
     const children = n.children
       .filter((c) => c.source.visible !== false)
       .map((c) => visit(c, n, level + 1));
-    const data = n.imageData;
+
     const pad = '  '.repeat(level);
     function render(component: boolean) {
       const react = component && jsx;
@@ -331,19 +400,33 @@ export function generateSource(
       let content = '';
       if (svg) content = vector(n, `paint${id}`, react);
       else if (s.type === 'TEXT')
-        content = react
-          ? `{${JSON.stringify(s.characters ?? '').replaceAll('<', '\\u003c')}}`
-          : component && vue
-            ? vueText(s.characters ?? '')
-            : esc(s.characters ?? '');
-      else if (data && /^(?:iVBOR|\/9j\/)[A-Za-z0-9+/=]+$/.test(data)) {
-        const style = react
-          ? "{{position:'absolute',inset:0,width:'100%',height:'100%',borderRadius:'inherit'}}"
-          : '"position:absolute;inset:0;width:100%;height:100%;border-radius:inherit"';
+        content = renderText(
+          s,
+          (text) =>
+            react
+              ? `{${JSON.stringify(text).replaceAll('<', '\\u003c')}}`
+              : component && vue
+                ? vueText(text)
+                : esc(text),
+          react
+        );
+      if (s.type === 'TEXT' && s.characterStyleOverrides?.length && r.display === 'flex')
+        content = `<span>${content}</span>`;
+      function image(data: string, stroke: boolean) {
+        if (!imageBytes(data)) return '';
+        const paint = (stroke ? s.strokes : s.fills)?.find(
+          (p) => p.visible !== false && p.type === 'IMAGE'
+        );
+        const fit =
+          paint?.scaleMode === 'FILL' ? 'cover' : paint?.scaleMode === 'FIT' ? 'contain' : 'fill';
+        const opacity = num(paint?.opacity ?? 1);
+        const attributes = react
+          ? `{{position:'absolute',inset:0,width:'100%',height:'100%',borderRadius:'inherit',objectFit:'${fit}',opacity:${opacity}}}`
+          : `"position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:${fit};opacity:${opacity}"`;
         const png = data.startsWith('iVBOR');
         const uri = `data:image/${png ? 'png' : 'jpeg'};base64,${data}`;
         let src = `"${uri}"`;
-        if (!inline) {
+        if (!inline && paint?.scaleMode !== 'TILE') {
           let path = paths.get(data);
           if (!path) {
             path = `assets/image-${paths.size + 1}${png ? '.png' : '.jpg'}`;
@@ -352,10 +435,56 @@ export function generateSource(
           }
           src = react ? `{new URL("./${path}", import.meta.url).href}` : `"./${path}"`;
         }
-        content = `<img alt="" style=${style} src=${src}/>`;
+        let img = `<img alt="" style=${attributes} src=${src}/>`;
+        if (
+          paint?.scaleMode === 'TILE' ||
+          (paint?.scaleMode === 'STRETCH' && paint.imageTransform)
+        ) {
+          const clip = react
+            ? "{{position:'absolute',inset:0,overflow:'hidden',borderRadius:'inherit'}}"
+            : '"position:absolute;inset:0;overflow:hidden;border-radius:inherit"';
+          if (paint.scaleMode === 'TILE') {
+            const scale = Math.max(0.001, num(paint.scalingFactor ?? 1));
+            const size = num(100 / scale);
+            const tile = react
+              ? `{{position:'absolute',inset:0,width:'${size}%',height:'${size}%',backgroundImage:'url(${uri})',transformOrigin:'0 0',transform:'scale(${scale})',opacity:${opacity}}}`
+              : `"position:absolute;inset:0;width:${size}%;height:${size}%;background-image:url(${uri});transform-origin:0 0;transform:scale(${scale});opacity:${opacity}"`;
+            img = `<span style=${tile}></span>`;
+          } else if (paint.imageTransform) {
+            const matrix = stretchMatrix(paint.imageTransform, n.box) ?? 'none';
+            const transform = react
+              ? `{{position:'absolute',inset:0,transformOrigin:'0 0',transform:'${matrix}'}}`
+              : `"position:absolute;inset:0;transform-origin:0 0;transform:${matrix}"`;
+            img = `<span style=${transform}>${img}</span>`;
+          }
+          img = `<span style=${clip}>${img}</span>`;
+        }
+        return stroke ? ringLayer(img) : img;
       }
+      function ringLayer(img: string) {
+        const weights = s.individualStrokeWeights;
+        const width = weights
+          ? [weights.top, weights.right, weights.bottom, weights.left].map(px).join(' ')
+          : px(s.strokeWeight ?? 1);
+        const mask = 'linear-gradient(white 0 0) content-box,linear-gradient(white 0 0)';
+        const ring = react
+          ? `{{position:'absolute',inset:0,padding:'${width}',borderRadius:'inherit',mask:'${mask}',maskComposite:'exclude',pointerEvents:'none'}}`
+          : `"position:absolute;inset:0;padding:${width};border-radius:inherit;mask:${mask};mask-composite:exclude;pointer-events:none"`;
+        return `<span style=${ring}>${img}</span>`;
+      }
+      if (!svg && s.type !== 'TEXT' && n.imageData) content = image(n.imageData, false);
       if (children.length)
         content += `\n${children.map((c) => c[component ? 1 : 0]).join('\n')}\n${pad}`;
+      if (!svg && s.type !== 'TEXT' && n.strokeImageData) content += image(n.strokeImageData, true);
+      if (!svg && s.type !== 'TEXT' && s.strokes?.length) {
+        const stroke = gradient({ ...s, fills: s.strokes }, n.box);
+        if (stroke) {
+          const css = react
+            ? `{{position:'absolute',inset:0,background:'${stroke}'}}`
+            : `"position:absolute;inset:0;background:${stroke}"`;
+          content += ringLayer(`<span style=${css}></span>`);
+        }
+      }
       if (component && vue && n.component && tag === 'div') return vue.call(n, attr, content, pad);
       if (react && n.component && tag === 'div') return components.call(n, attr, tag, content, pad);
       return `${pad}<${tag} ${attr}${identity}>${content}</${tag}>`;

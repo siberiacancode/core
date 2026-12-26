@@ -5,6 +5,7 @@ import type { Project, SceneNode } from '@/index';
 
 import { renderLayerIcon } from '@/app/components/LayerIcon';
 import { IconButton } from '@/components/ui/icon-button';
+import { gradient } from '@/engine/paints';
 
 interface InspectorProps {
   n: SceneNode;
@@ -15,6 +16,8 @@ interface InspectorProps {
 export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
   const s = n.source;
   const b = n.box;
+  const fill = n.fill ?? gradient(s, b);
+  const weights = s.individualStrokeWeights;
   const fmt = (n: number) => String(Math.round(n * 100) / 100);
   const row = (name: string, value?: number | string) =>
     value != null && (
@@ -75,13 +78,13 @@ export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
             row('Letter spacing', `${fmt(s.style.letterSpacing)} px`)}
         </section>
       )}
-      {n.fill && (
+      {fill && (
         <section>
           <h3>Fill</h3>
-          <Button className='prop fill' onClick={() => copy(n.fill!)}>
+          <Button className='prop fill' onClick={() => copy(fill)}>
             <code>
-              <em style={{ background: n.fill }} />
-              {n.fill}
+              <em style={{ background: fill }} />
+              {n.fill ?? 'Gradient'}
             </code>
             <Copy />
           </Button>
@@ -91,7 +94,12 @@ export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
         <section>
           <h3>Stroke</h3>
           {row('Color', n.stroke)}
-          {row('Width', s.strokeWeight)}
+          {weights
+            ? row(
+                'Top / Right / Bottom / Left',
+                [weights.top, weights.right, weights.bottom, weights.left].join(' ')
+              )
+            : row('Width', s.strokeWeight)}
         </section>
       )}
       {!!Object.keys(n.bindings).length && (

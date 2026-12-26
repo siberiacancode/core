@@ -4,9 +4,11 @@ import {
   Braces,
   ChevronRight,
   CodeXml,
+  Component,
   Copy,
   Download,
   Image,
+  Link,
   MessageSquare,
   Scan,
   Tag,
@@ -18,18 +20,24 @@ import type { Point, SceneNode } from '@/index';
 
 import { downloadSelection } from '@/app/components/ExportPanel';
 import { generateSource } from '@/codegen/index';
+import { gradient } from '@/engine/paints';
 import { rasterSelection } from '@/index';
 
 export function cssForLayer(n: SceneNode) {
   const s = n.source;
   const t = s.style;
   const px = (v?: number) => (v === undefined ? undefined : `${Math.round(v * 100) / 100}px`);
+  const weights = s.individualStrokeWeights;
   const css = {
     width: px(n.box.width),
     height: px(n.box.height),
-    [s.type === 'TEXT' ? 'color' : 'background']: n.fill,
+    [s.type === 'TEXT' ? 'color' : 'background']: n.fill ?? gradient(s, n.box),
     'border-radius': s.type === 'ELLIPSE' ? '50%' : px(s.cornerRadius),
     border: n.stroke ? [px(s.strokeWeight ?? 1), 'solid', n.stroke].join(' ') : undefined,
+    'border-width':
+      n.stroke && weights
+        ? [weights.top, weights.right, weights.bottom, weights.left].map(px).join(' ')
+        : undefined,
     'font-family': t?.fontFamily ? JSON.stringify(t.fontFamily) : undefined,
     'font-size': px(t?.fontSize),
     'font-weight': t?.fontWeight,
@@ -40,7 +48,7 @@ export function cssForLayer(n: SceneNode) {
       ? {
           display: 'flex',
           'flex-direction': s.layoutMode === 'VERTICAL' ? 'column' : 'row',
-          gap: px(s.itemSpacing),
+          gap: s.itemSpacing != null && s.itemSpacing >= 0 ? px(s.itemSpacing) : undefined,
           padding: [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft]
             .map((v) => px(v ?? 0))
             .join(' ')
@@ -75,6 +83,8 @@ interface LayerMenuProps {
   close: () => void;
   comment: () => void;
   copy: (value: string) => void;
+  copyLink: () => void;
+  goToComponent?: () => void;
   notify: (msg: string) => void;
   parent: (id: string) => void;
   viewCode: () => void;
@@ -82,6 +92,8 @@ interface LayerMenuProps {
 }
 export const LayerMenu = ({
   viewCode,
+  copyLink,
+  goToComponent,
   notify,
   position,
   nodes,
@@ -132,10 +144,22 @@ export const LayerMenu = ({
               Copy<kbd>{mod}C</kbd>
             </Menu.Item>
             {nodes.length === 1 && (
-              <Menu.Item onClick={viewCode}>
-                <CodeXml />
-                View code
-              </Menu.Item>
+              <>
+                <Menu.Item onClick={copyLink}>
+                  <Link />
+                  Copy link
+                </Menu.Item>
+                {goToComponent && (
+                  <Menu.Item onClick={goToComponent}>
+                    <Component />
+                    Go to component
+                  </Menu.Item>
+                )}
+                <Menu.Item onClick={viewCode}>
+                  <CodeXml />
+                  View code
+                </Menu.Item>
+              </>
             )}
             <Menu.SubmenuRoot>
               <Menu.SubmenuTrigger>

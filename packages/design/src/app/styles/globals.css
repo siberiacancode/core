@@ -330,7 +330,7 @@ svg.purple {
   background: var(--bg);
   border-bottom: 1px solid var(--line);
   padding: 0 10px;
-  justify-content: space-between;
+  justify-content: flex-start;
   z-index: 1;
 }
 .tabs button {
@@ -471,6 +471,10 @@ main {
 }
 .caption {
   position: absolute;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  text-align: left;
   font-size: 11px;
   color: var(--muted);
   white-space: nowrap;
@@ -562,24 +566,6 @@ main {
 .focused {
   background: var(--blue);
 }
-.measure {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  fill: #ed3268;
-  font-weight: 700;
-}
-.measure line {
-  stroke: #ed3268;
-  stroke-width: 1.5;
-}
-.measure text {
-  paint-order: stroke;
-  stroke: white;
-  stroke-width: 3px;
-}
 @media (max-width: 900px) {
   .left,
   .right {
@@ -631,9 +617,6 @@ main {
 }
 [data-surface].pan:active {
   cursor: grabbing;
-}
-[data-surface].ruler {
-  cursor: crosshair;
 }
 [data-surface].comment-mode {
   cursor:
@@ -965,7 +948,7 @@ main:has(.comment-mode) .outlineBox {
 .selection-name {
   left: -1px;
   bottom: calc(100% + 5px);
-  max-width: 260px;
+  max-width: min(260px, 100%);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1067,7 +1050,7 @@ main:has(.marquee) .outlineBox {
   }
 }
 .tabs {
-  gap: 0;
+  gap: 6px;
   padding: 0 6px;
 }
 .tabs button {
