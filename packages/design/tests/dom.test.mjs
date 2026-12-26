@@ -167,3 +167,22 @@ test('mixed text keeps unstyled suffix, escaping and alignment across exports', 
     assert.doesNotMatch(code, /<B/);
   }
 });
+
+test('SVG falls back to the path stroke only when there are no stroke outlines', () => {
+  const arrow = {
+    id: 'arrow',
+    type: 'VECTOR',
+    absoluteBoundingBox: box,
+    fillGeometry: [{ path: 'M0 0L4 4 8 0', windingRule: 'NONZERO' }],
+    strokes: [{ type: 'SOLID', color: red }],
+    strokeWeight: 1.33
+  };
+  for (const strokeGeometry of [undefined, []]) {
+    const { markup } = generateSource(tree([{ ...arrow, strokeGeometry }]));
+    assert.match(markup, /stroke="#FF0000" stroke-width="1.33"/);
+  }
+  const strokeGeometry = [{ path: 'M0 0L4 4L8 0Z' }];
+  const { markup } = generateSource(tree([{ ...arrow, strokeGeometry }]));
+  assert.doesNotMatch(markup, / stroke=/);
+  assert.match(markup, /d="M0 0L4 4L8 0Z" fill="#FF0000"/);
+});

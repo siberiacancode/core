@@ -278,7 +278,7 @@ function vector(n: SceneNode, id: string, jsx: boolean) {
   }
   const fill = definition ? `url(#${id})` : (color(n.fill) ?? 'none');
   const stroke =
-    color(n.stroke) && !s.strokeGeometry
+    color(n.stroke) && !s.strokeGeometry?.length
       ? ` stroke="${n.stroke}" ${prop('stroke-width')}="${num(s.strokeWeight ?? 1)}" ${prop(
           'stroke-linejoin'
         )}="round" ${prop('stroke-linecap')}="round"`
