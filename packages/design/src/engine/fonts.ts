@@ -73,7 +73,8 @@ export function measureHugText(layer: Layer, box: Box, measure?: (text: string) 
   const lines = (layer.characters ?? '').split('\n');
   if (x) {
     if (!measure && typeof document !== 'undefined') {
-      const font = `${style?.fontWeight ?? 400} ${style?.fontSize ?? 14}px ${fontStack(
+      const italic = style?.italic ?? /italic/i.test(style?.fontStyle ?? '');
+      const font = `${italic ? 'italic ' : ''}${style?.fontWeight ?? 400} ${style?.fontSize ?? 14}px ${fontStack(
         style?.fontFamily || 'Geist'
       )}`;
       measure = (text) => textWidth(text, font, style?.letterSpacing ?? 0);

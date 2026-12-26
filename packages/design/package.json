@@ -95,6 +95,7 @@
   },
   "dependencies": {
     "@figma/rest-api-spec": "^0.47.0",
+    "fontkit": "^2.0.4",
     "tailwindcss": "^4.3.5",
     "vite": "^7.2.0",
     "yargs": "^18.0.0",
@@ -107,6 +108,7 @@
     "@siberiacancode/eslint": "^2.18.1",
     "@siberiacancode/reactuse": "^1.0.23",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/fontkit": "^2.0.9",
     "@types/node": "^22.20.8",
     "@types/prismjs": "^1.26.6",
     "@types/react": "^19.3.4",

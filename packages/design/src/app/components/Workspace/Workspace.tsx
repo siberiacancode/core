@@ -47,6 +47,7 @@ export const Workspace = (props: UseWorkspaceParams) => {
   const { active, removed, selected } = state;
   return (
     <div className='workspace'>
+      {p.fontCss && <style data-design-fonts=''>{p.fontCss}</style>}
       {state.menu && selected && (
         <LayerMenu
           nodes={
@@ -324,6 +325,7 @@ export const Workspace = (props: UseWorkspaceParams) => {
                 {state.tab === 'Code' && (
                   <CodePanel
                     copy={functions.copy}
+                    fontCss={p.fontCss}
                     node={state.selection.length === 1 ? selected : undefined}
                     path={p.documentPath ?? `designs/${p.key}/document.json`}
                   />

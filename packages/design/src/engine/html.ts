@@ -163,6 +163,7 @@ function rules(n: SceneNode, parent: SceneNode | undefined, adaptive: boolean) {
             ? 'right'
             : 'left'
     });
+    if (t?.italic ?? /italic/i.test(t?.fontStyle ?? '')) r['font-style'] = 'italic';
     if (t?.textDecoration === 'STRIKETHROUGH') r['text-decoration'] = 'line-through';
     if (t?.textDecoration === 'UNDERLINE') r['text-decoration'] = 'underline';
     if (t?.textCase === 'UPPER') r['text-transform'] = 'uppercase';

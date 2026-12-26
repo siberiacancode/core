@@ -23,7 +23,8 @@ export function renderText(layer: Layer, encode: (text: string) => string, react
     if (family) css.fontFamily = `'${family}',Geist,sans-serif`;
     if (Number.isFinite(run.fontSize)) css.fontSize = `${run.fontSize}px`;
     if (Number.isFinite(run.fontWeight)) css.fontWeight = String(run.fontWeight);
-    if (run.fontStyle) css.fontStyle = /italic/i.test(run.fontStyle) ? 'italic' : 'normal';
+    if (run.fontStyle || run.italic !== undefined)
+      css.fontStyle = (run.italic ?? /italic/i.test(run.fontStyle ?? '')) ? 'italic' : 'normal';
     if (Number.isFinite(run.lineHeightPx)) css.lineHeight = `${run.lineHeightPx}px`;
     else if (Number.isFinite(run.lineHeightPercentFontSize))
       css.lineHeight = `${run.lineHeightPercentFontSize}%`;

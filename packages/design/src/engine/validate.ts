@@ -107,6 +107,7 @@ const node = z.object({
       z.string(),
       z.object({
         fontFamily: z.string().optional(),
+        italic: z.boolean().optional(),
         fontStyle: z.string().optional(),
         fills: paints.optional()
       })
@@ -142,6 +143,8 @@ const node = z.object({
   style: z
     .object({
       fontFamily: z.string().optional(),
+      italic: z.boolean().optional(),
+      fontStyle: z.string().optional(),
       fontSize: pos.optional(),
       fontWeight: z.number().optional(),
       lineHeightPx: z.number().optional(),

@@ -39,7 +39,29 @@ Only `document.json` is required. The viewer and CLI automatically read the othe
 | `images.json`    | Image fills indexed by `imageRef`                              |
 | `comments.json`  | Comments saved by the local viewer                             |
 
-Install the fonts used by the design on your computer for accurate text metrics.
+### Fonts
+
+Place unpacked `ttf`, `otf`, `woff` or `woff2` files in `fonts/` next to `document.json`. The viewer scans subfolders. No system installation is required.
+
+```text
+design/
+  document.json
+  fonts/
+    Nunito.ttf
+    JetBrainsMono.ttf
+    OverpassMono.ttf
+    PixelifySans.ttf
+```
+
+To share one font directory across projects, override the default folder with a relative or absolute path.
+
+```bash
+npx core-design ui design --fonts "./shared fonts" --open
+```
+
+File names are up to you. The viewer matches Figma's `fontFamily` to the family names inside each font. For example, `JetBrainsMono.ttf` can match `JetBrains Mono`. Renaming a file does not change its family. Use a variable font covering the weights you need or include separate files for each weight and style. For split web fonts, include the subsets for all scripts in the design.
+
+The canvas, code preview and raster exports use the project fonts. Standalone viewer builds embed matching fonts. Generated source files reference font families, so load the fonts separately in your app.
 
 ### Image fills
 
@@ -73,6 +95,7 @@ Open a project directory, a directory containing multiple projects or a JSON fil
 npx core-design ui design --open
 ```
 
+- `--fonts` selects a font directory instead of the project’s `fonts/` folder.
 - `--open` opens the viewer in your browser.
 - `--port, -p` sets the local server port.
 
@@ -118,8 +141,8 @@ The `validate`, `list` and `export` commands accept `--page`, `--variables` and 
 Use the same project files to generate a React component in Node.js.
 
 ```typescript
-import { readFile } from 'node:fs/promises';
 import { createDesignProject, generateCode, validateDesign } from '@siberiacancode/design';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const document = JSON.parse(await readFile('design/document.json', 'utf8'));
 const result = validateDesign(document);
@@ -134,7 +157,7 @@ if (!layer) throw new Error('Layer not found');
 
 const { files } = await generateCode(layer, { framework: 'react', styles: 'modules' });
 
-console.log(files['Design.tsx']);
+await writeFile('Design.tsx', files['Design.tsx'], { flag: 'wx' });
 ```
 
 Pass parsed variables and image fills as `validateDesign(document, variables, images)`. Use `undefined` for missing variables.

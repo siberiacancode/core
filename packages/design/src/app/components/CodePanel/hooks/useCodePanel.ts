@@ -8,6 +8,7 @@ import { generateCode } from '@/codegen/index';
 import { formats } from '@/formats';
 
 export interface UseCodePanelParams {
+  fontCss?: string;
   node?: SceneNode;
   path: string;
   copy: (s: string) => void;

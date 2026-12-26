@@ -20,6 +20,6 @@ export async function generateCode(
     /src="\.\/(assets\/image-\d+\.(?:jpg|png))"/g,
     (_, path) => `src="${assets[path]}"`
   );
-  const preview = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><style>body{margin:0}${sheet}</style><body>${embedded}</body>`;
+  const preview = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><style>body{margin:0}${sheet}</style><body>${embedded}</body>`;
   return { code, files, preview, assets };
 }

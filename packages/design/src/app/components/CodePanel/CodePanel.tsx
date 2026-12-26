@@ -209,8 +209,12 @@ export const CodePanel = (props: UseCodePanelParams) => {
           <Source file={name} source={files[name]} />
           {state.preview && (
             <Preview
+              html={
+                props.fontCss
+                  ? state.result.preview.replace('<style>', `<style>${props.fontCss}`)
+                  : state.result.preview
+              }
               close={() => functions.setPreview(false)}
-              html={state.result.preview}
               node={node}
             />
           )}

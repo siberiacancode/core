@@ -9,6 +9,7 @@ import type { Project } from '../comments.ts';
 
 import { commentsSchema } from '../comments.ts';
 import { validateDesign } from '../engine/validate.ts';
+import { fontFile, projectFonts } from './fonts.ts';
 
 const empty = { version: 1, comments: [] };
 async function optional(path: string, fallback: unknown) {
@@ -21,7 +22,7 @@ async function optional(path: string, fallback: unknown) {
 }
 const revision = (value: unknown) =>
   createHash('sha256').update(JSON.stringify(value)).digest('hex');
-export async function scan(directory: string, filename?: string) {
+export async function scan(directory: string, filename?: string, fonts?: string) {
   const projects: Project[] = [];
   async function walk(dir: string, key: string) {
     const entries = await readdir(dir, { withFileTypes: true });
@@ -47,10 +48,17 @@ export async function scan(directory: string, filename?: string) {
           projects.push({ key, error: 'Invalid Figma JSON', issues: result.issues } as Project);
         } else {
           const { file, issues } = result;
+          const folder =
+            fonts ??
+            (entries.some((entry) => entry.isDirectory() && entry.name === 'fonts')
+              ? join(dir, 'fonts')
+              : undefined);
+          const fontCss = folder ? await projectFonts(folder, file.document) : undefined;
           const comments = await optional(join(dir, 'comments.json'), empty);
           projects.push({
             key,
             file,
+            fontCss,
             documentPath: relative(process.cwd(), join(dir, filename ?? 'document.json')),
             issues,
             meta: vars.meta ?? vars,
@@ -70,8 +78,9 @@ export async function scan(directory: string, filename?: string) {
   await walk(directory, '.');
   return projects.sort((a, b) => a.key.localeCompare(b.key));
 }
-export function design(directory = 'designs', filename?: string): Plugin {
+export function design(directory = 'designs', filename?: string, fonts?: string): Plugin {
   const root = resolve(directory);
+  const fontRoot = fonts ? resolve(fonts) : undefined;
   let busy = false;
   let embedProjects = false;
   return {
@@ -84,15 +93,18 @@ export function design(directory = 'designs', filename?: string): Plugin {
     },
     async load(id) {
       if (id === '\0virtual:designs')
-        return `export default ${JSON.stringify(embedProjects ? await scan(root, filename) : [])}`;
+        return `export default ${JSON.stringify(embedProjects ? await scan(root, filename, fontRoot) : [])}`;
     },
     configureServer(server) {
       server.watcher.add(root);
+      if (fontRoot) server.watcher.add(fontRoot);
       server.watcher.on('all', (_, file) => {
         if (
-          file.startsWith(root) &&
-          (/(?:document|variables|images|comments)\.json$/.test(file) ||
-            (filename && file === join(root, filename)))
+          (fontFile.test(file) &&
+            (file.startsWith(root) || (fontRoot && file.startsWith(fontRoot)))) ||
+          (file.startsWith(root) &&
+            (/(?:document|variables|images|comments)\.json$/.test(file) ||
+              (filename && file === join(root, filename))))
         )
           server.ws.send({ type: 'custom', event: 'design-change' });
       });
@@ -104,7 +116,7 @@ export function design(directory = 'designs', filename?: string): Plugin {
           res.end(JSON.stringify(data));
         }
         try {
-          if (req.method === 'GET') return send(200, await scan(root, filename));
+          if (req.method === 'GET') return send(200, await scan(root, filename, fontRoot));
           if (
             req.method !== 'POST' ||
             req.headers['content-type'] !== 'application/json' ||
@@ -122,7 +134,9 @@ export function design(directory = 'designs', filename?: string): Plugin {
           if (busy) return send(409, 'Save in progress');
           busy = true;
           try {
-            const project = (await scan(root, filename)).find((p) => p.key === key && !p.error);
+            const project = (await scan(root, filename, fontRoot)).find(
+              (p) => p.key === key && !p.error
+            );
             if (!project || base !== project.revision)
               return send(409, 'Comments changed on disk. Reload and retry.');
             const dest = join(root, project.key, 'comments.json');

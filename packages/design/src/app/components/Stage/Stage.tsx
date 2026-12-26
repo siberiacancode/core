@@ -76,8 +76,8 @@ export const Stage = (props: UseStageParams) => {
           <div>
             <b>Missing fonts</b>
             <span>
-              {state.warning.missing.join(', ')} · Using {state.warning.fallback} until you install
-              the missing fonts on your computer and reload.
+              {state.warning.missing.join(', ')} · Using {state.warning.fallback} until you add the
+              missing fonts to the project’s fonts/ folder or use --fonts.
             </span>
           </div>
           <IconButton title='Dismiss warning' onClick={() => functions.setFontWarning(null)}>

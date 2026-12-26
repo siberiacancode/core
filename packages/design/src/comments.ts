@@ -32,6 +32,7 @@ export interface Project {
   documentPath?: string;
   error?: string;
   file: FileData;
+  fontCss?: string;
   issues?: import('./engine/validate.ts').Issue[];
   key: string;
   meta: Variables;

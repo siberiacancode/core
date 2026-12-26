@@ -5,7 +5,7 @@ import { bounds } from './scene.ts';
 
 export { prepareFonts } from './fonts.ts';
 
-// Host typography never leaks into the frame. Only reuse the bundled fallback.
+// Share only the bundled fallback and the active project fonts with the isolated canvas.
 function fonts() {
   const fonts: string[] = [];
   for (const sheet of document.styleSheets) {
@@ -22,6 +22,8 @@ function fonts() {
       /* External stylesheets are not readable. */
     }
   }
+  const project = document.querySelector('style[data-design-fonts]')?.textContent;
+  if (project) fonts.push(project);
   return fonts.join('\n');
 }
 function createRoot(

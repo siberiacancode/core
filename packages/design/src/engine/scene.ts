@@ -110,6 +110,8 @@ export interface Layer {
     textCase?: string;
     textAlignVertical?: string;
     fontSize?: number;
+    italic?: boolean;
+    fontStyle?: string;
     fontWeight?: number;
     fontFamily?: string;
     letterSpacing?: number;
@@ -118,7 +120,7 @@ export interface Layer {
   };
   styleOverrideTable?: Record<
     string,
-    Layer['style'] & { fills?: Paint[]; fontStyle?: string; lineHeightPercentFontSize?: number }
+    Layer['style'] & { fills?: Paint[]; lineHeightPercentFontSize?: number }
   >;
   type: FigmaNode['type'];
   visible?: boolean;
