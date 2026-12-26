@@ -1,0 +1,15 @@
+import type { ProjectOptions } from './project.ts';
+
+import { loadProject, print, projectOptions } from './project.ts';
+
+export const validate = {
+  command: 'validate <input>',
+  describe: 'Validate a design document and its variables',
+  builder: projectOptions,
+  handler: async (options: ProjectOptions) => {
+    const result = await loadProject(options);
+    if (!result) return;
+    const { valid, issues, pages } = result;
+    print({ valid, issues, pages: pages.map(({ id, name }) => ({ id, name })) });
+  }
+};

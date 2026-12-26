@@ -1,0 +1,65 @@
+import { useEffect, useState } from 'react';
+import snapshot from 'virtual:designs';
+
+import type { Project, Thread } from '@/index';
+
+const dev = import.meta.env.DEV;
+const keyFor = (p: Project) => `core.design/${p.key}/${p.file.name}`;
+function initial() {
+  return snapshot.map((p) => {
+    try {
+      const saved = localStorage.getItem(keyFor(p));
+      return saved ? { ...p, threads: JSON.parse(saved) } : p;
+    } catch {
+      return p;
+    }
+  });
+}
+
+export const useApp = () => {
+  const [projects, setProjects] = useState<Project[]>(initial);
+  const [key, setKey] = useState('');
+  const [error, setError] = useState('');
+  const [dark, setDark] = useState(false);
+  const current = projects.find((p) => p.key === key) ?? projects[0];
+  useEffect(() => {
+    if (!dev) return;
+    let seq = 0;
+    async function reload() {
+      const ticket = ++seq;
+      try {
+        const res = await fetch('/__design');
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+        if (ticket === seq) setProjects(data);
+      } catch (e) {
+        setError(String(e));
+      }
+    }
+    reload();
+    import.meta.hot?.on('design-change', reload);
+    return () => {
+      import.meta.hot?.off('design-change', reload);
+    };
+  }, []);
+  async function save(threads: Thread[]) {
+    const p = { ...current, threads };
+    if (dev) {
+      const res = await fetch('/__design', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: p.key, revision: p.revision, comments: threads })
+      });
+      if (!res.ok) throw new Error(await res.text());
+      p.revision = (await res.json()).revision;
+    } else localStorage.setItem(keyFor(p), JSON.stringify(threads));
+    setProjects((all) => all.map((item) => (item.key === p.key ? p : item)));
+  }
+  const [left, setLeft] = useState(false);
+  const [right, setRight] = useState(window.innerWidth > 900);
+
+  return {
+    state: { projects, error, dark, current, left, right },
+    functions: { setKey, setDark, save, setLeft, setRight }
+  };
+};
