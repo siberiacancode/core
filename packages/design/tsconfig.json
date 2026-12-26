@@ -19,5 +19,5 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true
   },
-  "include": ["bin", "src", "vite.config.ts"]
+  "include": ["bin", "src", "tsdown.config.ts", "vite.config.ts"]
 }

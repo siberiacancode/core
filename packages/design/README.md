@@ -21,7 +21,7 @@ pnpm run ui designs --open
 
 Select a layer and open **Code**. Choose a framework and a styling option, then preview the result or download the source files.
 
-The local server saves comments in the project directory. The standalone viewer built with `pnpm run build` includes all local projects and comments in `dist/index.html`. New comments in that viewer stay in browser storage.
+The local server saves comments in the project directory. The standalone viewer built with `pnpm run build:standalone` includes all local projects and comments in `dist/index.html`. New comments in that viewer stay in browser storage.
 
 ## CLI
 

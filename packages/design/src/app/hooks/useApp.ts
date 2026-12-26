@@ -3,7 +3,7 @@ import snapshot from 'virtual:designs';
 
 import type { Project, Thread } from '@/index';
 
-const dev = import.meta.env.DEV;
+const localServer = import.meta.env.DEV || import.meta.env.MODE === 'package';
 const keyFor = (p: Project) => `core.design/${p.key}/${p.file.name}`;
 function initial() {
   return snapshot.map((p) => {
@@ -23,7 +23,7 @@ export const useApp = () => {
   const [dark, setDark] = useState(false);
   const current = projects.find((p) => p.key === key) ?? projects[0];
   useEffect(() => {
-    if (!dev) return;
+    if (!localServer) return;
     let seq = 0;
     async function reload() {
       const ticket = ++seq;
@@ -37,14 +37,24 @@ export const useApp = () => {
       }
     }
     reload();
-    import.meta.hot?.on('design-change', reload);
+    let hot = import.meta.hot;
+    let disposed = false;
+    if (import.meta.env.MODE === 'package') {
+      const clientPath = '/@vite/client';
+      import(/* @vite-ignore */ clientPath).then(({ createHotContext }) => {
+        if (disposed) return;
+        hot = createHotContext('/design');
+        hot?.on('design-change', reload);
+      });
+    } else hot?.on('design-change', reload);
     return () => {
-      import.meta.hot?.off('design-change', reload);
+      disposed = true;
+      hot?.off('design-change', reload);
     };
   }, []);
   async function save(threads: Thread[]) {
     const p = { ...current, threads };
-    if (dev) {
+    if (localServer) {
       const res = await fetch('/__design', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

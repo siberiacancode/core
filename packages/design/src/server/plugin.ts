@@ -70,18 +70,18 @@ export async function scan(directory: string, filename?: string) {
 export function design(directory = 'designs', filename?: string): Plugin {
   const root = resolve(directory);
   let busy = false;
-  let dev = false;
+  let embedProjects = false;
   return {
     name: 'local-design',
     configResolved(config) {
-      dev = config.command === 'serve';
+      embedProjects = config.command === 'build' && config.mode !== 'package';
     },
     resolveId(id) {
       if (id === 'virtual:designs') return `\0${id}`;
     },
     async load(id) {
       if (id === '\0virtual:designs')
-        return `export default ${JSON.stringify(dev ? [] : await scan(root, filename))}`;
+        return `export default ${JSON.stringify(embedProjects ? await scan(root, filename) : [])}`;
     },
     configureServer(server) {
       server.watcher.add(root);

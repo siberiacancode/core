@@ -11,11 +11,12 @@ const packageRoot = fileURLToPath(new URL('../../', import.meta.url));
 
 export const viewerConfig = (
   directory = `${packageRoot}designs`,
-  filename?: string
+  filename?: string,
+  packaged = false
 ): UserConfig => ({
   root: packageRoot,
-  plugins: [design(directory, filename), react(), tailwind(), viteSingleFile()],
+  plugins: [design(directory, filename), react(), tailwind(), !packaged && viteSingleFile()],
   resolve: { alias: { '@': `${packageRoot}src` } },
   server: { host: '127.0.0.1', cors: false },
-  build: { target: 'es2022' }
+  build: { target: 'es2022', outDir: packaged ? 'dist/viewer' : 'dist', emptyOutDir: packaged }
 });
