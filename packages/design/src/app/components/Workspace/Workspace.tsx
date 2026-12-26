@@ -25,6 +25,7 @@ import { LayerMenu } from '@/app/components/LayerMenu';
 import { LayerTree } from '@/app/components/LayerTree';
 import { Stage } from '@/app/components/Stage';
 import { last } from '@/app/components/Workspace/last';
+import { features } from '@/app/features';
 import { IconButton } from '@/components/ui/icon-button';
 import { hex, resolveVariable } from '@/index';
 
@@ -232,13 +233,13 @@ export const Workspace = (props: UseWorkspaceParams) => {
           comment: functions.comment,
           open: functions.open,
           pageId: state.pageId,
-          mark: state.mark,
+          mark: features.comments && state.mark,
           dark,
           switchTheme,
           controls: state.controls
         }}
         editor={
-          state.draft || active ? (
+          features.comments && (state.draft || active) ? (
             <section aria-label='Comment' className='compose' role='dialog'>
               <h3>
                 <span>{state.draft ? 'New comment' : 'Comment'}</span>
@@ -312,14 +313,16 @@ export const Workspace = (props: UseWorkspaceParams) => {
               onValueChange={(v) => functions.setTab(String(v))}
             >
               <Tabs.List className='tabs'>
-                {['Design', 'Variables', 'Comments', 'Code'].map((label) => (
-                  <Tabs.Tab key={label} value={label}>
-                    {label}
-                    {label === 'Comments' && p.threads.some((t) => t.status !== 'resolved') && (
-                      <sup />
-                    )}
-                  </Tabs.Tab>
-                ))}
+                {['Design', 'Variables', 'Comments', 'Code']
+                  .filter((label) => features.comments || label !== 'Comments')
+                  .map((label) => (
+                    <Tabs.Tab key={label} value={label}>
+                      {label}
+                      {label === 'Comments' && p.threads.some((t) => t.status !== 'resolved') && (
+                        <sup />
+                      )}
+                    </Tabs.Tab>
+                  ))}
               </Tabs.List>
               <Tabs.Panel value='Code'>
                 {state.tab === 'Code' && (
@@ -358,10 +361,15 @@ export const Workspace = (props: UseWorkspaceParams) => {
                     <h3>Canvas</h3>
                     <p>{state.pages.find((pg) => pg.id === state.pageId)?.name}</p>
                     <p>{state.scene.roots.length} top-level layers</p>
-                    <Button className='outline' onClick={() => functions.comment(state.nodeTarget)}>
-                      <MessageSquare />
-                      Comment on page
-                    </Button>
+                    {features.comments && (
+                      <Button
+                        className='outline'
+                        onClick={() => functions.comment(state.nodeTarget)}
+                      >
+                        <MessageSquare />
+                        Comment on page
+                      </Button>
+                    )}
                   </section>
                 )}
                 {!!state.selection.length && (
@@ -430,83 +438,85 @@ export const Workspace = (props: UseWorkspaceParams) => {
                   />
                 )}
               </Tabs.Panel>
-              <Tabs.Panel value='Comments'>
-                <section>
-                  <h3>
-                    Comments{' '}
-                    <IconButton title='Export comments.json' onClick={functions.download}>
-                      <Download />
-                    </IconButton>
-                  </h3>
-                  <div className='choices'>
-                    {(['DOCUMENT', 'PAGE', 'NODE'] as const).map((type) => (
-                      <Button
-                        key={type}
-                        disabled={type === 'NODE' && !selected}
-                        onClick={() =>
-                          functions.comment(
-                            type === 'DOCUMENT'
-                              ? { type }
-                              : type === 'PAGE'
-                                ? { type, pageId: state.pageId }
-                                : state.nodeTarget
-                          )
-                        }
-                      >
-                        <Plus />
-                        {type === 'DOCUMENT' ? 'File' : type === 'PAGE' ? 'Page' : 'Layer'}
-                      </Button>
-                    ))}
-                  </div>
-                  <Button className='pin-toggle' onClick={() => functions.setMark(!state.mark)}>
-                    {state.mark ? 'Hide pins' : 'Show pins'}
-                  </Button>
-                </section>
-                {!state.threads.length && (
-                  <EmptyState
-                    hint='Press C and click anywhere on the canvas to start a thread.'
-                    icon={<MessageSquare />}
-                    title='No comments yet'
-                  />
-                )}
-                {state.threads.map((t) => {
-                  const a = t.target;
-                  const pg =
-                    a.type === 'DOCUMENT'
-                      ? undefined
-                      : state.pages.find((pg) => pg.id === a.pageId);
-                  return (
-                    <section
-                      key={t.id}
-                      className={`thread ${state.thread === t.id ? 'chosen' : ''}`}
-                    >
-                      <Button className='threadBody' onClick={() => functions.open(t)}>
-                        <CommentByline item={t} />
-                        <p>{t.message}</p>
-                        <small>
-                          {a.type === 'DOCUMENT' ? 'File' : (pg?.name ?? 'Missing page')}
-                          {a.type === 'NODE' && pg?.id === state.pageId
-                            ? ` / ${state.scene.byId.get(a.nodeId)?.source.name ?? 'Missing layer'}`
-                            : ''}
-                        </small>
-                        {!!t.replies.length && (
-                          <div className='last'>
-                            <CommentByline item={last(t)} />
-                            <p>{last(t).message}</p>
-                            <small>
-                              {t.replies.length === 1 ? '1 reply' : `${t.replies.length} replies`}
-                            </small>
-                          </div>
-                        )}
-                        {t.status !== 'open' && <small> · {t.status}</small>}
-                      </Button>
-                      <IconButton title='Approve and remove' onClick={() => functions.approve(t)}>
-                        <CircleCheck />
+              {features.comments && (
+                <Tabs.Panel value='Comments'>
+                  <section>
+                    <h3>
+                      Comments{' '}
+                      <IconButton title='Export comments.json' onClick={functions.download}>
+                        <Download />
                       </IconButton>
-                    </section>
-                  );
-                })}
-              </Tabs.Panel>
+                    </h3>
+                    <div className='choices'>
+                      {(['DOCUMENT', 'PAGE', 'NODE'] as const).map((type) => (
+                        <Button
+                          key={type}
+                          disabled={type === 'NODE' && !selected}
+                          onClick={() =>
+                            functions.comment(
+                              type === 'DOCUMENT'
+                                ? { type }
+                                : type === 'PAGE'
+                                  ? { type, pageId: state.pageId }
+                                  : state.nodeTarget
+                            )
+                          }
+                        >
+                          <Plus />
+                          {type === 'DOCUMENT' ? 'File' : type === 'PAGE' ? 'Page' : 'Layer'}
+                        </Button>
+                      ))}
+                    </div>
+                    <Button className='pin-toggle' onClick={() => functions.setMark(!state.mark)}>
+                      {state.mark ? 'Hide pins' : 'Show pins'}
+                    </Button>
+                  </section>
+                  {!state.threads.length && (
+                    <EmptyState
+                      hint='Press C and click anywhere on the canvas to start a thread.'
+                      icon={<MessageSquare />}
+                      title='No comments yet'
+                    />
+                  )}
+                  {state.threads.map((t) => {
+                    const a = t.target;
+                    const pg =
+                      a.type === 'DOCUMENT'
+                        ? undefined
+                        : state.pages.find((pg) => pg.id === a.pageId);
+                    return (
+                      <section
+                        key={t.id}
+                        className={`thread ${state.thread === t.id ? 'chosen' : ''}`}
+                      >
+                        <Button className='threadBody' onClick={() => functions.open(t)}>
+                          <CommentByline item={t} />
+                          <p>{t.message}</p>
+                          <small>
+                            {a.type === 'DOCUMENT' ? 'File' : (pg?.name ?? 'Missing page')}
+                            {a.type === 'NODE' && pg?.id === state.pageId
+                              ? ` / ${state.scene.byId.get(a.nodeId)?.source.name ?? 'Missing layer'}`
+                              : ''}
+                          </small>
+                          {!!t.replies.length && (
+                            <div className='last'>
+                              <CommentByline item={last(t)} />
+                              <p>{last(t).message}</p>
+                              <small>
+                                {t.replies.length === 1 ? '1 reply' : `${t.replies.length} replies`}
+                              </small>
+                            </div>
+                          )}
+                          {t.status !== 'open' && <small> · {t.status}</small>}
+                        </Button>
+                        <IconButton title='Approve and remove' onClick={() => functions.approve(t)}>
+                          <CircleCheck />
+                        </IconButton>
+                      </section>
+                    );
+                  })}
+                </Tabs.Panel>
+              )}
             </Tabs.Root>
           </div>
         )}

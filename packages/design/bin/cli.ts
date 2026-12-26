@@ -3,6 +3,7 @@ import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
 import packageJson from '../package.json' with { type: 'json' };
+import { build } from './build.ts';
 import { exportDesign } from './export.ts';
 import { images } from './images.ts';
 import { list } from './list.ts';
@@ -14,6 +15,7 @@ export const cli = async () =>
     .scriptName('core-design')
     .usage('Usage: $0 <command> [options]')
     .command(ui)
+    .command(build)
     .command(validate)
     .command(list)
     .command(images)

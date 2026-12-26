@@ -4,6 +4,7 @@ import { Copy, Frame, MessageSquare, Scan } from 'lucide-react';
 import type { Project, SceneNode } from '@/index';
 
 import { renderLayerIcon } from '@/app/components/LayerIcon';
+import { features } from '@/app/features';
 import { IconButton } from '@/components/ui/icon-button';
 import { gradient } from '@/engine/paints';
 
@@ -32,9 +33,11 @@ export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
         <h3 className='name'>
           {renderLayerIcon(n)}
           <span>{s.name}</span>
-          <IconButton title='Comment on layer' onClick={comment}>
-            <MessageSquare />
-          </IconButton>
+          {features.comments && (
+            <IconButton title='Comment on layer' onClick={comment}>
+              <MessageSquare />
+            </IconButton>
+          )}
         </h3>
         <small>
           {s.type} · {n.id}

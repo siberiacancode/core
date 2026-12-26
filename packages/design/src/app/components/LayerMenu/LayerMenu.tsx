@@ -19,6 +19,7 @@ import { useState } from 'react';
 import type { Point, SceneNode } from '@/index';
 
 import { downloadSelection } from '@/app/components/ExportPanel';
+import { features } from '@/app/features';
 import { generateSource } from '@/codegen/index';
 import { gradient } from '@/engine/paints';
 import { rasterSelection } from '@/index';
@@ -250,10 +251,12 @@ export const LayerMenu = ({
                     Select parent
                   </Menu.Item>
                 )}
-                <Menu.Item onClick={comment}>
-                  <MessageSquare />
-                  Add comment
-                </Menu.Item>
+                {features.comments && (
+                  <Menu.Item onClick={comment}>
+                    <MessageSquare />
+                    Add comment
+                  </Menu.Item>
+                )}
               </>
             )}
           </Menu.Popup>

@@ -5,6 +5,7 @@ import type { Modes, Project, Target, Thread } from '@/index';
 
 import { copyData } from '@/app/components/LayerMenu';
 import { last } from '@/app/components/Workspace/last';
+import { features } from '@/app/features';
 import { createDesignProject } from '@/index';
 
 export interface UseWorkspaceParams {
@@ -235,6 +236,7 @@ export const useWorkspace = ({
     if (pan) setFocus({ id });
   }
   function comment(t: Target) {
+    if (!features.comments) return;
     if (keepDraft()) return;
     if (innerWidth <= 900 && right) switchInspector();
     if (innerWidth <= 900) closeLeft();

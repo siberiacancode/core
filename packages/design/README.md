@@ -28,6 +28,24 @@ npx core-design export design --node 1:6 --framework react --css modules --out .
 
 Open `output/Design.tsx` and `output/Design.module.css` to inspect the generated React component and its styles. Choose a new output directory for each export.
 
+### Static site
+
+```bash
+npx core-design build design
+```
+
+Deploy the contents of `dist/` to any static host at the site root or a subpath such as `/design/`. The viewer loads projects on demand over HTTP. Rebuild and redeploy to publish changes.
+
+The build includes design data, image fills and matching fonts. Anyone with access to the site can download them. Comments and live reload are disabled. The build skips `comments.json`.
+
+To use shared fonts or change the output directory, run the following command.
+
+```bash
+npx core-design build design --fonts "./shared fonts" --out ./public/design
+```
+
+Choose an empty directory or reuse a previous Core Design build directory.
+
 ## Project files
 
 Only `document.json` is required. The viewer and CLI automatically read the other files from the same directory.
@@ -164,4 +182,4 @@ Pass parsed variables and image fills as `validateDesign(document, variables, im
 
 ## Standalone viewer
 
-From `packages/design` in the core repository, run `pnpm run build:standalone` to bundle the projects and comments in `designs/` into `dist/index.html`. New comments in the standalone viewer stay in browser storage.
+From `packages/design` in the core repository, run `pnpm run build:standalone` to bundle the projects in `designs/` into a single `dist/index.html` without comments.

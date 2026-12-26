@@ -4,25 +4,56 @@ import snapshot from 'virtual:designs';
 
 import type { Project, Thread } from '@/index';
 
-const localServer = import.meta.env.DEV || import.meta.env.MODE === 'package';
-const keyFor = (p: Project) => `core.design/${p.key}/${p.file.name}`;
-function initial() {
-  return snapshot.map((p) => {
-    try {
-      const saved = localStorage.getItem(keyFor(p));
-      return saved ? { ...p, threads: JSON.parse(saved) } : p;
-    } catch {
-      return p;
-    }
-  });
+import { features, localServer } from '@/app/features';
+
+interface ProjectEntry {
+  key: string;
+  name: string;
+  path: string;
 }
 
+const readJson = async <T>(path: string, signal: AbortSignal): Promise<T> => {
+  const response = await fetch(path, { signal });
+  if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
+  return response.json();
+};
+
 export const useApp = () => {
-  const [projects, setProjects] = useState<Project[]>(initial);
+  const [projects, setProjects] = useState<Project[]>(snapshot);
+  const [manifest, setManifest] = useState<ProjectEntry[]>([]);
   const [key, setKey] = useState(() => new URLSearchParams(location.search).get('project') ?? '');
   const [error, setError] = useState('');
   const { value: dark = false, set: setDark } = useLocalStorage<boolean>('core.design.dark', false);
-  const current = projects.find((p) => p.key === key) ?? projects[0];
+  const entry = manifest.find((p) => p.key === key) ?? manifest[0];
+  const current = entry
+    ? projects.find((p) => p.key === entry.key)
+    : (projects.find((p) => p.key === key) ?? projects[0]);
+  const options = manifest.length
+    ? manifest
+    : projects.map((p) => ({ key: p.key, name: p.file?.name ?? p.key }));
+  useEffect(() => {
+    if (import.meta.env.MODE !== 'static') return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function load() {
+      try {
+        if (entry) {
+          const project = await readJson<Project>(entry.path, signal);
+          if (!signal.aborted) {
+            setError('');
+            setProjects([project]);
+          }
+        } else {
+          const list = await readJson<ProjectEntry[]>('./projects/core-design.json', signal);
+          if (!signal.aborted) setManifest(list);
+        }
+      } catch (e) {
+        if (!signal.aborted) setError(String(e));
+      }
+    }
+    load();
+    return () => controller.abort();
+  }, [entry]);
   useEffect(() => {
     if (!localServer) return;
     let seq = 0;
@@ -38,6 +69,7 @@ export const useApp = () => {
       }
     }
     reload();
+    if (!features.liveReload) return;
     let hot = import.meta.hot;
     let disposed = false;
     if (import.meta.env.MODE === 'package') {
@@ -54,16 +86,16 @@ export const useApp = () => {
     };
   }, []);
   async function save(threads: Thread[]) {
+    if (!features.comments || !current || !localServer) return;
     const p = { ...current, threads };
-    if (localServer) {
-      const res = await fetch('/__design', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: p.key, revision: p.revision, comments: threads })
-      });
-      if (!res.ok) throw new Error(await res.text());
-      p.revision = (await res.json()).revision;
-    } else localStorage.setItem(keyFor(p), JSON.stringify(threads));
+    const res = await fetch('/__design', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: p.key, revision: p.revision, comments: threads })
+    });
+    if (!res.ok) throw new Error(await res.text());
+    p.revision = (await res.json()).revision;
+
     setProjects((all) => all.map((item) => (item.key === p.key ? p : item)));
   }
   const desktop = window.innerWidth > 900;
@@ -78,7 +110,16 @@ export const useApp = () => {
   );
 
   return {
-    state: { projects, error, dark, current, left, right },
+    state: {
+      options,
+      selectedKey: entry?.key ?? current?.key,
+      loading: import.meta.env.MODE === 'static' && !current && !error,
+      error,
+      dark,
+      current,
+      left,
+      right
+    },
     functions: { setKey, setDark, save, setLeft, setRight }
   };
 };

@@ -11,6 +11,7 @@ import type {
 
 import { measureHugText } from './fonts.ts';
 import { imageBytes } from './images.ts';
+import { layoutInstance, move } from './layout.ts';
 
 export type { GetFileResponse, GetLocalVariablesResponse };
 export interface Point {
@@ -85,10 +86,17 @@ export interface Layer {
     actions?: { navigation?: string; destinationId?: string | null }[];
   }[];
   itemSpacing?: number;
+  layoutAlign?: 'CENTER' | 'INHERIT' | 'MAX' | 'MIN' | 'STRETCH';
+  layoutGrow?: 0 | 1;
   layoutMode?: string;
   layoutPositioning?: string;
   layoutSizingHorizontal?: string;
   layoutSizingVertical?: string;
+  layoutWrap?: 'NO_WRAP' | 'WRAP';
+  maxHeight?: number;
+  maxWidth?: number;
+  minHeight?: number;
+  minWidth?: number;
   name: string;
   opacity?: number;
   paddingBottom?: number;
@@ -369,7 +377,14 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
       if (!b && n.children.length) Object.assign(box, bounds(n.children));
       if (s.type === 'VECTOR' && !s.fillGeometry && !s.strokeGeometry)
         warnings.add('Export vector paths with geometry=paths');
+      // Explicit REST children already have final bounds. Inherited children use master geometry.
+      const original = master?.absoluteBoundingBox;
+      const resized =
+        master &&
+        !raw.children?.length &&
+        (box.width !== original?.width || box.height !== original?.height);
       if (!b && ['HORIZONTAL', 'VERTICAL'].includes(s.layoutMode ?? '')) layout(n);
+      else if (resized) layoutInstance(n);
       return n;
     }
     const roots = (page.children ?? []).map((n) =>
@@ -386,11 +401,6 @@ export const buildScene = (
   selection: Modes = {}
 ) => createDesignProject(file, meta).pageScene(pageId, selection);
 export type Scene = ReturnType<typeof buildScene>;
-function translate(n: SceneNode, dx: number, dy: number) {
-  n.box.x += dx;
-  n.box.y += dy;
-  n.children.forEach((c) => translate(c, dx, dy));
-}
 // REST exports already contain computed bounds. Only lay out unsized local stacks.
 function layout(n: SceneNode) {
   const s = n.source;
@@ -404,7 +414,7 @@ function layout(n: SceneNode) {
   let cursor = 0;
   let cross = 0;
   for (const item of items) {
-    translate(
+    move(
       item,
       n.box.x + left + (h ? cursor : 0) - item.box.x,
       n.box.y + top + (h ? 0 : cursor) - item.box.y

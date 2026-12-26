@@ -70,6 +70,7 @@
     "dist/bin",
     "dist/cjs",
     "dist/esm",
+    "dist/static",
     "dist/viewer"
   ],
   "engines": {
@@ -78,7 +79,7 @@
   "scripts": {
     "prepublishOnly": "pnpm type && pnpm build",
     "dev": "vite",
-    "build": "tsdown && vite build --mode package",
+    "build": "tsdown && vite build --mode package && vite build --mode static",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "cli": "node --experimental-strip-types bin/bin.ts",
     "type": "tsc --noEmit",

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { after, test } from 'node:test';
 import ts from 'typescript';
 
@@ -118,4 +118,43 @@ test('CLI reports package version, command help and unknown options', () => {
   const error = cli('list', project, '--unknown');
   assert.equal(error.status, 1);
   assert.match(error.issues[0].message, /unknown/i);
+});
+
+test('build publishes nested projects without reading private comments', (t) => {
+  const root = mkdtempSync('./.test-design-');
+  t.after(() => rmSync(root, { recursive: true }));
+  const input = `${root}/design`;
+  const out = `${root}/site`;
+  mkdirSync(`${input}/mobile`, { recursive: true });
+  for (const dir of [input, `${input}/mobile`]) {
+    writeFileSync(`${dir}/document.json`, JSON.stringify(file));
+  }
+  writeFileSync(
+    `${input}/comments.json`,
+    JSON.stringify(comments).replaceAll('Test', 'private-note')
+  );
+  writeFileSync(`${input}/mobile/comments.json`, '{invalid');
+  const result = cli('build', input, '--out', out);
+  assert.equal(result.status, 0, JSON.stringify(result));
+  assert.equal(result.projects, 2);
+  const html = readFileSync(`${out}/index.html`, 'utf8');
+  assert.ok(html.includes('Core Design'));
+  assert.ok(!html.includes('private-note'));
+  const manifest = JSON.parse(readFileSync(`${out}/projects/core-design.json`, 'utf8'));
+  assert.deepEqual(
+    manifest.map((p) => p.key),
+    ['.', 'mobile']
+  );
+  for (const entry of manifest) {
+    assert.ok(entry.path.startsWith('./projects/'));
+    const raw = readFileSync(`${out}/${entry.path}`, 'utf8');
+    assert.ok(!raw.includes('private-note'));
+    const project = JSON.parse(raw);
+    assert.deepEqual(project.threads, []);
+    assert.equal(project.key, entry.key);
+    assert.equal(project.file.document.id, file.document.id);
+  }
+  writeFileSync(`${out}/keep.txt`, 'keep');
+  assert.equal(cli('build', input, '-o', out).status, 1);
+  assert.equal(readFileSync(`${out}/keep.txt`, 'utf8'), 'keep');
 });

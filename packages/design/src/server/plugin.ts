@@ -6,9 +6,11 @@ import { join, relative, resolve } from 'node:path';
 import process from 'node:process';
 
 import type { Project } from '../comments.ts';
+import type { ViewerMode } from '../features.ts';
 
 import { commentsSchema } from '../comments.ts';
 import { validateDesign } from '../engine/validate.ts';
+import { resolveFeatures } from '../features.ts';
 import { fontFile, projectFonts } from './fonts.ts';
 
 const empty = { version: 1, comments: [] };
@@ -22,7 +24,13 @@ async function optional(path: string, fallback: unknown) {
 }
 const revision = (value: unknown) =>
   createHash('sha256').update(JSON.stringify(value)).digest('hex');
-export async function scan(directory: string, filename?: string, fonts?: string) {
+export async function scan(
+  directory: string,
+  filename?: string,
+  fonts?: string,
+  mode: ViewerMode = 'ui'
+) {
+  const features = resolveFeatures(mode);
   const projects: Project[] = [];
   async function walk(dir: string, key: string) {
     const entries = await readdir(dir, { withFileTypes: true });
@@ -33,7 +41,9 @@ export async function scan(directory: string, filename?: string, fonts?: string)
           entries.some(
             (e) =>
               e.isSymbolicLink() &&
-              ['comments.json', 'images.json', 'variables.json'].includes(e.name)
+              (e.name === 'comments.json'
+                ? features.comments
+                : ['images.json', 'variables.json'].includes(e.name))
           )
         )
           throw new Error('Symlinks are unsupported');
@@ -54,16 +64,21 @@ export async function scan(directory: string, filename?: string, fonts?: string)
               ? join(dir, 'fonts')
               : undefined);
           const fontCss = folder ? await projectFonts(folder, file.document) : undefined;
-          const comments = await optional(join(dir, 'comments.json'), empty);
+          const comments = features.comments
+            ? await optional(join(dir, 'comments.json'), empty)
+            : undefined;
           projects.push({
             key,
             file,
             fontCss,
-            documentPath: relative(process.cwd(), join(dir, filename ?? 'document.json')),
+            documentPath: relative(
+              mode === 'ui' ? process.cwd() : directory,
+              join(dir, filename ?? 'document.json')
+            ),
             issues,
             meta: vars.meta ?? vars,
-            threads: commentsSchema.parse(comments).comments,
-            revision: revision(comments)
+            threads: features.comments ? commentsSchema.parse(comments).comments : [],
+            revision: features.comments ? revision(comments) : ''
           });
         }
       } catch (e) {
@@ -86,14 +101,14 @@ export function design(directory = 'designs', filename?: string, fonts?: string)
   return {
     name: 'local-design',
     configResolved(config) {
-      embedProjects = config.command === 'build' && config.mode !== 'package';
+      embedProjects = config.command === 'build' && !['package', 'static'].includes(config.mode);
     },
     resolveId(id) {
       if (id === 'virtual:designs') return `\0${id}`;
     },
     async load(id) {
       if (id === '\0virtual:designs')
-        return `export default ${JSON.stringify(embedProjects ? await scan(root, filename, fontRoot) : [])}`;
+        return `export default ${JSON.stringify(embedProjects ? await scan(root, filename, fontRoot, 'build') : [])}`;
     },
     configureServer(server) {
       server.watcher.add(root);

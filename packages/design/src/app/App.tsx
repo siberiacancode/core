@@ -24,12 +24,12 @@ export const App = () => {
       <label className='project'>
         <select
           aria-label='Project'
-          value={state.current?.key ?? ''}
+          value={state.selectedKey ?? ''}
           onChange={(e) => functions.setKey(e.target.value)}
         >
-          {state.projects.map((p) => (
+          {state.options.map((p) => (
             <option key={p.key} value={p.key}>
-              {p.file?.name ?? p.key}
+              {p.name}
             </option>
           ))}
         </select>
@@ -52,7 +52,9 @@ export const App = () => {
         {state.error || state.current?.error || !state.current ? (
           <>
             {header}
-            {state.current?.error && state.current.issues?.length ? (
+            {state.loading ? (
+              <div role='status'>Loading design…</div>
+            ) : state.current?.error && state.current.issues?.length ? (
               <div className='invalid-report'>
                 <h3>Invalid Figma JSON</h3>
                 <ValidationReport issues={state.current.issues} />
