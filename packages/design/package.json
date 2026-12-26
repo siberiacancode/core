@@ -1,0 +1,131 @@
+{
+  "name": "@siberiacancode/design",
+  "type": "module",
+  "version": "1.2.0",
+  "description": "Inspect Figma documents and export layers to HTML, React and Vue",
+  "author": {
+    "name": "SIBERIA CAN CODE 🧊",
+    "url": "https://github.com/siberiacancode"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/siberiacancode/core",
+  "repository": {
+    "url": "https://github.com/siberiacancode/core"
+  },
+  "bugs": {
+    "url": "https://github.com/siberiacancode/core/issues"
+  },
+  "keywords": [
+    "figma",
+    "design",
+    "codegen",
+    "react",
+    "vue",
+    "vite-plugin"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.mts",
+        "default": "./dist/esm/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.cts",
+        "default": "./dist/cjs/index.cjs"
+      }
+    },
+    "./vite": {
+      "import": {
+        "types": "./dist/esm/vite/index.d.mts",
+        "default": "./dist/esm/vite/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/vite/index.d.cts",
+        "default": "./dist/cjs/vite/index.cjs"
+      }
+    },
+    "./codegen": {
+      "import": {
+        "types": "./dist/esm/codegen/index.d.mts",
+        "default": "./dist/esm/codegen/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/codegen/index.d.cts",
+        "default": "./dist/cjs/codegen/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "dist/cjs/index.cjs",
+  "module": "dist/esm/index.mjs",
+  "types": "dist/esm/index.d.mts",
+  "bin": {
+    "core-design": "dist/bin/bin.mjs"
+  },
+  "files": [
+    "dist/bin",
+    "dist/cjs",
+    "dist/esm",
+    "dist/viewer"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "prepublishOnly": "pnpm type && pnpm build",
+    "dev": "vite",
+    "build": "tsdown && vite build --mode package",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "cli": "node --experimental-strip-types bin/bin.ts",
+    "type": "tsc --noEmit",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "unit-test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "preview": "vite preview",
+    "ui": "node --experimental-strip-types bin/bin.ts ui",
+    "build:standalone": "vite build",
+    "lint-inspector": "npx @eslint/config-inspector",
+    "pretty": "pnpm type && pnpm lint && pnpm format"
+  },
+  "dependencies": {
+    "@figma/rest-api-spec": "^0.47.0",
+    "fontkit": "^2.0.4",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.2.0",
+    "yargs": "^18.0.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@siberiacancode/eslint": "^2.18.1",
+    "@siberiacancode/reactuse": "^1.0.23",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/fontkit": "^2.0.9",
+    "@types/node": "^22.20.8",
+    "@types/prismjs": "^1.26.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/yargs": "^17.0.35",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vue/compiler-sfc": "^3.5.48",
+    "eslint": "^10.8.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.96.0",
+    "oxfmt": "^0.81.0",
+    "prismjs": "^1.30.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "typescript": "^5.9.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vue": "^3.5.48"
+  }
+}
