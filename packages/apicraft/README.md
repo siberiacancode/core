@@ -99,10 +99,10 @@ export default apicraft([
 ]);
 ```
 
-### `runtimeInstance`
+### `runtimeInstancePath`
 
-Set the `instance` option to an object to keep using an HTTP client you already initialize at runtime
-while still benefiting from generated request helpers. The `runtimeInstancePath` is an import that apicraft will use instead of creating a new instance.
+Set `runtimeInstancePath` to the module that exports your HTTP client as `instance`.
+Apicraft uses this client for all generated requests.
 
 ```ts
 export default apicraft([
@@ -118,11 +118,15 @@ export default apicraft([
 ]);
 ```
 
-Also in that file you can define custom request return type/interface that will be used instead of default one:
+You can also export any of these types from the same file to describe the values your client returns.
 
 ```ts
-export type ApicraftApiResponse<Data, Error> = AxiosResponse<Data | Error>;
+export type ApicraftApiData<Data, Status> = Status extends 201 ? { result: Data } : Data;
+export type ApicraftApiError<Error, _Status> = Error & { notification: string };
+export type ApicraftApiResponse<Response> = Response & { requestId: string };
 ```
+
+If you used `ApicraftApiResponse<Data, Error>`, switch to `ApicraftApiResponse<Response>` and regenerate your client.
 
 ## Client Instances
 
@@ -164,11 +168,27 @@ Uses `ofetch` for making requests:
 }
 ```
 
+## Response types
+
+Check `response.status` to narrow the type of `response.data`.
+
+```ts
+const response = await getUserByName({ path: { username: 'alice' } });
+
+if (response.status === 200) {
+  showUser(response.data);
+}
+```
+
+Apicraft matches the exact status code first, then a range such as `4XX`, then `default`.
+Ofetch returns the response body directly.
+
 ## Plugins
 
 ### TanStack Query Plugin
 
-Generate React Query query, mutations and options for your API requests:
+Generate queries, mutations and options for your API requests.
+Hooks infer the request's return type and accept both HTTP errors and TanStack Query's `DefaultError`.
 
 ```json
 {

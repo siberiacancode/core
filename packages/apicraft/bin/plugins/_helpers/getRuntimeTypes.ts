@@ -2,7 +2,7 @@ import nodeFs from 'node:fs';
 import ts from 'typescript';
 
 export const getRuntimeTypes = (path: string) => {
-  const file = `${path}.ts`;
+  const file = path.endsWith('.ts') ? path : `${path}.ts`;
   if (!nodeFs.existsSync(file)) return [];
   const source = ts.createSourceFile(
     file,

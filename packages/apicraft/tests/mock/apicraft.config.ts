@@ -13,7 +13,9 @@ for (const instance of ['axios', 'fetches', 'ofetch'] as const) {
           output: `generated/${instance}${runtimeInstance ? '/runtime' : ''}/${groupBy}/${nameBy}`,
           instance: {
             name: instance,
-            ...(runtimeInstance && { runtimeInstancePath: `./${instance}-instance` })
+            ...(runtimeInstance && {
+              runtimeInstancePath: `./${instance}-instance${nameBy === 'path' ? '.ts' : ''}`
+            })
           },
           baseUrl: '/api',
           groupBy,
@@ -29,7 +31,7 @@ options.push({
   input: 'spec.yaml',
   output: 'generated/faker',
   baseUrl: '/api',
-  plugins: [{ name: 'faker', runtimeInstancePath: './faker-instance' }]
+  plugins: [{ name: 'faker', runtimeInstancePath: './faker-instance.ts' }]
 });
 
 export default apicraft(options);

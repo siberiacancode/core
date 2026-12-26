@@ -13,7 +13,7 @@ import {
   getRequestReturnType,
   getRequestTypeImports,
   getRuntimeInstanceStatements
-} from '@/bin/plugins/helpers';
+} from '@/bin/plugins/_helpers';
 
 import type { AxiosPlugin } from '../types';
 
@@ -66,7 +66,7 @@ export const classHandler: AxiosPlugin['Handler'] = ({ plugin }) => {
       errorStatements.push(getRequestErrorType(requestName, requestErrorTypeName));
     }
 
-    // Promise<ApiResponse<RequestResponses, RequestErrors>>
+    // Promise<ApicraftResponse<RequestResponses, RequestErrors>>
     const requestReturnType = getRequestReturnType(requestInfo);
 
     // ({ path, body, query, config }: RequestParams)
@@ -105,11 +105,11 @@ export const classHandler: AxiosPlugin['Handler'] = ({ plugin }) => {
   });
 
   // import type { AxiosRequestParams } from '@siberiacancode/apicraft';
-  const importApicraftTypes = getRequestTypeImports(
+  const importApicraftTypes = getRequestTypeImports({
     plugin,
-    classFolderPath,
-    !!errorStatements.length
-  );
+    folderPath: classFolderPath,
+    hasErrors: !!errorStatements.length
+  });
 
   // import type { RequestData, RequestResponses, RequestErrors, ... } from './types.gen';
   const importTypes = getImportTypes({

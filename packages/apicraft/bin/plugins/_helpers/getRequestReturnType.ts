@@ -1,5 +1,7 @@
 import ts from 'typescript';
 
+import { APICRAFT_TYPE_NAMES } from '../_constants';
+
 interface GetRequestReturnTypeParams {
   hasErrorResponse: boolean;
   hasSuccessResponse: boolean;
@@ -24,6 +26,9 @@ export const getRequestReturnType = ({
   }
 
   return ts.factory.createTypeReferenceNode('Promise', [
-    ts.factory.createTypeReferenceNode('ApiResponse', types.length ? types : undefined)
+    ts.factory.createTypeReferenceNode(
+      APICRAFT_TYPE_NAMES.response,
+      types.length ? types : undefined
+    )
   ]);
 };

@@ -1,13 +1,13 @@
 import nodePath from 'node:path';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
+import type { GetRequestInfoResult } from '@/bin/plugins/_helpers';
 
 import {
   capitalize,
   getImportRequest,
   getImportTypes,
   getRequestErrorTypeName
-} from '@/bin/plugins/helpers';
+} from '@/bin/plugins/_helpers';
 
 import type { TanstackPlugin } from '../../types';
 

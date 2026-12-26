@@ -1,8 +1,8 @@
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers/';
+import type { GetRequestInfoResult } from '@/bin/plugins/_helpers';
 
-import { capitalize } from '@/bin/plugins/helpers/';
+import { capitalize } from '@/bin/plugins/_helpers';
 
 import type { TanstackPlugin } from '../types';
 

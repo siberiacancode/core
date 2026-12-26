@@ -13,7 +13,7 @@ import {
   getRequestParamsType,
   getRequestReturnType,
   getRequestTypeImports
-} from '@/bin/plugins/helpers';
+} from '@/bin/plugins/_helpers';
 
 import type { FetchesPlugin } from '../types';
 
@@ -52,12 +52,12 @@ export const composedHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
     );
 
     // import type { FetchesRequestParams, ... } from '@siberiacancode/apicraft';
-    // import type { ApiResponse, ApiError } from './instance.gen';
-    const importApicraftTypes = getRequestTypeImports(
+    // import type { ApicraftResponse, ApicraftError } from './instance.gen';
+    const importApicraftTypes = getRequestTypeImports({
       plugin,
-      requestFolderPath,
-      requestInfo.hasErrorResponse
-    );
+      folderPath: requestFolderPath,
+      hasErrors: requestInfo.hasErrorResponse
+    });
     // import type { RequestData, RequestResponses, RequestErrors } from 'generated/types.gen';
     const importTypes = getImportTypes({
       typeNames: [
@@ -84,7 +84,7 @@ export const composedHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
       requestParamsTypeName
     });
 
-    // Promise<ApiResponse<RequestResponses, RequestErrors>>
+    // Promise<ApicraftResponse<RequestResponses, RequestErrors>>
     const requestReturnType = getRequestReturnType(requestInfo);
 
     // export const request = ({ path, body, query, config }) => ...

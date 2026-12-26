@@ -13,7 +13,7 @@ import {
   getRequestReturnType,
   getRequestTypeImports,
   getRuntimeInstanceStatements
-} from '@/bin/plugins/helpers';
+} from '@/bin/plugins/_helpers';
 
 import type { FetchesPlugin } from '../types';
 
@@ -66,7 +66,7 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
       errorStatements.push(getRequestErrorType(requestName, requestErrorTypeName));
     }
 
-    // Promise<ApiResponse<RequestResponses, RequestErrors>>
+    // Promise<ApicraftResponse<RequestResponses, RequestErrors>>
     const requestReturnType = getRequestReturnType(requestInfo);
 
     // ({ path, body, query, config }: RequestParams)
@@ -112,11 +112,11 @@ export const classHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
   });
 
   // import type { FetchesRequestParams, ... } from '@siberiacancode/apicraft';
-  const importApicraftTypes = getRequestTypeImports(
+  const importApicraftTypes = getRequestTypeImports({
     plugin,
-    classFolderPath,
-    !!errorStatements.length
-  );
+    folderPath: classFolderPath,
+    hasErrors: !!errorStatements.length
+  });
 
   // import type { FetchesInstance, FetchesParams } from '@siberiacancode/fetches';
   const importFetchesTypes = ts.factory.createImportDeclaration(

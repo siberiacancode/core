@@ -1,6 +1,6 @@
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '../../helpers';
+import type { GetRequestInfoResult } from '../../_helpers';
 
 interface GetQueryKeyParams {
   queryKeyName: string;

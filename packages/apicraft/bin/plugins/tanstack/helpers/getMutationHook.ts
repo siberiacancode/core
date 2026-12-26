@@ -1,6 +1,6 @@
 import ts from 'typescript';
 
-import { capitalize } from '@/bin/plugins/helpers/';
+import { capitalize } from '@/bin/plugins/_helpers';
 
 import type { TanstackPlugin } from '../types';
 

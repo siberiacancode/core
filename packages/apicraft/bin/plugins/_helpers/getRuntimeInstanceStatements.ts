@@ -1,22 +1,27 @@
 import nodePath from 'node:path';
 import ts from 'typescript';
 
-import type { InstancePlugin } from '@/src/types';
+import type { InstancePlugin } from '../types';
 
-import { capitalize } from './capitalize';
+import { APICRAFT_TYPE_NAMES } from '../_constants';
+import { getClientTypeNames } from './getClientTypeNames';
 import { getRelativePath } from './getRelativePath';
 import { getRuntimeTypes } from './getRuntimeTypes';
+import { getApicraftTypeImport, getTypeImport } from './imports';
 
 const getStatusMapParameter = (name: string) =>
   ts.factory.createTypeParameterDeclaration(
     undefined,
     name,
-    ts.factory.createTypeReferenceNode('ApicraftStatusMap'),
+    ts.factory.createTypeReferenceNode(APICRAFT_TYPE_NAMES.statusMap),
     ts.factory.createTypeLiteralNode([])
   );
 
 // { [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status> }
-const getMappedPayload = (name: string, type: 'ApicraftApiData' | 'ApicraftApiError') => {
+const getMappedPayload = (
+  name: string,
+  type: typeof APICRAFT_TYPE_NAMES.apiData | typeof APICRAFT_TYPE_NAMES.apiError
+) => {
   const map = ts.factory.createTypeReferenceNode(name);
   const status = ts.factory.createTypeReferenceNode('Status');
   return ts.factory.createMappedTypeNode(
@@ -40,66 +45,48 @@ export const getRuntimeInstanceStatements = (plugin: InstancePlugin) => {
   const { runtimeInstancePath, generateOutput, groupBy } = plugin.config;
   if (!runtimeInstancePath) return [];
 
-  const client = capitalize(plugin.name);
+  const clientTypes = getClientTypeNames(plugin.name);
   const folderPath = nodePath.join(generateOutput, plugin.output);
   const path = getRelativePath(folderPath, runtimeInstancePath);
   const runtimeTypes = getRuntimeTypes(runtimeInstancePath);
-  const overrides = ['ApicraftApiData', 'ApicraftApiError', 'ApicraftApiResponse'].filter((name) =>
-    runtimeTypes.includes(name)
-  );
-  const imports = [
-    {
-      path: '@siberiacancode/apicraft',
-      names: ['ApicraftStatusMap', `Apicraft${client}Response`, `Apicraft${client}Error`]
-    }
+  const overrides = [
+    APICRAFT_TYPE_NAMES.apiData,
+    APICRAFT_TYPE_NAMES.apiError,
+    APICRAFT_TYPE_NAMES.apiResponse
+  ].filter((name) => runtimeTypes.includes(name));
+  // import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError } from '@siberiacancode/apicraft';
+  const typeImports = [
+    getApicraftTypeImport([APICRAFT_TYPE_NAMES.statusMap, clientTypes.response, clientTypes.error])
   ];
   if (overrides.length) {
-    imports.push({ path, names: overrides });
+    // import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from runtimeInstancePath;
+    typeImports.push(getTypeImport({ path, typeNames: overrides }));
   }
 
-  const typeImports = imports.map(({ path, names }) =>
-    ts.factory.createImportDeclaration(
-      undefined,
-      ts.factory.createImportClause(
-        true,
-        undefined,
-        ts.factory.createNamedImports(
-          names.map((name) =>
-            ts.factory.createImportSpecifier(false, undefined, ts.factory.createIdentifier(name))
-          )
-        )
-      ),
-      ts.factory.createStringLiteral(path)
-    )
-  );
-
-  const responses = overrides.includes('ApicraftApiData')
-    ? getMappedPayload('Responses', 'ApicraftApiData')
+  const responses = overrides.includes(APICRAFT_TYPE_NAMES.apiData)
+    ? getMappedPayload('Responses', APICRAFT_TYPE_NAMES.apiData)
     : ts.factory.createTypeReferenceNode('Responses');
-  const errors = overrides.includes('ApicraftApiError')
-    ? getMappedPayload('Errors', 'ApicraftApiError')
+  const errors = overrides.includes(APICRAFT_TYPE_NAMES.apiError)
+    ? getMappedPayload('Errors', APICRAFT_TYPE_NAMES.apiError)
     : ts.factory.createTypeReferenceNode('Errors');
-  const response = ts.factory.createTypeReferenceNode(`Apicraft${client}Response`, [
-    responses,
-    errors
-  ]);
+  const response = ts.factory.createTypeReferenceNode(clientTypes.response, [responses, errors]);
 
-  // export type ApiResponse<Responses, Errors> = ApicraftApiResponse<...>;
+  // export type ApicraftResponse<Responses, Errors> = ApicraftApiResponse<...>;
   const apiResponse = ts.factory.createTypeAliasDeclaration(
     [ts.factory.createModifier(ts.SyntaxKind.ExportKeyword)],
-    'ApiResponse',
+    APICRAFT_TYPE_NAMES.response,
     [getStatusMapParameter('Responses'), getStatusMapParameter('Errors')],
-    overrides.includes('ApicraftApiResponse')
-      ? ts.factory.createTypeReferenceNode('ApicraftApiResponse', [response])
+    overrides.includes(APICRAFT_TYPE_NAMES.apiResponse)
+      ? ts.factory.createTypeReferenceNode(APICRAFT_TYPE_NAMES.apiResponse, [response])
       : response
   );
 
-  // export type ApiError<Errors> = ApicraftFetchesError<...>;
+  // export type ApicraftError<Errors> = ApicraftFetchesError<...>;
   const apiError = ts.factory.createTypeAliasDeclaration(
     [ts.factory.createModifier(ts.SyntaxKind.ExportKeyword)],
-    'ApiError',
+    APICRAFT_TYPE_NAMES.error,
     [getStatusMapParameter('Errors')],
-    ts.factory.createTypeReferenceNode(`Apicraft${client}Error`, [errors])
+    ts.factory.createTypeReferenceNode(clientTypes.error, [errors])
   );
 
   const statements: ts.Statement[] = [...typeImports, apiResponse, apiError];
