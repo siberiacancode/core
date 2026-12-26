@@ -12,8 +12,7 @@ export default eslint(
     react: true,
     tailwind: {
       settings: { entryPoint: 'src/app/styles/globals.css', detectComponentClasses: true }
-    },
-    ignores: ['designs/**', 'dist/**', '.test-design-*/**', 'package-lock.json']
+    }
   },
   {
     name: 'design/node-tests',
@@ -22,17 +21,13 @@ export default eslint(
   },
   {
     name: 'design/code-output',
-    files: ['src/engine/**/*.ts'],
+    files: ['src/engine/{components,html,vue}.ts'],
     rules: { 'siberiacancode-tailwind/no-unknown-classes': 'off' }
   },
   {
     name: 'design/viewer-styles',
     files: ['src/**/*.tsx'],
     rules: {
-      // The inspector uses local CSS state classes, with layout and portal synchronization.
-      'ts/no-use-before-define': 'off',
-      'react/set-state-in-effect': 'off',
-      'react/purity': 'off',
       'siberiacancode-tailwind/no-unknown-classes': [
         'error',
         { ignore: [...classes, 'selected'].map((name) => `^${name}$`) }

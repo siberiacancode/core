@@ -7,6 +7,7 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+    "resolveJsonModule": true,
     "types": ["vite/client", "node"],
     "allowImportingTsExtensions": true,
     "strict": true,
@@ -18,5 +19,5 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true
   },
-  "include": ["src", "vite.config.ts", "vite.config.ts", "oxfmt.config.ts"]
+  "include": ["bin", "src", "vite.config.ts"]
 }

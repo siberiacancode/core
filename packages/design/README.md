@@ -1,63 +1,52 @@
-# ◈ Design
+# 🔮 design
 
-Inspect Figma JSON locally and export selected layers to HTML, React or Vue.
-
-[SiberiaCanCode](https://siberiacancode.dev/)
+Inspect Figma layers locally and export them to HTML, React or Vue.
 
 ## Installation
 
 Use Node.js 24 and run these commands from the repository root.
 
-```sh
+```bash
 pnpm install
 cd packages/design
 ```
 
 ## Usage
 
-Add your Figma REST response at `designs/my-project/document.json` before running the viewer.
+Save the Figma file response as `designs/my-project/document.json`. To resolve local variables, place the variables response in `designs/my-project/variables.json`.
 
-```sh
+```bash
 pnpm run ui designs --open
 ```
 
-Choose a project, open a page and select a layer. In **Code**, choose a framework and style format. Use the eye icon for an HTML preview or download the source ZIP from the menu.
+Select a layer and open **Code**. Choose a framework and a styling option, then preview the result or download the source files.
+
+The local server saves comments in the project directory. The standalone viewer built with `pnpm run build` includes all local projects and comments in `dist/index.html`. New comments in that viewer stay in browser storage.
 
 ## CLI
 
-Run the local CLI from the package directory. If you linked the package, you can also use `core-design` directly.
+| Command            | Description                                        |
+| ------------------ | -------------------------------------------------- |
+| `ui [input]`       | Open the viewer for a directory or JSON file       |
+| `validate <input>` | Check the document and variables and list page IDs |
+| `list <input>`     | List layers and their IDs                          |
+| `export <input>`   | Export a layer to source files or JSON             |
 
-```sh
-pnpm --silent run cli ui designs/my-project/document.json --port 5180 --open
+Use the page ID from `validate` and the layer ID from `list`.
+
+```bash
 pnpm --silent run cli validate designs/my-project
 pnpm --silent run cli list designs/my-project --page PAGE_ID
 pnpm --silent run cli export designs/my-project --node NODE_ID --framework vue --css tailwind --out ./output
 ```
 
-For automation, validate first and use the IDs returned by `list`. Errors exit with status 1. Omit `--out` for JSON on stdout. With `--out`, specify a new directory.
+| Flag                | Description                                                                                               |
+| ------------------- | --------------------------------------------------------------------------------------------------------- |
+| `--variables`       | Path to a separate variables file                                                                         |
+| `--framework`       | `html` (default), `react` or `vue`                                                                        |
+| `--css`             | HTML supports `plain` (default) and `tailwind`. React and Vue support `tailwind` (default) and `modules`. |
+| `-f, --format json` | Export the source node. Omit `--framework` and `--css`.                                                   |
+| `--layout`          | `exact` (default) or `adaptive` for Auto Layout                                                           |
+| `-o, --out`         | Write files to a new directory. Omit this flag to print JSON to stdout.                                   |
 
-| Option          | Values                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------- |
-| `--framework`   | `html` (default), `react`, `vue`                                                                        |
-| `--css`         | HTML supports `plain` (default) or `tailwind`. React and Vue support `tailwind` (default) or `modules`. |
-| `--format json` | Export a source node. Omit both framework and CSS options.                                              |
-| `--layout`      | `exact` (default) or `adaptive` for Auto Layout                                                         |
-| `--variables`   | Optional path to the variables response for validate, list and export                                   |
-
-Vue exports use `<script setup lang="ts">`. Keep sibling components, styles and assets together. For Tailwind, include the generated files in your Tailwind 4 sources.
-
-## Projects
-
-Place a Figma REST file response in `designs/<project>/document.json` and optional local variables in a sibling `variables.json`. These filenames are local conventions. Each CANVAS is a page. An INSTANCE can reference a COMPONENT on any page of the same document. Export vector paths and supply image assets for accurate rendering.
-
-## Development
-
-```sh
-pnpm run types
-pnpm run lint:check
-pnpm run format:check
-pnpm run unit-test
-pnpm run build
-```
-
-The build produces a standalone `dist/index.html`. Use the local server to save comments to disk.
+Use `pnpm run cli export --help` for command options. Errors return exit code 1.

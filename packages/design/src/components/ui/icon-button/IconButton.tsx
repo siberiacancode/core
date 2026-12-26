@@ -1,17 +1,13 @@
 import { Button } from '@base-ui/react/button';
 import { Tooltip } from '@base-ui/react/tooltip';
 
-export const Icon = ({
-  title,
-  children,
-  active,
-  onClick
-}: {
-  title: string;
-  children: React.ReactNode;
+interface IconButtonProps {
   active?: boolean;
+  children: React.ReactNode;
+  title: string;
   onClick: () => void;
-}) => (
+}
+export const IconButton = ({ title, children, active, onClick }: IconButtonProps) => (
   <Tooltip.Root>
     <Tooltip.Trigger
       render={

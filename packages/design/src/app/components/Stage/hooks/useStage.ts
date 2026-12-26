@@ -4,46 +4,20 @@ import {
   useResizeObserver,
   useWindowEvent
 } from '@siberiacancode/reactuse';
-import {
-  Hand,
-  Maximize,
-  MessageSquare,
-  Minus,
-  Moon,
-  MousePointer2,
-  Plus,
-  Ruler,
-  ScanSearch,
-  Sun,
-  TriangleAlert,
-  X
-} from 'lucide-react';
-import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { Icon } from '@/components/ui/icon';
-
-import type { Box, Camera, Point, Scene, SceneNode, Target, Thread } from '../index.ts';
+import type { Box, Camera, Point, Scene, SceneNode, Target, Thread } from '@/index';
 
 import {
-  anchor,
-  designDocument,
-  mountScene,
-  prepareFonts,
-  screen,
-  world,
-  zoomAt
-} from '../index.ts';
-import { createClickSequence, inRect, selectionRect, targetAt } from './selection.ts';
+  createClickSequence,
+  inRect,
+  selectionRect,
+  targetAt
+} from '@/app/components/Stage/selection';
+import { tools } from '@/app/components/Stage/tools';
+import { anchor, mountScene, prepareFonts, screen, world, zoomAt } from '@/index';
 
-const tools = [
-  ['v', 'Select', MousePointer2],
-  ['h', 'Hand', Hand],
-  ['m', 'Measure', Ruler],
-  ['c', 'Comment', MessageSquare],
-  ['i', 'Inspect', ScanSearch]
-] as const;
-interface Props {
+export interface UseStageParams {
   active: string;
   controls: HTMLDivElement | null;
   dark: boolean;
@@ -64,7 +38,8 @@ interface Props {
   selectArea: (ids: string[]) => void;
   switchTheme: () => void;
 }
-export const Stage = ({
+
+export const useStage = ({
   scene,
   openMenu,
   selected,
@@ -76,24 +51,22 @@ export const Stage = ({
   dismiss,
   focus,
   comment,
-  open,
   pageId,
-  mark,
-  threads,
-  active,
-  dark,
-  switchTheme,
-  controls
-}: Props) => {
-  const [warning, setWarning] = useState<Awaited<ReturnType<typeof prepareFonts>> | null>(null);
+  threads
+}: UseStageParams) => {
+  const [fontWarning, setFontWarning] = useState<{
+    scene: Scene;
+    report: Awaited<ReturnType<typeof prepareFonts>>;
+  } | null>(null);
+  const warning = fontWarning?.scene === scene ? fontWarning.report : null;
   const [clicks] = useState(createClickSequence);
   const stageRef = useRef<HTMLElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<ReturnType<typeof mountScene> | null>(null);
   const dragRef = useRef<{ start: Point; cam: Camera } | null>(null);
   const [size, setSize] = useState({ w: 1, h: 1 });
-  const [cam, setCam] = useState<Camera>({ x: 0, y: 0, zoom: 1 });
-  const [auto, setAuto] = useState(true);
+  const [manualCamera, setManualCamera] = useState<Camera>();
+  const fit = () => setManualCamera(undefined);
   const [hover, setHover] = useState('');
   const [tool, setTool] = useState('v');
   const [space, setSpace] = useState(false);
@@ -103,6 +76,16 @@ export const Stage = ({
   const { w, h } = size;
   const mid = { x: w / 2, y: h / 2 - 18 };
   const box = scene.box;
+  const fitZoom = Math.max(0.02, Math.min(1.4, (w - 88) / box.width, (h - 180) / box.height));
+  const cam = useMemo(
+    () =>
+      manualCamera ?? {
+        zoom: fitZoom,
+        x: w / 2 - (box.x + box.width / 2) * fitZoom,
+        y: h / 2 - 8 - (box.y + box.height / 2) * fitZoom
+      },
+    [manualCamera, fitZoom, w, h, box]
+  );
   const under = scene.byId.get(hover);
   const [area, setArea] = useState<Box>();
   const startRef = useRef<{ at: Point; hit?: SceneNode; add: boolean; deep: boolean } | null>(null);
@@ -148,26 +131,16 @@ export const Stage = ({
   useLayoutEffect(() => {
     let live = true;
 
-    setWarning(null);
     prepareFonts(scene.roots).then((report) => {
       if (live) {
-        setWarning(report.missing.length ? report : null);
+        setFontWarning(report.missing.length ? { scene, report } : null);
       }
     });
     return () => {
       live = false;
     };
   }, [scene]);
-  useLayoutEffect(() => {
-    if (!auto) return;
-    const zoom = Math.max(0.02, Math.min(1.4, (w - 88) / box.width, (h - 180) / box.height));
-    setCam({
-      zoom,
-      x: w / 2 - (box.x + box.width / 2) * zoom,
-      y: h / 2 - 8 - (box.y + box.height / 2) * zoom
-    });
-  }, [w, h, auto, box]);
-  const focusSelection = useEffectEvent(() => {
+  function focusSelection() {
     if (!focus.id || w === 1) return;
     const b = scene.byId.get(focus.id)?.box;
     const t = threads.find((t) => `@${t.id}` === focus.id);
@@ -182,19 +155,23 @@ export const Stage = ({
           Math.max(cam.zoom, 1.5)
         )
       );
-      setAuto(false);
-      setCam({ zoom, x: mid.x - p.x * zoom, y: mid.y - p.y * zoom });
+
+      setManualCamera({ zoom, x: mid.x - p.x * zoom, y: mid.y - p.y * zoom });
       return;
     }
     const pos = screen(p, cam);
     if (pos.x < 30 || pos.y < 25 || pos.x > w - 30 || pos.y > h - 75) {
-      setAuto(false);
-      setCam({ ...cam, x: mid.x - p.x * cam.zoom, y: mid.y - p.y * cam.zoom });
+      setManualCamera({ ...cam, x: mid.x - p.x * cam.zoom, y: mid.y - p.y * cam.zoom });
     }
-  });
-  useLayoutEffect(() => {
+  }
+  const [previousView, setPreviousView] = useState<{
+    focus: UseStageParams['focus'];
+    size: typeof size;
+  }>();
+  if (previousView?.focus !== focus || previousView.size !== size) {
+    setPreviousView({ focus, size });
     focusSelection();
-  }, [focus, size]);
+  }
   useLayoutEffect(() => {
     if (!frame) return;
     const mounted = mountScene(frame, scene);
@@ -233,8 +210,7 @@ export const Stage = ({
     setHover('');
   }
   function zoom(factor: number, p = mid) {
-    setAuto(false);
-    setCam((c) => zoomAt(c, p, factor));
+    setManualCamera((c) => zoomAt(c ?? cam, p, factor));
   }
   useEventListener(
     stageRef,
@@ -246,14 +222,14 @@ export const Stage = ({
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? h : 1;
       const dx = e.deltaX * unit;
       const dy = e.deltaY * unit;
-      setAuto(false);
+
       setHover('');
       if (e.ctrlKey || e.metaKey) zoom(Math.exp(-dy * 0.003), point(e));
       else
-        setCam((c) => ({
-          ...c,
-          x: c.x - (e.shiftKey && !dx ? dy : dx),
-          y: c.y - (e.shiftKey ? 0 : dy)
+        setManualCamera((c) => ({
+          ...(c ?? cam),
+          x: (c ?? cam).x - (e.shiftKey && !dx ? dy : dx),
+          y: (c ?? cam).y - (e.shiftKey ? 0 : dy)
         }));
     },
     { passive: false }
@@ -288,7 +264,7 @@ export const Stage = ({
         : selected.children.find((n) => n.source.visible !== false);
       if (next) pick(next.id);
     }
-    if (e.key === '0') setAuto(true);
+    if (e.key === '0') fit();
     if (tools.some(([k]) => k === e.key.toLowerCase())) change(e.key.toLowerCase());
   }
   function up(e: KeyboardEvent) {
@@ -322,7 +298,7 @@ export const Stage = ({
     if (space || tool === 'h' || e.button === 1) {
       clicks.reset();
       dragRef.current = { start: at, cam };
-      setAuto(false);
+
       setHover('');
       return;
     }
@@ -387,7 +363,7 @@ export const Stage = ({
     const at = point(e);
     const d = dragRef.current;
     if (d) {
-      setCam({ ...d.cam, x: d.cam.x + at.x - d.start.x, y: d.cam.y + at.y - d.start.y });
+      setManualCamera({ ...d.cam, x: d.cam.x + at.x - d.start.x, y: d.cam.y + at.y - d.start.y });
       return;
     }
     const p = world(at, cam);
@@ -404,228 +380,40 @@ export const Stage = ({
       setHover(target?.id ?? '');
     }
   }
-  const dimensions = (n: SceneNode) =>
-    `${
-      Math.round(n.box.width) + (n.source.layoutSizingHorizontal === 'HUG' ? ' Hug' : '')
-    } × ${Math.round(n.box.height)}${n.source.layoutSizingVertical === 'HUG' ? ' Hug' : ''}`;
-  const outline = (n: SceneNode, sel: boolean) => {
-    const p = screen(n.box, cam);
-    return (
-      <div
-        key={n.id}
-        style={{
-          left: p.x,
-          top: p.y,
-          width: n.box.width * cam.zoom,
-          height: n.box.height * cam.zoom
-        }}
-        className={`outlineBox ${sel ? 'selected' : ''}`}
-      >
-        {sel && (
-          <>
-            <i />
-            <i />
-            <i />
-            <i />
-          </>
-        )}
-        {sel && preview.length === 1 && <b className='selection-name'>{n.source.name}</b>}
-        {((sel && preview.length === 1) || (!sel && tool === 'i')) && (
-          <span>
-            {!sel && `${n.source.name} · `}
-            {dimensions(n)}
-          </span>
-        )}
-      </div>
-    );
-  };
-  let measureLine = line;
-  if (alt && selected && under && selected !== under) {
-    const a = selected.box;
-    const b = under.box;
-    const axis = (x: number, w: number, y: number, v: number) =>
-      x + w < y ? [x + w, y] : y + v < x ? [x, y + v] : [x, y];
-    const [x, x2] = axis(a.x, a.width, b.x, b.width);
-    const [y, y2] = axis(a.y, a.height, b.y, b.height);
-    measureLine = [
-      { x, y },
-      { x: x2, y: y2 }
-    ];
-  }
-  const [a, b] = measureLine.map((p) => screen(p, cam));
-  return (
-    <main ref={stageRef}>
-      {warning && (
-        <div className='font-warning' role='status'>
-          <TriangleAlert />
-          <div>
-            <b>Missing fonts</b>
-            <span>
-              {warning.missing.join(', ')} · Using {warning.fallback} until you install the missing
-              fonts on your computer and reload.
-            </span>
-          </div>
-          <Icon title='Dismiss warning' onClick={() => setWarning(null)}>
-            <X />
-          </Icon>
-        </div>
-      )}
-      <div
-        ref={surfaceRef}
-        className={
-          space || tool === 'h'
-            ? 'pan'
-            : tool === 'c'
-              ? 'comment-mode'
-              : tool === 'm'
-                ? 'ruler'
-                : ''
-        }
-        aria-label='Design canvas'
-        data-surface=''
-        onLostPointerCapture={() => (dragRef.current = null)}
 
-        onPointerCancel={() => {
-          rendererRef.current?.clear('active');
-          clicks.reset();
-          setPressed(undefined);
-          startRef.current = null;
-          setArea(undefined);
-          dragRef.current = null;
-        }}
-        onPointerDown={down}
-        onPointerLeave={() => {
-          setHover('');
-          rendererRef.current?.clear('hover');
-        }}
-        onPointerMove={move}
-        onPointerUp={finish}
-      >
-        <iframe
-          sandbox='allow-same-origin'
-          srcDoc={designDocument}
-          tabIndex={-1}
-          title='Design page'
-          onLoad={(e) => setFrame(e.currentTarget.contentDocument ?? undefined)}
-        />
-      </div>
-      {scene.roots.map((n) => {
-        const p = screen(n.box, cam);
-        return (
-          <button
-            key={n.id}
-            className={`caption ${n === selected ? 'blue' : ''}`}
-            style={{ left: p.x, top: p.y - 23 }}
-            onClick={(e) => pick(n.id, false, e.shiftKey)}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              openMenu({ x: e.clientX, y: e.clientY }, n.id);
-            }}
-          >
-            {n.source.name}
-          </button>
-        );
-      })}
-      {under &&
-        !preview.includes(under) &&
-        ['i', 'v'].includes(tool) &&
-        !space &&
-        outline(under, false)}
-      {preview.map((n) => outline(n, true))}
-      {!scene.roots.length && <div className='blank'>This page is empty</div>}
-      {area && (
-        <div
-          className='counter'
-          style={{ left: screen(area, cam).x, top: screen(area, cam).y - 25 }}
-        >
-          {preview.length} selected
-        </div>
-      )}
-      {area && (
-        <div
-          style={{
-            left: screen(area, cam).x,
-            top: screen(area, cam).y,
-            width: area.width * cam.zoom,
-            height: area.height * cam.zoom
-          }}
-          className='marquee'
-        />
-      )}
-      {editor && (
-        <>
-          {rawPoint && !active && (
-            <div className='pin draft-pin' style={{ left: location.x, top: location.y }}>
-              <MessageSquare />
-            </div>
-          )}
-          <div ref={popupRef} className='comment-popup' style={popupStyle}>
-            {editor}
-          </div>
-        </>
-      )}
-      {a && b && (
-        <svg className='measure'>
-          <line x1={a.x} x2={b.x} y1={a.y} y2={b.y} />
-          <text x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 - 6}>
-            {Math.round(Math.hypot(a.x - b.x, a.y - b.y) / cam.zoom)} px
-          </text>
-        </svg>
-      )}
-      {mark &&
-        threads.map((t, i) => {
-          if (t.target.type === 'DOCUMENT' || t.target.pageId !== pageId || t.status === 'resolved')
-            return null;
-          const pos = anchor(t.target, scene);
-          if (!pos) return null;
-          const p = screen(pos, cam);
-          return (
-            <button
-              key={t.id}
-              aria-label={`Comment ${i + 1}`}
-              className={`pin ${active === t.id ? 'focused' : ''}`}
-              style={{ left: p.x, top: p.y }}
-              title={t.message}
-              onClick={() => open(t)}
-            >
-              {t.author[0]?.toUpperCase()}
-            </button>
-          );
-        })}
-      {controls &&
-        createPortal(
-          <div className='topbar'>
-            <Icon title='Zoom out' onClick={() => zoom(0.8)}>
-              <Minus />
-            </Icon>
-            <button title='Actual size' onClick={() => zoom(1 / cam.zoom)}>
-              {Math.round(cam.zoom * 100)}%
-            </button>
-            <Icon title='Zoom in' onClick={() => zoom(1.25)}>
-              <Plus />
-            </Icon>
-            <Icon title='Fit (0)' onClick={() => setAuto(true)}>
-              <Maximize />
-            </Icon>
-          </div>,
-          controls
-        )}
-      <div className='float toolbar'>
-        {tools.map(([key, label, I]) => (
-          <Icon
-            key={key}
-            active={tool === key}
-            title={`${label} (${key.toUpperCase()})`}
-            onClick={() => change(key)}
-          >
-            <I />
-          </Icon>
-        ))}
-        <i />
-        <Icon title='Toggle theme' onClick={switchTheme}>
-          {dark ? <Sun /> : <Moon />}
-        </Icon>
-      </div>
-    </main>
-  );
+  return {
+    refs: { stageRef, surfaceRef, rendererRef, dragRef, startRef, popupRef },
+    state: {
+      warning,
+      clicks,
+
+      cam,
+
+      tool,
+      space,
+      alt,
+      line,
+
+      under,
+      area,
+      preview,
+      rawPoint,
+      location,
+      popupStyle
+    },
+    functions: {
+      setFontWarning,
+      fit,
+      setHover,
+      setFrame,
+      setArea,
+      setPressed,
+      change,
+      zoom,
+
+      down,
+      finish,
+      move
+    }
+  };
 };

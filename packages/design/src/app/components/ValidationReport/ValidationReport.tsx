@@ -1,6 +1,9 @@
-import type { Issue } from '../index.ts';
+import type { Issue } from '@/index';
 
-export const Report = ({ issues }: { issues: Issue[] }) => (
+interface ValidationReportProps {
+  issues: Issue[];
+}
+export const ValidationReport = ({ issues }: ValidationReportProps) => (
   <ul className='issues'>
     {issues.map((i) => (
       <li key={JSON.stringify(i)}>

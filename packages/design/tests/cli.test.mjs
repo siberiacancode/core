@@ -4,13 +4,14 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { after, test } from 'node:test';
 import ts from 'typescript';
 
+import packageJson from '../package.json' with { type: 'json' };
 import { buildScene, generateCode, validateDesign } from '../src/index.ts';
 import { comments, data, header as file, meta } from './fixtures.mjs';
 
 function cli(...args) {
   const result = spawnSync(
     process.execPath,
-    ['--experimental-strip-types', 'src/cli.ts', ...args],
+    ['--experimental-strip-types', 'bin/bin.ts', ...args],
     { encoding: 'utf8' }
   );
   return { status: result.status, ...JSON.parse(result.stdout) };
@@ -100,4 +101,21 @@ test('CLI resolves framework and CSS independently and keeps old commands workin
     assert.equal(failure.status, 1);
     assert.match(failure.issues[0].message, /--css|--framework/);
   }
+});
+
+test('CLI reports package version, command help and unknown options', () => {
+  const run = (...args) =>
+    spawnSync(process.execPath, ['--experimental-strip-types', 'bin/bin.ts', ...args], {
+      encoding: 'utf8'
+    });
+  const version = run('-v');
+  assert.equal(version.status, 0);
+  assert.equal(version.stdout.trim(), packageJson.version);
+  const help = run('export', '-h');
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /--framework/);
+  assert.doesNotMatch(help.stdout, /--port/);
+  const error = cli('list', project, '--unknown');
+  assert.equal(error.status, 1);
+  assert.match(error.issues[0].message, /unknown/i);
 });

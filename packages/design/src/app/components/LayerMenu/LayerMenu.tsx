@@ -12,12 +12,13 @@ import {
   Tag,
   Type
 } from 'lucide-react';
+import { useState } from 'react';
 
-import type { Point, SceneNode } from '../index.ts';
+import type { Point, SceneNode } from '@/index';
 
-import { generateSource } from '../codegen/index.ts';
-import { rasterSelection } from '../index.ts';
-import { downloadSelection } from './export.tsx';
+import { downloadSelection } from '@/app/components/ExportPanel';
+import { generateSource } from '@/codegen/index';
+import { rasterSelection } from '@/index';
 
 export function cssForLayer(n: SceneNode) {
   const s = n.source;
@@ -68,7 +69,7 @@ export function copyData(nodes: SceneNode[], kind: 'css' | 'json' | 'name' | 'te
       .join('\n\n');
   return nodes.map((n) => (kind === 'name' ? n.source.name : n.source.characters)).join('\n');
 }
-interface Props {
+interface LayerMenuProps {
   nodes: SceneNode[];
   position: Point;
   close: () => void;
@@ -89,7 +90,7 @@ export const LayerMenu = ({
   parent,
   zoom,
   comment
-}: Props) => {
+}: LayerMenuProps) => {
   const n = nodes.at(-1)!;
   async function copyImage() {
     try {
@@ -106,7 +107,9 @@ export const LayerMenu = ({
   const anchor = { getBoundingClientRect: () => new DOMRect(position.x, position.y, 0, 0) };
   const action = (kind: Parameters<typeof copyData>[1]) => () => copy(copyData(nodes, kind));
   const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+';
-  const portal = { container: document.querySelector<HTMLElement>('.app') ?? undefined };
+  const [portal] = useState(() => ({
+    container: document.querySelector<HTMLElement>('.app') ?? undefined
+  }));
   return (
     <Menu.Root
       open

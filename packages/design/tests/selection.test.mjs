@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { createClickSequence, inRect, selectionRect, targetAt } from '../src/app/selection.ts';
+import {
+  createClickSequence,
+  inRect,
+  selectionRect,
+  targetAt
+} from '../src/app/components/Stage/selection.ts';
 
 const frame = { id: 'root', source: {}, box: { x: 0, y: 0, width: 300, height: 500 } };
 const group = {

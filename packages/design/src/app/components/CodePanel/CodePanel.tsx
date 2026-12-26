@@ -4,17 +4,19 @@ import { useResizeObserver, useWindowEvent } from '@siberiacancode/reactuse';
 import { strToU8, zipSync } from 'fflate';
 import { Check, CodeXml, Copy, Download, Ellipsis, Eye, Terminal, X } from 'lucide-react';
 import Prism from 'prismjs';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { Icon } from '@/components/ui/icon';
+import type { generateCode } from '@/codegen/index';
+import type { SceneNode } from '@/engine/scene';
+import type { Format } from '@/formats';
 
-import type { CodeOptions } from '../codegen/index.ts';
-import type { SceneNode } from '../engine/scene.ts';
-import type { Format } from '../formats.ts';
+import { IconButton } from '@/components/ui/icon-button';
+import { cssOption, formats } from '@/formats';
 
-import { generateCode } from '../codegen/index.ts';
-import { cssOption, formats } from '../formats.ts';
+import type { UseCodePanelParams } from './hooks';
+
+import { useCodePanel } from './hooks';
 
 import 'prismjs/components/prism-typescript';
 import 'prismjs/components/prism-jsx';
@@ -38,9 +40,15 @@ function download({ files, assets }: Output) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
-const Preview = ({ node, html, close }: { node: SceneNode; html: string; close: () => void }) => {
+interface PreviewProps {
+  html: string;
+  node: SceneNode;
+  close: () => void;
+}
+const Preview = ({ node, html, close }: PreviewProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const [previewContainer] = useState(() => document.querySelector('main')!);
   const [actual, setActual] = useState(false);
   useResizeObserver(ref, ([entry]) => setSize(entry.contentRect));
   useWindowEvent('keydown', (e) => {
@@ -59,9 +67,9 @@ const Preview = ({ node, html, close }: { node: SceneNode; html: string; close: 
           {width} × {height}
         </span>
         <Button onClick={() => setActual(!actual)}>{actual ? 'Fit' : '100%'}</Button>
-        <Icon title='Close preview' onClick={close}>
+        <IconButton title='Close preview' onClick={close}>
           <X />
-        </Icon>
+        </IconButton>
       </div>
       <div ref={ref} className='preview-scroll'>
         <div
@@ -87,10 +95,14 @@ const Preview = ({ node, html, close }: { node: SceneNode; html: string; close: 
         </div>
       </div>
     </div>,
-    document.querySelector('main')!
+    previewContainer
   );
 };
-const Source = ({ file, source }: { file: string; source: string }) => {
+interface SourceProps {
+  file: string;
+  source: string;
+}
+const Source = ({ file, source }: SourceProps) => {
   const lang = file.endsWith('css') ? 'css' : file.endsWith('tsx') ? 'tsx' : 'markup';
   const first = source.slice(0, 4800);
   const html = useMemo(() => Prism.highlight(first, Prism.languages[lang], lang), [first, lang]);
@@ -102,41 +114,10 @@ const Source = ({ file, source }: { file: string; source: string }) => {
     </pre>
   );
 };
-export const CodePanel = ({
-  node,
-  copy,
-  path
-}: {
-  path: string;
-  node?: SceneNode;
-  copy: (s: string) => void;
-}) => {
-  const [format, setFormat] = useState<Format>('react-tailwind');
-  const [layout, setLayout] = useState<CodeOptions['layout']>('exact');
-  const [wrap, setWrap] = useState(false);
-  const [result, setResult] = useState<Output>();
-  const [file, setFile] = useState('');
-  const [preview, setPreview] = useState(false);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    let current = true;
-    setError(false);
-    setResult(undefined);
-    setFile('');
-    if (node)
-      generateCode(node, { ...formats[format], layout }).then(
-        (r) => {
-          if (current) setResult(r);
-        },
-        () => {
-          if (current) setError(true);
-        }
-      );
-    else setPreview(false);
-    return () => {
-      current = false;
-    };
-  }, [node, format, layout]);
+export const CodePanel = (props: UseCodePanelParams) => {
+  const [menuContainer] = useState(() => document.querySelector<HTMLElement>('.app') ?? undefined);
+  const { node, copy, path } = props;
+  const { state, functions } = useCodePanel(props);
   if (!node)
     return (
       <div className='code-empty'>
@@ -145,15 +126,15 @@ export const CodePanel = ({
         <span>Choose it on the canvas or in Layers to see its code.</span>
       </div>
     );
-  const files = result?.files ?? {};
-  const name = file in files ? file : Object.keys(files)[0];
+  const files = state.result?.files ?? {};
+  const name = state.file in files ? state.file : Object.keys(files)[0];
   return (
-    <div className={wrap ? 'code-panel wrap' : 'code-panel'}>
+    <div className={state.wrap ? 'code-panel wrap' : 'code-panel'}>
       <div className='code-bar'>
         <select
           aria-label='Code format'
-          value={format}
-          onChange={(e) => setFormat(e.target.value as Format)}
+          value={state.format}
+          onChange={(e) => functions.setFormat(e.target.value as Format)}
         >
           {Object.entries(formats).map(([id, f]) => (
             <option key={id} value={id}>
@@ -161,43 +142,46 @@ export const CodePanel = ({
             </option>
           ))}
         </select>
-        <Icon
-          active={preview}
-          title={preview ? 'Canvas' : 'Preview'}
-          onClick={() => result && setPreview(!preview)}
+        <IconButton
+          active={state.preview}
+          title={state.preview ? 'Canvas' : 'Preview'}
+          onClick={() => state.result && functions.setPreview(!state.preview)}
         >
           <Eye />
-        </Icon>
+        </IconButton>
         <Menu.Root>
           <Menu.Trigger aria-label='Code options' className='icon'>
             <Ellipsis />
           </Menu.Trigger>
-          <Menu.Portal container={document.querySelector('.app') as HTMLElement}>
+          <Menu.Portal container={menuContainer}>
             <Menu.Positioner align='end' className='menu-position' sideOffset={5}>
               <Menu.Popup className='layer-menu'>
-                <Menu.Item onClick={() => setLayout('exact')}>
-                  Exact layout {layout === 'exact' && <Check className='end' />}
+                <Menu.Item onClick={() => functions.setLayout('exact')}>
+                  Exact layout {state.layout === 'exact' && <Check className='end' />}
                 </Menu.Item>
-                <Menu.Item onClick={() => setLayout('adaptive')}>
-                  Adaptive layout {layout === 'adaptive' && <Check className='end' />}
+                <Menu.Item onClick={() => functions.setLayout('adaptive')}>
+                  Adaptive layout {state.layout === 'adaptive' && <Check className='end' />}
                 </Menu.Item>
-                <Menu.Item onClick={() => setWrap((v) => !v)}>
-                  Wrap lines {wrap && <Check className='end' />}
+                <Menu.Item onClick={() => functions.setWrap((v) => !v)}>
+                  Wrap lines {state.wrap && <Check className='end' />}
                 </Menu.Item>
                 <Menu.Separator />
                 <Menu.Item
                   onClick={() =>
                     copy(
-                      `npm run --silent cli -- export ${quote(path)} --node ${quote(
+                      `pnpm --silent run cli export ${quote(path)} --node ${quote(
                         node.id
-                      )} --framework ${formats[format].framework} --css ${cssOption(format)} --layout ${layout}`
+                      )} --framework ${formats[state.format].framework} --css ${cssOption(state.format)} --layout ${state.layout}`
                     )
                   }
                 >
                   <Terminal />
                   Copy CLI command
                 </Menu.Item>
-                <Menu.Item disabled={!result} onClick={() => result && download(result)}>
+                <Menu.Item
+                  disabled={!state.result}
+                  onClick={() => state.result && download(state.result)}
+                >
                   <Download />
                   Download ZIP
                 </Menu.Item>
@@ -206,23 +190,33 @@ export const CodePanel = ({
           </Menu.Portal>
         </Menu.Root>
       </div>
-      {result ? (
+      {state.result ? (
         <>
           <div className='code-files'>
-            <select aria-label='Source file' value={name} onChange={(e) => setFile(e.target.value)}>
+            <select
+              aria-label='Source file'
+              value={name}
+              onChange={(e) => functions.setFile(e.target.value)}
+            >
               {Object.keys(files).map((f) => (
                 <option key={f}>{f}</option>
               ))}
             </select>
-            <Icon title='Copy file' onClick={() => copy(files[name])}>
+            <IconButton title='Copy file' onClick={() => copy(files[name])}>
               <Copy />
-            </Icon>
+            </IconButton>
           </div>
           <Source file={name} source={files[name]} />
-          {preview && <Preview close={() => setPreview(false)} html={result.preview} node={node} />}
+          {state.preview && (
+            <Preview
+              close={() => functions.setPreview(false)}
+              html={state.result.preview}
+              node={node}
+            />
+          )}
         </>
       ) : (
-        <span>{error ? 'Could not generate code for this layer.' : 'Generating…'}</span>
+        <span>{state.error ? 'Could not generate code for this layer.' : 'Generating…'}</span>
       )}
     </div>
   );

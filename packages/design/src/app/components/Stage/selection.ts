@@ -1,4 +1,4 @@
-import type { Box, Point, SceneNode } from '../engine/scene.ts';
+import type { Box, Point, SceneNode } from '../../../engine/scene.ts';
 
 export function targetAt(hit?: SceneNode, selected?: SceneNode, deeper = false) {
   if (!hit) return;

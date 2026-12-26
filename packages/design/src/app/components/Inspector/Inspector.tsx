@@ -1,0 +1,116 @@
+import { Button } from '@base-ui/react/button';
+import { Copy, Frame, MessageSquare, Scan } from 'lucide-react';
+
+import type { Project, SceneNode } from '@/index';
+
+import { renderLayerIcon } from '@/app/components/LayerIcon';
+import { IconButton } from '@/components/ui/icon-button';
+
+interface InspectorProps {
+  n: SceneNode;
+  p: Project;
+  comment: () => void;
+  copy: (s: string) => void;
+}
+export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
+  const s = n.source;
+  const b = n.box;
+  const fmt = (n: number) => String(Math.round(n * 100) / 100);
+  const row = (name: string, value?: number | string) =>
+    value != null && (
+      <Button className='prop' onClick={() => copy(String(value))}>
+        <span>{name}</span>
+        <code>{value}</code>
+      </Button>
+    );
+  return (
+    <>
+      <section>
+        <h3 className='name'>
+          {renderLayerIcon(n)}
+          <span>{s.name}</span>
+          <IconButton title='Comment on layer' onClick={comment}>
+            <MessageSquare />
+          </IconButton>
+        </h3>
+        <small>
+          {s.type} · {n.id}
+        </small>
+      </section>
+      <section>
+        <h3>
+          Position <Scan />
+        </h3>
+        <div className='grid grid-cols-2 gap-2'>
+          {row('X', fmt(b.x - (n.parent?.box.x ?? 0)))}
+          {row('Y', fmt(b.y - (n.parent?.box.y ?? 0)))}
+        </div>
+      </section>
+      <section>
+        <h3>
+          Layout <Frame />
+        </h3>
+        <div className='grid grid-cols-2 gap-2'>
+          {row('W', fmt(b.width) + (s.layoutSizingHorizontal === 'HUG' ? ' Hug' : ''))}
+          {row('H', fmt(b.height) + (s.layoutSizingVertical === 'HUG' ? ' Hug' : ''))}
+        </div>
+        {row('Direction', s.layoutMode)}
+        {row('Gap', s.itemSpacing)}
+        {s.paddingTop != null &&
+          row('Padding', [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].join(' '))}
+      </section>
+      <section>
+        <h3>Appearance</h3>
+        {row('Opacity', `${fmt((s.opacity ?? 1) * 100)}%`)}
+        {row('Radius', s.cornerRadius ?? 0)}
+      </section>
+      {s.style && (
+        <section>
+          <h3>Typography</h3>
+          {row('Font', s.style.fontFamily)}
+          {row('Size', s.style.fontSize)}
+          {row('Weight', s.style.fontWeight)}
+          {row('Line height', s.style.lineHeightPx)}
+          {s.style.letterSpacing != null &&
+            row('Letter spacing', `${fmt(s.style.letterSpacing)} px`)}
+        </section>
+      )}
+      {n.fill && (
+        <section>
+          <h3>Fill</h3>
+          <Button className='prop fill' onClick={() => copy(n.fill!)}>
+            <code>
+              <em style={{ background: n.fill }} />
+              {n.fill}
+            </code>
+            <Copy />
+          </Button>
+        </section>
+      )}
+      {n.stroke && (
+        <section>
+          <h3>Stroke</h3>
+          {row('Color', n.stroke)}
+          {row('Width', s.strokeWeight)}
+        </section>
+      )}
+      {!!Object.keys(n.bindings).length && (
+        <section>
+          <h3>Variables</h3>
+          {Object.entries(n.bindings).map(([k, id]) => (
+            <div key={k}>{row(k, p.meta.variables[id]?.name ?? id)}</div>
+          ))}
+        </section>
+      )}
+      {s.componentId && (
+        <section>
+          <h3>Instance</h3>
+          {row('Component', s.componentId)}
+          {Object.entries(s.componentProperties ?? {}).map(([k, v]) => (
+            <div key={k}>{row(k, String(v.value))}</div>
+          ))}
+        </section>
+      )}
+    </>
+  );
+};
