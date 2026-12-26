@@ -1,4 +1,4 @@
-import { removeRequestsBaseUrl } from '@/bin/plugins/helpers';
+import { removeRequestsBaseUrl } from '@/bin/plugins/_helpers';
 
 import type { AxiosPlugin } from './types';
 

@@ -4,6 +4,7 @@ export * from './getRelativePath';
 export * from './getRequestBodyProperty';
 export * from './getRequestCallGenericResponse';
 export * from './getRequestErrorType';
+export * from './getRequestErrorTypeName';
 export * from './getRequestFilePath';
 export * from './getRequestInfo';
 export * from './getRequestParamsType';

@@ -1,6 +1,6 @@
 import ts from 'typescript';
 
-import { getRelativePath } from '@/bin/plugins/helpers';
+import { getRelativePath } from '@/bin/plugins/_helpers';
 
 interface GetImportRuntimeInstanceParams {
   folderPath: string;

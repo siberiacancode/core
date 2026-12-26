@@ -12,7 +12,7 @@ import {
   getRequestParamsType,
   getRequestReturnType,
   getRequestTypeImports
-} from '@/bin/plugins/helpers';
+} from '@/bin/plugins/_helpers';
 
 import type { FetchesPlugin } from '../types';
 
@@ -67,7 +67,7 @@ export const standaloneHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
       errorStatements.push(getRequestErrorType(requestName, requestErrorTypeName));
     }
 
-    // Promise<ApiResponse<RequestResponses, RequestErrors>>
+    // Promise<ApicraftResponse<RequestResponses, RequestErrors>>
     const requestReturnType = getRequestReturnType(requestInfo);
 
     // export const request = ({ path, body, query, config }) => ...
@@ -109,12 +109,12 @@ export const standaloneHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
   });
 
   // import type { FetchesRequestParams, ... } from '@siberiacancode/apicraft';
-  // import type { ApiResponse, ApiError } from './instance.gen';
-  const importApicraftTypes = getRequestTypeImports(
+  // import type { ApicraftResponse, ApicraftError } from './instance.gen';
+  const importApicraftTypes = getRequestTypeImports({
     plugin,
-    requestsFolderPath,
-    !!errorStatements.length
-  );
+    folderPath: requestsFolderPath,
+    hasErrors: !!errorStatements.length
+  });
 
   // import type { RequestData, RequestResponses, RequestErrors, ... } from './types.gen';
   const importTypes = getImportTypes({
@@ -136,5 +136,5 @@ export const standaloneHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
   requestsFile.add(importInstance);
   requestsFile.add(...typeStatements);
   requestsFile.add(...errorStatements);
-  requestStatements.forEach((statement) => requestsFile.add(statement));
+  requestsFile.add(...requestStatements);
 };

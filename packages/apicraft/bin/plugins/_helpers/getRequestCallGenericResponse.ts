@@ -2,6 +2,8 @@ import ts from 'typescript';
 
 import type { GetRequestInfoResult } from './getRequestInfo';
 
+import { APICRAFT_TYPE_NAMES } from '../_constants';
+
 interface GetRequestCallGenericResponseParams {
   requestErrorTypeName: string;
   requestInfo: GetRequestInfoResult;
@@ -17,7 +19,7 @@ export const getRequestCallGenericResponse = ({
 
   if (requestInfo.hasSuccessResponse && !requestInfo.hasErrorResponse) {
     return [
-      ts.factory.createTypeReferenceNode(ts.factory.createIdentifier('ApiResponse'), [
+      ts.factory.createTypeReferenceNode(APICRAFT_TYPE_NAMES.response, [
         ts.factory.createTypeReferenceNode(
           ts.factory.createIdentifier(requestResponseTypeName),
           undefined
@@ -28,7 +30,7 @@ export const getRequestCallGenericResponse = ({
 
   if (requestInfo.hasErrorResponse && !requestInfo.hasSuccessResponse) {
     return [
-      ts.factory.createTypeReferenceNode(ts.factory.createIdentifier('ApiResponse'), [
+      ts.factory.createTypeReferenceNode(APICRAFT_TYPE_NAMES.response, [
         ts.factory.createTypeReferenceNode(ts.factory.createIdentifier('never'), undefined),
         ts.factory.createTypeReferenceNode(
           ts.factory.createIdentifier(requestErrorTypeName),
@@ -40,7 +42,7 @@ export const getRequestCallGenericResponse = ({
 
   return [
     ts.factory.createUnionTypeNode([
-      ts.factory.createTypeReferenceNode(ts.factory.createIdentifier('ApiResponse'), [
+      ts.factory.createTypeReferenceNode(APICRAFT_TYPE_NAMES.response, [
         ts.factory.createTypeReferenceNode(
           ts.factory.createIdentifier(requestResponseTypeName),
           undefined

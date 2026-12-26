@@ -6,7 +6,7 @@ import process from 'node:process';
 
 import type { Dependency } from '@/bin/helpers';
 
-import { getConfig, installDependencies } from '@/bin/helpers';
+import { getConfig, getRuntimeInstancePath, installDependencies } from '@/bin/helpers';
 
 import type { ApicraftOption, GenerateApicraftOption, InstanceName } from './schemas';
 
@@ -64,7 +64,9 @@ export const generate = {
         const generateOutput =
           typeof option.output === 'string' ? option.output : option.output.path;
         const runtimeInstancePath =
-          typeof option.instance === 'object' ? option.instance.runtimeInstancePath : undefined;
+          typeof option.instance === 'object'
+            ? getRuntimeInstancePath(option.instance.runtimeInstancePath)
+            : undefined;
 
         if (matchInstance('axios')) {
           dependencies.add('axios');
@@ -132,7 +134,7 @@ export const generate = {
               generateOutput,
               exportFromIndex: true,
               ...(typeof fakerPlugin === 'object' && {
-                runtimeInstancePath: fakerPlugin.runtimeInstancePath
+                runtimeInstancePath: getRuntimeInstancePath(fakerPlugin.runtimeInstancePath)
               })
             })
           );

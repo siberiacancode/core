@@ -2,7 +2,7 @@ import type { IR } from '@hey-api/openapi-ts';
 
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
+import type { GetRequestInfoResult } from '@/bin/plugins/_helpers';
 
 interface GetFetchesRequestParameterDeclarationParams {
   request: IR.OperationObject;

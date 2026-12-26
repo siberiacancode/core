@@ -2,7 +2,7 @@ import ts from 'typescript';
 
 import type { TanstackPlugin } from '../types';
 
-import { capitalize } from '../../helpers';
+import { capitalize } from '../../_helpers';
 
 interface GetHookDataTypeParams {
   plugin: TanstackPlugin['Instance'];

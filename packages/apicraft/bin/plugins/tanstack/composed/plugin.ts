@@ -1,4 +1,4 @@
-import { generateRequestName, getRequestFilePath, getRequestInfo } from '@/bin/plugins/helpers';
+import { generateRequestName, getRequestFilePath, getRequestInfo } from '@/bin/plugins/_helpers';
 
 import type { TanstackPlugin } from '../types';
 

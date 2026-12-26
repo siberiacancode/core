@@ -1,7 +1,7 @@
 import nodePath from 'node:path';
 import ts from 'typescript';
 
-import { getRuntimeInstanceStatements } from '@/bin/plugins/helpers';
+import { getRuntimeInstanceStatements } from '@/bin/plugins/_helpers';
 
 import type { AxiosPlugin } from '../types';
 

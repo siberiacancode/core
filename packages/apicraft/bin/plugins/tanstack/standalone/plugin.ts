@@ -9,7 +9,7 @@ import {
   getImportTypes,
   getRequestErrorTypeName,
   getRequestInfo
-} from '@/bin/plugins/helpers';
+} from '@/bin/plugins/_helpers';
 
 import type { TanstackPlugin } from '../types';
 

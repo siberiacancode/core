@@ -2,10 +2,10 @@ import type { IR } from '@hey-api/openapi-ts';
 
 import ts from 'typescript';
 
-import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
+import type { GetRequestInfoResult } from '@/bin/plugins/_helpers';
 import type { ApicraftOption } from '@/bin/schemas';
 
-import { buildRequestParamsPath, getRequestBodyProperty } from '@/bin/plugins/helpers';
+import { buildRequestParamsPath, getRequestBodyProperty } from '@/bin/plugins/_helpers';
 
 interface GetAxiosRequestCallExpressionParams {
   groupBy: ApicraftOption['groupBy'];

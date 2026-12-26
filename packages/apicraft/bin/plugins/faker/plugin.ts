@@ -3,7 +3,7 @@ import type ts from 'typescript';
 
 import nodePath from 'node:path';
 
-import { getApicraftImport, getImportTypes, getSchemaTypeName } from '@/bin/plugins/helpers';
+import { getApicraftImport, getImportTypes, getSchemaTypeName } from '@/bin/plugins/_helpers';
 
 import type { FakerPlugin } from './types';
 
