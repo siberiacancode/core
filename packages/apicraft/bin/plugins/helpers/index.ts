@@ -1,6 +1,7 @@
 export * from './buildRequestParamsPath';
 export * from './capitalize';
 export * from './getRelativePath';
+export * from './getRequestBodyProperty';
 export * from './getRequestCallGenericResponse';
 export * from './getRequestErrorTypeName';
 export * from './getRequestFilePath';

@@ -5,7 +5,7 @@ import ts from 'typescript';
 import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
 import type { ApicraftOption } from '@/bin/schemas';
 
-import { buildRequestParamsPath } from '@/bin/plugins/helpers';
+import { buildRequestParamsPath, getRequestBodyProperty } from '@/bin/plugins/helpers';
 
 interface GetFetchesRequestCallExpressionParams {
   groupBy: ApicraftOption['groupBy'];
@@ -40,14 +40,7 @@ export const getFetchesRequestCallExpression = ({
         : ts.factory.createStringLiteral(request.path),
       ts.factory.createObjectLiteralExpression(
         [
-          ...(request.body
-            ? [
-                ts.factory.createShorthandPropertyAssignment(
-                  ts.factory.createIdentifier('body'),
-                  undefined
-                )
-              ]
-            : []),
+          ...getRequestBodyProperty(request.body, requestInfo.bodySerializer, 'body'),
           ...(request.parameters?.query
             ? [
                 ts.factory.createShorthandPropertyAssignment(

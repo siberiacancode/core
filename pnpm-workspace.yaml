@@ -10,20 +10,4 @@ allowBuilds:
   esbuild: true
   lefthook: true
 minimumReleaseAgeExclude:
-  - '@eslint-react/ast@5.18.2 || 5.20.0'
-  - '@eslint-react/core@5.18.2 || 5.20.0'
-  - '@eslint-react/eslint-plugin@5.18.2 || 5.20.0'
-  - '@eslint-react/eslint@5.18.2 || 5.20.0'
-  - '@eslint-react/jsx@5.18.2 || 5.20.0'
-  - '@eslint-react/shared@5.18.2 || 5.20.0'
-  - '@eslint-react/var@5.18.2 || 5.20.0'
-  - eslint-plugin-react-dom@5.18.2 || 5.20.0
-  - eslint-plugin-react-jsx@5.18.2 || 5.20.0
-  - eslint-plugin-react-naming-convention@5.18.2 || 5.20.0
-  - eslint-plugin-react-rsc@5.18.2 || 5.20.0
-  - eslint-plugin-react-web-api@5.18.2 || 5.20.0
-  - eslint-plugin-react-x@5.18.2 || 5.20.0
-  - eslint@10.11.0
-  - '@siberiacancode/eslint@2.19.0 || 2.19.1'
-  - mock-config-server@5.0.0-beta.7
-  - '@siberiacancode/oxfmt@1.0.1'
+  - '@siberiacancode/fetches@1.15.0'
