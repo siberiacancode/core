@@ -1,8 +1,15 @@
-[![Core Design — Local-first. Figma-native. AI-ready.](https://raw.githubusercontent.com/siberiacancode/core/main/packages/design/assets/banner.png)](https://siberiacancode.dev/docs/design/)
-
-# Core Design
+<div align="center">
+  <a href="https://siberiacancode.dev/docs/design/">
+    <picture>
+      <img alt="Core Design logo" src="https://siberiacancode.dev/branding/design.png" height="128">
+    </picture>
+  </a>
+  <h1>Core Design</h1>
+</div>
 
 Inspect Figma layers locally, share a static viewer or export a selection to HTML, React or Vue. Use the CLI to give a coding agent the exact layer JSON and assets it needs.
+
+[![Core Design — Local-first. Figma-native. AI-ready.](https://raw.githubusercontent.com/siberiacancode/core/main/packages/design/assets/banner.png)](https://siberiacancode.dev/docs/design/)
 
 ## Documentation
 
@@ -21,8 +28,6 @@ npx core-design ui design --open
 ```
 
 Select a layer and open **Code** to preview or download the source.
-
-![Selecting the logo and inspecting its React code](https://raw.githubusercontent.com/siberiacancode/core/main/packages/design/assets/preview.gif)
 
 ## React
 
