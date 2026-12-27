@@ -1,7 +1,6 @@
 import { Button } from '@base-ui/react/button';
 import { Tabs } from '@base-ui/react/tabs';
 import {
-  ArrowUp,
   Check,
   ChevronDown,
   ChevronUp,
@@ -32,6 +31,7 @@ import { hex, resolveVariable } from '@/index';
 
 import type { UseWorkspaceParams } from './hooks';
 
+import { CommentEntry } from './CommentEntry';
 import { useWorkspace } from './hooks';
 
 export const Workspace = (props: UseWorkspaceParams) => {
@@ -264,36 +264,15 @@ export const Workspace = (props: UseWorkspaceParams) => {
                   ))}
                 </div>
               )}
-              <div className='entry'>
-                <textarea
-                  autoFocus
-                  key={active?.id ?? 'new'}
-                  disabled={state.busy}
-                  maxLength={5000}
-                  placeholder={state.draft ? 'Write a comment…' : 'Reply…'}
-                  rows={2}
-                  value={state.text}
-                  onChange={(e) => functions.setText(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape') {
-                      e.preventDefault();
-                      functions.dismiss();
-                    }
-                    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                      e.preventDefault();
-                      functions.submit();
-                    }
-                  }}
-                />
-                <Button
-                  aria-label={state.draft ? 'Post comment' : 'Reply'}
-                  className='icon active'
-                  disabled={state.busy || !state.text.trim()}
-                  onClick={functions.submit}
-                >
-                  <ArrowUp />
-                </Button>
-              </div>
+              <CommentEntry
+                key={JSON.stringify([p.key, state.pageId, active?.id])}
+                busy={state.busy}
+                initialText={state.initialText}
+                isDraft={!!state.draft}
+                onChange={functions.updateText}
+                onDismiss={functions.dismiss}
+                onSubmit={functions.submit}
+              />
             </section>
           ) : null
         }

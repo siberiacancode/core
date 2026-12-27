@@ -9,6 +9,11 @@ import type {
   StrokeWeights
 } from '@figma/rest-api-spec';
 
+import type { Animation } from './animations.ts';
+import type { Issue } from './validate.ts';
+
+import { createPluginResolver } from '../plugins/index.ts';
+import { createVariantAnimator } from './animations.ts';
 import { measureHugText } from './fonts.ts';
 import { imageBytes } from './images.ts';
 import { layoutInstance, move } from './layout.ts';
@@ -82,8 +87,12 @@ export interface Layer {
   imageKey?: string;
   individualStrokeWeights?: StrokeWeights;
   interactions?: {
-    trigger: { type: string } | null;
-    actions?: { navigation?: string; destinationId?: string | null }[];
+    trigger: { type: string; timeout?: number } | null;
+    actions?: {
+      transition?: { type: string; duration?: number; easing?: { type: string } } | null;
+      navigation?: string;
+      destinationId?: string | null;
+    }[];
   }[];
   itemSpacing?: number;
   layoutAlign?: 'CENTER' | 'INHERIT' | 'MAX' | 'MIN' | 'STRETCH';
@@ -108,6 +117,8 @@ export interface Layer {
   primaryAxisSizingMode?: string;
   radialGradient?: { x: number; y: number; radius: number; stops: [number, string][] };
   rectangleCornerRadii?: number[];
+  rotation?: number;
+  sharedPluginData?: Record<string, Record<string, string>>;
   strokeAlign?: 'CENTER' | 'INSIDE' | 'OUTSIDE';
   strokeGeometry?: { path: string }[];
   strokes?: Paint[];
@@ -168,6 +179,7 @@ export function hex(c: RGBA, alpha = 1) {
     .toUpperCase()}`;
 }
 export interface SceneNode {
+  animation?: Animation;
   bindings: Record<string, string>;
   box: Box;
   children: SceneNode[];
@@ -198,6 +210,8 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
     Object.entries(file.images ?? {}).map(([key, value]) => [key, imageBytes(value)])
   );
   const index = new Map<string, Layer>();
+  const animateVariants = createVariantAnimator(index);
+  const resolvePlugins = createPluginResolver();
   const sets = new Map<string, Layer>();
   const componentPages = new Map<string, string>();
   function collect(n: Layer, pageId?: string) {
@@ -213,6 +227,7 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
   const pageScene = (pageId: string, selection: Modes = {}) => {
     const byId = new Map<string, SceneNode>();
     const warnings = new Set<string>();
+    const pluginIssues = new Map<string, Issue>();
     const page = index.get(pageId);
     if (page?.type !== 'CANVAS') throw new Error('Page not found');
     function visit(
@@ -385,12 +400,28 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
         (box.width !== original?.width || box.height !== original?.height);
       if (!b && ['HORIZONTAL', 'VERTICAL'].includes(s.layoutMode ?? '')) layout(n);
       else if (resized) layoutInstance(n);
+      resolvePlugins(n, raw, master, pluginIssues);
+      if (definition?.interactions?.some((i) => i.trigger?.type === 'AFTER_TIMEOUT'))
+        animateVariants(n, definition);
       return n;
     }
     const roots = (page.children ?? []).map((n) =>
       visit(n, { ...selection, ...page.explicitVariableModes })
     );
-    return { roots, byId, warnings: [...warnings], box: bounds(roots) };
+    const issues: Issue[] = [...warnings].map((message) => ({
+      severity: 'warning',
+      path: 'document',
+      nodeId: page.id,
+      message
+    }));
+    issues.push(...pluginIssues.values());
+    return {
+      roots,
+      byId,
+      issues,
+      warnings: issues.map((issue) => issue.message),
+      box: bounds(roots)
+    };
   };
   return { pages, pageScene, componentPages, variables: meta };
 };

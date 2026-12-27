@@ -1,0 +1,267 @@
+{
+  "document": {
+    "id": "file",
+    "type": "DOCUMENT",
+    "name": "Loading",
+    "children": [
+      {
+        "id": "Demo",
+        "name": "Demo",
+        "type": "CANVAS",
+        "children": [
+          {
+            "id": "Loading",
+            "name": "Loading",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 302,
+              "height": 40
+            },
+            "cornerRadius": 8,
+            "fills": [],
+            "children": [
+              {
+                "id": "Skeleton",
+                "name": "Skeleton",
+                "type": "INSTANCE",
+                "absoluteBoundingBox": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 120,
+                  "height": 24
+                },
+                "cornerRadius": 8,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.23,
+                      "g": 0.34,
+                      "b": 0.96,
+                      "a": 1
+                    }
+                  }
+                ],
+                "componentId": "Visible"
+              },
+              {
+                "id": "Spin",
+                "name": "Spin",
+                "type": "RECTANGLE",
+                "absoluteBoundingBox": {
+                  "x": 150,
+                  "y": 0,
+                  "width": 28,
+                  "height": 28
+                },
+                "cornerRadius": 8,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.23,
+                      "g": 0.34,
+                      "b": 0.96,
+                      "a": 1
+                    }
+                  }
+                ],
+                "sharedPluginData": {
+                  "design-animations": {
+                    "animation": "spin 1s linear infinite"
+                  }
+                }
+              },
+              {
+                "id": "Jump",
+                "name": "Jump",
+                "type": "ELLIPSE",
+                "absoluteBoundingBox": {
+                  "x": 210,
+                  "y": 0,
+                  "width": 24,
+                  "height": 24
+                },
+                "cornerRadius": 8,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.23,
+                      "g": 0.34,
+                      "b": 0.96,
+                      "a": 1
+                    }
+                  }
+                ],
+                "sharedPluginData": {
+                  "design-animations": {
+                    "animation": "jump 1s ease infinite",
+                    "keyframes": "@keyframes jump { 50% { translate: 0 12px; } }"
+                  }
+                }
+              },
+              {
+                "id": "MorphInstance",
+                "name": "Morph instance",
+                "type": "INSTANCE",
+                "componentId": "Morph",
+                "absoluteBoundingBox": {
+                  "x": 270,
+                  "y": 0,
+                  "width": 28,
+                  "height": 28
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Components",
+        "name": "Components",
+        "type": "CANVAS",
+        "children": [
+          {
+            "id": "Pulse",
+            "name": "Pulse",
+            "type": "COMPONENT_SET",
+            "absoluteBoundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 264,
+              "height": 24
+            },
+            "cornerRadius": 8,
+            "fills": [],
+            "children": [
+              {
+                "id": "Visible",
+                "name": "Visible",
+                "type": "COMPONENT",
+                "absoluteBoundingBox": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 120,
+                  "height": 24
+                },
+                "cornerRadius": 8,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.23,
+                      "g": 0.34,
+                      "b": 0.96,
+                      "a": 1
+                    }
+                  }
+                ],
+                "opacity": 1,
+                "interactions": [
+                  {
+                    "trigger": {
+                      "type": "AFTER_TIMEOUT",
+                      "timeout": 50
+                    },
+                    "actions": [
+                      {
+                        "type": "NODE",
+                        "navigation": "CHANGE_TO",
+                        "destinationId": "Dimmed",
+                        "transition": {
+                          "type": "SMART_ANIMATE",
+                          "duration": 750,
+                          "easing": {
+                            "type": "EASE_IN_AND_OUT"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "Dimmed",
+                "name": "Dimmed",
+                "type": "COMPONENT",
+                "absoluteBoundingBox": {
+                  "x": 144,
+                  "y": 0,
+                  "width": 120,
+                  "height": 24
+                },
+                "cornerRadius": 8,
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.23,
+                      "g": 0.34,
+                      "b": 0.96,
+                      "a": 1
+                    }
+                  }
+                ],
+                "opacity": 0.25,
+                "interactions": [
+                  {
+                    "trigger": {
+                      "type": "AFTER_TIMEOUT",
+                      "timeout": 50
+                    },
+                    "actions": [
+                      {
+                        "type": "NODE",
+                        "navigation": "CHANGE_TO",
+                        "destinationId": "Visible",
+                        "transition": {
+                          "type": "SMART_ANIMATE",
+                          "duration": 750,
+                          "easing": {
+                            "type": "EASE_IN_AND_OUT"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Morph",
+            "name": "Morph",
+            "type": "COMPONENT",
+            "absoluteBoundingBox": {
+              "x": 300,
+              "y": 0,
+              "width": 28,
+              "height": 28
+            },
+            "cornerRadius": 5,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 0.23,
+                  "g": 0.34,
+                  "b": 0.96,
+                  "a": 1
+                }
+              }
+            ],
+            "sharedPluginData": {
+              "design-animations": {
+                "animation": "morph 1.6s ease-in-out infinite",
+                "keyframes": "@keyframes morph { 50% { border-radius: 50%; scale: 0.65; background-color: #9B51E0; } }"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

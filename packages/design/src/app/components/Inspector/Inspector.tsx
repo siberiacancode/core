@@ -6,7 +6,19 @@ import type { Project, SceneNode } from '@/index';
 import { renderLayerIcon } from '@/app/components/LayerIcon';
 import { features } from '@/app/features';
 import { IconButton } from '@/components/ui/icon-button';
+import { isComponentDefinition } from '@/engine/animations';
 import { gradient } from '@/engine/paints';
+
+function formatKeyframes(name: string, frames: string) {
+  const blocks = Array.from(frames.matchAll(/([^{]+)\{([^}]+)\}/g), ([, selector, body]) => {
+    const declarations = body
+      .split(';')
+      .map((value) => value.trim())
+      .filter(Boolean);
+    return `  ${selector.trim()} {\n    ${declarations.join(';\n    ')};\n  }`;
+  });
+  return `@keyframes ${name} {\n${blocks.join('\n')}\n}`;
+}
 
 interface InspectorProps {
   n: SceneNode;
@@ -16,6 +28,10 @@ interface InspectorProps {
 }
 export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
   const s = n.source;
+  const animation = n.animation;
+  const origin = animation?.origin;
+  const animationName = origin?.type === 'plugin' ? origin.name : 'motion';
+  const keyframes = animation && formatKeyframes(animationName, animation.frames);
   const b = n.box;
   const fill = n.fill ?? gradient(s, b);
   const weights = s.individualStrokeWeights;
@@ -70,6 +86,37 @@ export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
         {row('Opacity', `${fmt((s.opacity ?? 1) * 100)}%`)}
         {row('Radius', s.cornerRadius ?? 0)}
       </section>
+      {animation && origin && keyframes && (
+        <section>
+          <h3>Animation</h3>
+          {origin.type === 'figma' ? (
+            <>
+              {row('Source', 'Figma')}
+              {row('Variants', origin.variants.join(' → '))}
+              {row(origin.loop ? 'Cycle' : 'Duration', `${origin.duration} ms`)}
+              {row('Repeat', origin.loop ? 'Infinite' : 'Once')}
+            </>
+          ) : (
+            <>
+              {row('Source', 'design-animations')}
+              {row(origin.custom ? 'Custom' : 'Preset', origin.name)}
+              {row('Timing', animation.timing)}
+            </>
+          )}
+          {isComponentDefinition(n) && <small>Static here. Plays on instances.</small>}
+          <details className='animation-frames'>
+            <summary>CSS keyframes</summary>
+            <Button
+              aria-label='Copy CSS keyframes'
+              className='prop'
+              onClick={() => copy(keyframes)}
+            >
+              <code>{keyframes}</code>
+              <Copy />
+            </Button>
+          </details>
+        </section>
+      )}
       {s.style && (
         <section>
           <h3>Typography</h3>

@@ -833,9 +833,16 @@ main:has(.comment-mode) .outlineBox {
   white-space: nowrap;
   letter-spacing: 0;
 }
+.animation-frames code {
+  white-space: pre-wrap;
+  text-align: left;
+  min-width: 0;
+}
+.animation-frames,
 .export details {
   margin-top: 10px;
 }
+.animation-frames summary,
 .export summary {
   cursor: pointer;
   color: var(--muted);
