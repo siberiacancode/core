@@ -14,6 +14,7 @@ import {
   SlidersHorizontal,
   X
 } from 'lucide-react';
+import { createPortal } from 'react-dom';
 
 import { CodePanel } from '@/app/components/CodePanel';
 import { CommentByline } from '@/app/components/CommentByline';
@@ -48,7 +49,7 @@ export const Workspace = (props: UseWorkspaceParams) => {
   const { active, removed, selected } = state;
   return (
     <div className='workspace'>
-      {p.fontCss && <style data-design-fonts=''>{p.fontCss}</style>}
+      {p.fontCss && createPortal(<style data-design-fonts=''>{p.fontCss}</style>, document.head)}
       {state.menu && selected && (
         <LayerMenu
           nodes={
@@ -217,6 +218,7 @@ export const Workspace = (props: UseWorkspaceParams) => {
       <Stage
         key={state.pageId}
         {...{
+          rendered: props.rendered,
           scene: state.scene,
           openMenu: functions.openMenu,
           selection: state.selection,

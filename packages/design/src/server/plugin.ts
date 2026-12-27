@@ -101,7 +101,8 @@ export function design(directory = 'designs', filename?: string, fonts?: string)
   return {
     name: 'local-design',
     configResolved(config) {
-      embedProjects = config.command === 'build' && !['package', 'static'].includes(config.mode);
+      embedProjects =
+        config.command === 'build' && !['package', 'react', 'static'].includes(config.mode);
     },
     resolveId(id) {
       if (id === 'virtual:designs') return `\0${id}`;

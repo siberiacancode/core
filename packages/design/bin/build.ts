@@ -51,22 +51,37 @@ export const build = {
     if (
       managed &&
       (!files.some((e) => e.name === 'core-design.json') ||
-        files.some((e) => !e.isFile() || !/^(?:core-design|\d+)\.json$/.test(e.name)))
+        files.some(
+          (e) => !e.isFile() || !/^(?:core-design|\d+(?:\.(?:images|fonts))?)\.json$/.test(e.name)
+        ))
     )
       throw new Error('Unexpected files in output directory');
     const { staticViewer } = await import('../src/server/viewer.ts');
     const html = await staticViewer();
-    const manifest = projects.map(({ key, file }, index) => ({
-      key,
-      name: file.name,
-      path: `./projects/${index}.json`
-    }));
-    for (const [index, project] of projects.entries())
-      await writeFile(join(data, `${index}.json`), JSON.stringify(project));
-    await writeFile(join(data, 'core-design.json'), JSON.stringify(manifest));
+    const remaining = new Set(files.map((file) => file.name));
+    const write = async (name: string, value: unknown) => {
+      await writeFile(join(data, name), JSON.stringify(value));
+      remaining.delete(name);
+      return `./projects/${name}`;
+    };
+    const manifest = [];
+    for (const [index, project] of projects.entries()) {
+      const {
+        file: { images, ...file },
+        fontCss,
+        ...info
+      } = project;
+      manifest.push({
+        key: info.key,
+        name: file.name,
+        path: await write(`${index}.json`, { ...info, file }),
+        images: images && (await write(`${index}.images.json`, images)),
+        fonts: fontCss ? await write(`${index}.fonts.json`, fontCss) : undefined
+      });
+    }
+    await write('core-design.json', manifest);
     await writeFile(join(output, 'index.html'), html);
-    for (const file of files)
-      if (Number.parseInt(file.name, 10) >= projects.length) await unlink(join(data, file.name));
+    for (const name of remaining) await unlink(join(data, name));
     print({ out: output, projects: projects.length });
   }
 };

@@ -1,29 +1,34 @@
 import { useLocalStorage } from '@siberiacancode/reactuse';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import snapshot from 'virtual:designs';
 
+import type { Phase, ProjectEntry } from '@/app/loader/load';
 import type { Project, Thread } from '@/index';
+import type { DesignProps } from '@/react';
 
 import { features, localServer } from '@/app/features';
+import { readManifest } from '@/app/loader/load';
+import { startLoading } from '@/app/loader/start';
 
-interface ProjectEntry {
-  key: string;
-  name: string;
-  path: string;
-}
-
-const readJson = async <T>(path: string, signal: AbortSignal): Promise<T> => {
-  const response = await fetch(path, { signal });
-  if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
-  return response.json();
-};
-
-export const useApp = () => {
+export const useApp = ({ src, onError, onReady }: Partial<DesignProps>) => {
   const [projects, setProjects] = useState<Project[]>(snapshot);
   const [manifest, setManifest] = useState<ProjectEntry[]>([]);
   const [key, setKey] = useState(() => new URLSearchParams(location.search).get('project') ?? '');
   const [error, setError] = useState('');
+  const [phase, setPhase] = useState<Phase>(
+    src || localServer || import.meta.env.MODE === 'static' ? 'opening' : 'drawing'
+  );
+  const [ready, setReady] = useState<Project['file']>();
+  const callbacksRef = useRef({ onReady, onError });
+  useEffect(() => {
+    callbacksRef.current = { onReady, onError };
+  }, [onReady, onError]);
   const { value: dark = false, set: setDark } = useLocalStorage<boolean>('core.design.dark', false);
+  const manifestUrl = src?.split(/[?#]/)[0].endsWith('core-design.json')
+    ? src
+    : import.meta.env.MODE === 'static'
+      ? './projects/core-design.json'
+      : undefined;
   const entry = manifest.find((p) => p.key === key) ?? manifest[0];
   const current = entry
     ? projects.find((p) => p.key === entry.key)
@@ -31,60 +36,84 @@ export const useApp = () => {
   const options = manifest.length
     ? manifest
     : projects.map((p) => ({ key: p.key, name: p.file?.name ?? p.key }));
+  const failure = error || current?.error;
   useEffect(() => {
-    if (import.meta.env.MODE !== 'static') return;
+    if (failure) callbacksRef.current.onError?.(new Error(failure));
+  }, [failure]);
+  const file = current?.file;
+  const rendered = useCallback(() => {
+    if (!file || file === ready) return;
+    setReady(file);
+    callbacksRef.current.onReady?.();
+  }, [file, ready]);
+  useEffect(() => {
+    if (!manifestUrl) return;
     const controller = new AbortController();
-    const { signal } = controller;
-    async function load() {
-      try {
-        if (entry) {
-          const project = await readJson<Project>(entry.path, signal);
-          if (!signal.aborted) {
-            setError('');
-            setProjects([project]);
-          }
-        } else {
-          const list = await readJson<ProjectEntry[]>('./projects/core-design.json', signal);
-          if (!signal.aborted) setManifest(list);
-        }
-      } catch (e) {
-        if (!signal.aborted) setError(String(e));
-      }
-    }
-    load();
+    readManifest(manifestUrl, controller.signal)
+      .then((list) => {
+        if (!controller.signal.aborted) setManifest(list);
+      })
+      .catch((e) => {
+        if (!controller.signal.aborted) setError(String(e));
+      });
     return () => controller.abort();
-  }, [entry]);
+  }, [manifestUrl]);
   useEffect(() => {
-    if (!localServer) return;
-    let seq = 0;
-    async function reload() {
-      const ticket = ++seq;
-      try {
-        const res = await fetch('/__design');
-        if (!res.ok) throw new Error(await res.text());
-        const data = await res.json();
-        if (ticket === seq) setProjects(data);
-      } catch (e) {
-        setError(String(e));
-      }
+    if (manifestUrl && !entry) return;
+    const source =
+      entry && manifestUrl
+        ? {
+            kind: 'build' as const,
+            url: new URL('../', new URL(manifestUrl, document.baseURI)).href,
+            entry
+          }
+        : src
+          ? {
+              kind: 'document' as const,
+              url: new URL(
+                src.split(/[?#]/)[0].endsWith('.json')
+                  ? src
+                  : `${src.replace(/\/$/, '')}/document.json`,
+                document.baseURI
+              ).href
+            }
+          : localServer
+            ? { kind: 'local' as const, url: new URL('/__design', location.href).href }
+            : undefined;
+    if (!source) return;
+    let cancel: (() => void) | undefined;
+    function reload() {
+      if (!source) return;
+      cancel?.();
+      cancel = startLoading(source, {
+        progress: setPhase,
+        loaded(data) {
+          setError('');
+          setPhase('drawing');
+          setProjects(data);
+        },
+        failed: setError
+      });
     }
     reload();
-    if (!features.liveReload) return;
     let hot = import.meta.hot;
     let disposed = false;
-    if (import.meta.env.MODE === 'package') {
-      const clientPath = '/@vite/client';
-      import(/* @vite-ignore */ clientPath).then(({ createHotContext }) => {
-        if (disposed) return;
-        hot = createHotContext('/design');
-        hot?.on('design-change', reload);
-      });
-    } else hot?.on('design-change', reload);
+    if (features.liveReload && source.kind === 'local') {
+      if (import.meta.env.MODE === 'package') {
+        const clientPath = '/@vite/client';
+        import(/* @vite-ignore */ clientPath).then(({ createHotContext }) => {
+          if (disposed) return;
+          hot = createHotContext('/design');
+          hot?.on('design-change', reload);
+        });
+      } else hot?.on('design-change', reload);
+    }
     return () => {
       disposed = true;
+      cancel?.();
       hot?.off('design-change', reload);
     };
-  }, []);
+  }, [entry, manifestUrl, src]);
   async function save(threads: Thread[]) {
     if (!features.comments || !current || !localServer) return;
     const p = { ...current, threads };
@@ -113,13 +142,26 @@ export const useApp = () => {
     state: {
       options,
       selectedKey: entry?.key ?? current?.key,
-      loading: import.meta.env.MODE === 'static' && !current && !error,
+      phase,
+      loading: !failure && (file ? file !== ready : phase !== 'drawing' || !!entry),
       error,
       dark,
       current,
       left,
       right
     },
-    functions: { setKey, setDark, save, setLeft, setRight }
+    functions: {
+      rendered,
+      setError,
+      setKey: (key: string) => {
+        setKey(key);
+        setError('');
+        setPhase('opening');
+      },
+      setDark,
+      save,
+      setLeft,
+      setRight
+    }
   };
 };

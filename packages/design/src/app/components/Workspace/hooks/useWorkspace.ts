@@ -6,6 +6,7 @@ import type { Modes, Project, Target, Thread } from '@/index';
 import { copyData } from '@/app/components/LayerMenu';
 import { last } from '@/app/components/Workspace/last';
 import { features } from '@/app/features';
+import { useViewerRoot } from '@/app/root';
 import { createDesignProject } from '@/index';
 
 export interface UseWorkspaceParams {
@@ -15,6 +16,8 @@ export interface UseWorkspaceParams {
   p: Project;
   right: boolean;
   closeLeft: () => void;
+  failed: (message: string) => void;
+  rendered: () => void;
   save: (t: Thread[]) => Promise<void>;
   showLeft: () => void;
   showRight: () => void;
@@ -24,6 +27,7 @@ export interface UseWorkspaceParams {
 const draftCache = new Map<string, { draft?: Target; thread: string; text: string }>();
 
 export const useWorkspace = ({
+  failed,
   showLeft,
   p,
   save,
@@ -32,6 +36,7 @@ export const useWorkspace = ({
   closeLeft,
   switchInspector
 }: UseWorkspaceParams) => {
+  const root = useViewerRoot();
   const { copy: writeClipboard } = useCopy();
   const [menu, setMenu] = useState<{ x: number; y: number }>();
   const [controls, setControls] = useState<HTMLDivElement | null>(null);
@@ -61,6 +66,9 @@ export const useWorkspace = ({
     }
     // eslint-disable-next-line react/exhaustive-deps -- Recompute HUG metrics when local fonts load.
   }, [project, pageId, modes, fontRevision]);
+  useEffect(() => {
+    if (typeof result === 'string') failed(result);
+  }, [result, failed]);
   const [ids, setIds] = useState<string[]>(() => (initial?.id ? [initial.id] : []));
   const [focus, setFocus] = useState<{ id: string; zoom?: boolean }>(() => ({
     id: initial?.id ?? '',
@@ -89,7 +97,7 @@ export const useWorkspace = ({
   }, [draftKey, text, draft, thread]);
   function keepDraft() {
     if (!text.trim()) return false;
-    document.querySelector<HTMLTextAreaElement>('.compose textarea')?.focus();
+    root.querySelector<HTMLTextAreaElement>('.compose textarea')?.focus();
     setMessage('Send or close the current comment first');
     return true;
   }
@@ -107,6 +115,7 @@ export const useWorkspace = ({
     });
   }
   useWindowEvent('keydown', (e) => {
+    if (root !== document && e.target !== document.body && !e.composedPath().includes(root)) return;
     if ((e.ctrlKey || e.metaKey) && e.code === 'KeyF') {
       e.preventDefault();
       startSearch();
@@ -142,8 +151,8 @@ export const useWorkspace = ({
   }
   const cursor = matches.findIndex((m) => m.n.id === ids.at(-1));
   useEffect(() => {
-    document.querySelector('.match.chosen')?.scrollIntoView({ block: 'nearest' });
-  }, [cursor]);
+    root.querySelector('.match.chosen')?.scrollIntoView({ block: 'nearest' });
+  }, [cursor, root]);
   const threads = p.threads
     .filter((t) => t.status !== 'resolved')
     .sort((a, b) => last(b).createdAt.localeCompare(last(a).createdAt));
@@ -192,6 +201,7 @@ export const useWorkspace = ({
     setMenu(pos);
   }
   useWindowEvent('keydown', (e) => {
+    if (root !== document && e.target !== document.body && !e.composedPath().includes(root)) return;
     if (
       e.code !== 'KeyC' ||
       !(e.ctrlKey || e.metaKey) ||
@@ -201,7 +211,7 @@ export const useWorkspace = ({
     )
       return;
     if (
-      (e.target as Element).closest('textarea,input,select,[contenteditable=true]') ||
+      (e.composedPath()[0] as Element).closest('textarea,input,select,[contenteditable=true]') ||
       window.getSelection()?.toString()
     )
       return;

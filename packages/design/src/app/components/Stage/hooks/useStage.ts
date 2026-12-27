@@ -15,6 +15,7 @@ import {
   targetAt
 } from '@/app/components/Stage/selection';
 import { tools } from '@/app/components/Stage/tools';
+import { useViewerRoot } from '@/app/root';
 import { anchor, mountScene, prepareFonts, screen, world, zoomAt } from '@/index';
 
 export interface UseStageParams {
@@ -35,12 +36,14 @@ export interface UseStageParams {
   open: (t: Thread) => void;
   openMenu: (pos: Point, id: string) => void;
   pick: (id: string, pan?: boolean, add?: boolean) => void;
+  rendered: () => void;
   selectArea: (ids: string[]) => void;
   switchTheme: () => void;
 }
 
 export const useStage = ({
   scene,
+  rendered,
   openMenu,
   selected,
   pick,
@@ -54,6 +57,7 @@ export const useStage = ({
   pageId,
   threads
 }: UseStageParams) => {
+  const root = useViewerRoot();
   const [fontWarning, setFontWarning] = useState<{
     scene: Scene;
     report: Awaited<ReturnType<typeof prepareFonts>>;
@@ -182,6 +186,19 @@ export const useStage = ({
   useLayoutEffect(() => {
     rendererRef.current?.update(cam, w, h);
   }, [cam, scene, frame, w, h]);
+  useLayoutEffect(() => {
+    if (!frame || w <= 1 || h <= 1) return;
+    let cancelled = false;
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => {
+        if (!cancelled) rendered();
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(id);
+    };
+  }, [scene, frame, w, h, rendered]);
   function point(e: { clientX: number; clientY: number }) {
     const r = surfaceRef.current!.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
@@ -232,8 +249,13 @@ export const useStage = ({
     { passive: false }
   );
   function key(e: KeyboardEvent) {
-    if (e.defaultPrevented || document.querySelector('.layer-menu, .code-preview')) return;
-    if ((e.target as HTMLElement)?.closest('input,textarea,select') || e.metaKey || e.ctrlKey)
+    if (root !== document && e.target !== document.body && !e.composedPath().includes(root)) return;
+    if (e.defaultPrevented || root.querySelector('.layer-menu, .code-preview')) return;
+    if (
+      (e.composedPath()[0] as HTMLElement)?.closest('input,textarea,select') ||
+      e.metaKey ||
+      e.ctrlKey
+    )
       return;
     if (e.code === 'Space') {
       e.preventDefault();
@@ -254,7 +276,7 @@ export const useStage = ({
       change('v');
       pick(selection.length === 1 ? (selected?.parent?.id ?? '') : '');
     }
-    if (e.key === 'Enter' && selected && !(e.target as Element).closest('button')) {
+    if (e.key === 'Enter' && selected && !(e.composedPath()[0] as Element).closest('button')) {
       const next = e.shiftKey
         ? selected.parent
         : selected.children.find((n) => n.source.visible !== false);
@@ -280,7 +302,7 @@ export const useStage = ({
     setArea(undefined);
   });
   function down(e: React.PointerEvent) {
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    if (root.activeElement instanceof HTMLElement) root.activeElement.blur();
     const at = point(e);
     const p = world(at, cam);
     const n = rendererRef.current?.hit(at, e.button === 0 && tool === 'v' ? 'active' : undefined);

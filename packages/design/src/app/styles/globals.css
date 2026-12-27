@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 @import 'shadcn/tailwind.css';
 @source "../../";
-body {
+body,
+.app {
   margin: 0;
   font:
     12px/1.45 'Geist Variable',
@@ -10,6 +11,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .app {
+  position: relative;
   --bg: white;
   --fg: #202023;
   --muted: #72727d;
@@ -1266,4 +1268,63 @@ main:has(.marquee) .outlineBox {
   display: block;
   color: var(--muted);
   font-size: 11px;
+}
+
+.design-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--muted);
+  background: var(--bg);
+}
+.design-loader .mark {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  color: var(--fg);
+  animation: design-pulse 1.8s ease-in-out infinite;
+}
+.loading-track {
+  width: 160px;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.loading-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--blue);
+  transform-origin: left;
+  transform: scaleX(0.14);
+  transition: transform 0.35s ease;
+}
+[data-phase='loading'] .loading-track span {
+  transform: scaleX(0.38);
+}
+[data-phase='preparing'] .loading-track span {
+  transform: scaleX(0.68);
+}
+[data-phase='drawing'] .loading-track span {
+  transform: scaleX(0.94);
+}
+@keyframes design-pulse {
+  50% {
+    opacity: 0.48;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .design-loader .mark {
+    animation: none;
+  }
+  .loading-track span {
+    transition: none;
+  }
 }

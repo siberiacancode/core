@@ -11,6 +11,7 @@ import type { generateCode } from '@/codegen/index';
 import type { SceneNode } from '@/engine/scene';
 import type { Format } from '@/formats';
 
+import { useViewerRoot } from '@/app/root';
 import { IconButton } from '@/components/ui/icon-button';
 import { cssOption, formats } from '@/formats';
 
@@ -48,7 +49,7 @@ interface PreviewProps {
 const Preview = ({ node, html, close }: PreviewProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [previewContainer] = useState(() => document.querySelector('main')!);
+  const previewContainer = useViewerRoot().querySelector('main')!;
   const [actual, setActual] = useState(false);
   useResizeObserver(ref, ([entry]) => setSize(entry.contentRect));
   useWindowEvent('keydown', (e) => {
@@ -115,7 +116,7 @@ const Source = ({ file, source }: SourceProps) => {
   );
 };
 export const CodePanel = (props: UseCodePanelParams) => {
-  const [menuContainer] = useState(() => document.querySelector<HTMLElement>('.app') ?? undefined);
+  const menuContainer = useViewerRoot().querySelector<HTMLElement>('.app') ?? undefined;
   const { node, copy, path } = props;
   const { state, functions } = useCodePanel(props);
   if (!node)

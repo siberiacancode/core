@@ -14,12 +14,12 @@ import {
   Tag,
   Type
 } from 'lucide-react';
-import { useState } from 'react';
 
 import type { Point, SceneNode } from '@/index';
 
 import { downloadSelection } from '@/app/components/ExportPanel';
 import { features } from '@/app/features';
+import { useViewerRoot } from '@/app/root';
 import { generateSource } from '@/codegen/index';
 import { gradient } from '@/engine/paints';
 import { rasterSelection } from '@/index';
@@ -120,9 +120,9 @@ export const LayerMenu = ({
   const anchor = { getBoundingClientRect: () => new DOMRect(position.x, position.y, 0, 0) };
   const action = (kind: Parameters<typeof copyData>[1]) => () => copy(copyData(nodes, kind));
   const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+';
-  const [portal] = useState(() => ({
-    container: document.querySelector<HTMLElement>('.app') ?? undefined
-  }));
+  const portal = {
+    container: useViewerRoot().querySelector<HTMLElement>('.app') ?? undefined
+  };
   return (
     <Menu.Root
       open
