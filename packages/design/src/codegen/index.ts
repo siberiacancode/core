@@ -13,7 +13,7 @@ export async function generateCode(
   let sheet = css;
   if (options.styles === 'tailwind') {
     const { compile } = await import('tailwindcss');
-    sheet = (await compile('@tailwind utilities;')).build(tokens);
+    sheet = (await compile('@tailwind utilities;')).build(tokens) + css;
     if (options.framework === 'html') files['styles.css'] = sheet;
   }
   const embedded = markup.replace(

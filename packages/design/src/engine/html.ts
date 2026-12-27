@@ -1,5 +1,6 @@
 import type { SceneNode } from './scene.ts';
 
+import { isComponentDefinition } from './animations.ts';
 import { reactComponents } from './components.ts';
 import { imageBytes } from './images.ts';
 import { gradient, stretchMatrix } from './paints.ts';
@@ -312,6 +313,8 @@ export function generateSource(
   const paths = new Map<string, string>();
   const components = reactComponents();
   const vue = options.framework === 'vue' ? vueComponents(!tw) : undefined;
+  const keyframes = new Map<string, string>();
+  const animations = new Map<string, string[]>();
   const classCache = new Map<string, string>();
   let count = 0;
   function visit(n: SceneNode, parent?: SceneNode, level = 0): [string, string] {
@@ -356,9 +359,26 @@ export function generateSource(
         }
       }
     }
-    const fingerprint = (jsx || vue) && !tw && !n.states ? JSON.stringify(r) : undefined;
+    const animation =
+      n.animation && (sceneIndex === undefined || !isComponentDefinition(n))
+        ? n.animation
+        : undefined;
+    const fingerprint =
+      (jsx || vue || animation) && !tw && !n.states
+        ? JSON.stringify([r, animation?.frames, animation?.timing])
+        : undefined;
     const reused = fingerprint ? classCache.get(fingerprint) : undefined;
     if (fingerprint && !reused) classCache.set(fingerprint, id);
+    if (animation && !reused) {
+      const { frames, timing } = animation;
+      const key = keyframes.get(frames) ?? `motion_${id}`;
+      keyframes.set(frames, key);
+      const shorthand = `${key} ${timing}`;
+      const selectors = animations.get(shorthand) ?? [];
+      selectors.push(`.${id}`);
+      animations.set(shorthand, selectors);
+      if (tw) variants.push(id);
+    }
     const name = tw
       ? Object.entries(r)
           .map(([k, v]) => utility(k, v))
@@ -493,9 +513,23 @@ export function generateSource(
     return [render(false), jsx || vue ? render(true) : ''];
   }
   const [markup, tsx] = visit(root);
+  if (animations.size) {
+    for (const [frames, key] of keyframes) styles.push(`@keyframes ${key} { ${frames} }`);
+    const rules = Array.from(
+      animations,
+      ([shorthand, selectors]) => `  ${selectors.join(', ')} { animation: ${shorthand}; }`
+    );
+    styles.push(`@media (prefers-reduced-motion: no-preference) {\n${rules.join('\n')}\n}`);
+  }
   const css = styles.join('\n\n');
   if (vue) {
     const files = vue.finish(tsx, css);
+    if (tw && css)
+      files['Design.vue'] += `
+<style>
+${css}
+</style>
+`;
     return { code: files['Design.vue'], files, markup, tokens: [...tokens], css, assets };
   }
   const head = '<!doctype html>\n<html><head><meta charset="utf-8"><title>Design</title>';
@@ -508,6 +542,7 @@ export function generateSource(
   const code = jsx
     ? `${
         defs.imports +
+        (tw && css ? "import './animations.css'\n" : '') +
         (tw || (!tsx.includes('styles.') && !(inline && defs.source.includes('styles.')))
           ? ''
           : "import styles from './Design.module.css'\n\n")
@@ -517,6 +552,7 @@ export function generateSource(
         .join('\n')}\n  )\n}\n${inline && defs.source ? `\n${defs.source}\n` : ''}`
     : html;
   const files: Record<string, string> = { [jsx ? 'Design.tsx' : 'index.html']: code };
+  if (jsx && tw && css) files['animations.css'] = css;
   if (!inline && defs.source) files['Components.tsx'] = defs.source;
   if (!tw) files[jsx ? 'Design.module.css' : 'styles.css'] = css;
   return { code, files, markup, tokens: [...tokens], css, assets };

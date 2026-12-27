@@ -10,6 +10,7 @@ export interface Issue {
   message: string;
   nodeId?: string;
   path: string;
+  plugin?: string;
   severity: 'error' | 'warning';
 }
 const types = [
@@ -124,11 +125,27 @@ const node = z.object({
       stops: z.array(z.tuple([unit, z.string()]))
     })
     .optional(),
+  rotation: z.number().optional(),
   interactions: z
     .array(
       z.object({
-        trigger: z.object({ type: z.string() }).nullish(),
-        actions: z.array(z.object({ type: z.string() })).optional()
+        trigger: z
+          .object({ type: z.string(), timeout: z.number().nonnegative().optional() })
+          .nullish(),
+        actions: z
+          .array(
+            z.object({
+              type: z.string(),
+              transition: z
+                .object({
+                  type: z.string(),
+                  duration: z.number().nonnegative().optional(),
+                  easing: z.object({ type: z.string() }).optional()
+                })
+                .nullish()
+            })
+          )
+          .optional()
       })
     )
     .optional(),
@@ -249,6 +266,7 @@ export function validateDesign(
     else if (images?.[ref]?.startsWith('https://'))
       add(path, 'Remote image requires local embedding for offline rendering', id, 'warning');
   }
+  const paths = new Map<string, string>();
   const seen = new Map<string, Layer>();
   const refs: { layer: Layer; path: string }[] = [];
   function walk(layer: Layer, path: string, parent?: string, depth = 0) {
@@ -267,6 +285,7 @@ export function validateDesign(
       return;
     }
     const id = layer.id;
+    if (layer.sharedPluginData) paths.set(id, path);
     if (seen.has(id)) add(`${path}.id`, 'Duplicate node ID', id);
     seen.set(id, layer);
     if (
@@ -331,9 +350,18 @@ export function validateDesign(
       const file = readDocument(data);
       if (images) file.images = { ...file.images, ...images };
       const project = createDesignProject(file, meta);
+      const reported = new Set<string>();
       for (const page of project.pages) {
         const scene = project.pageScene(page.id);
-        for (const w of scene.warnings) add('document', w, page.id, 'warning');
+        for (const issue of scene.issues) {
+          const prefix = issue.plugin && issue.nodeId && paths.get(issue.nodeId);
+          if (!prefix) issues.push(issue);
+          else {
+            const path = `${prefix}.${issue.path}`;
+            if (!reported.has(path)) issues.push({ ...issue, path });
+            reported.add(path);
+          }
+        }
       }
       return { valid: true as const, issues, file, meta };
     } catch (e) {

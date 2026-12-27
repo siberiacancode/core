@@ -81,7 +81,8 @@ export const useWorkspace = ({
   const [draft, setDraft] = useState<Target>();
   const [thread, setThread] = useState('');
   const [busy, setBusy] = useState(false);
-  const [text, setText] = useState('');
+  const [initialText, setInitialText] = useState('');
+  const textRef = useRef('');
   const draftKey = `core.design.draft/${p.key}/${pageId}`;
   const previousKeyRef = useRef('');
   useEffect(() => {
@@ -90,13 +91,22 @@ export const useWorkspace = ({
       const cached = draftCache.get(draftKey);
       setDraft(cached?.draft);
       setThread(cached?.thread ?? '');
-      setText(cached?.text ?? '');
+      textRef.current = cached?.text ?? '';
+      setInitialText(textRef.current);
       return;
     }
+    draftCache.set(draftKey, { draft, thread, text: textRef.current });
+  }, [draftKey, draft, thread]);
+  function updateText(text: string) {
+    textRef.current = text;
     draftCache.set(draftKey, { draft, thread, text });
-  }, [draftKey, text, draft, thread]);
+  }
+  function clearText() {
+    textRef.current = '';
+    setInitialText('');
+  }
   function keepDraft() {
-    if (!text.trim()) return false;
+    if (!textRef.current.trim()) return false;
     root.querySelector<HTMLTextAreaElement>('.compose textarea')?.focus();
     setMessage('Send or close the current comment first');
     return true;
@@ -252,7 +262,7 @@ export const useWorkspace = ({
     if (innerWidth <= 900) closeLeft();
     setThread('');
     setDraft(t);
-    setText('');
+    clearText();
     setMark(true);
   }
   function open(t: Thread) {
@@ -262,7 +272,7 @@ export const useWorkspace = ({
     if (innerWidth <= 900) closeLeft();
     setDraft(undefined);
     setThread(t.id);
-    setText('');
+    clearText();
     const a = t.target;
     if (a.type !== 'DOCUMENT') {
       if (a.pageId !== pageId) previousKeyRef.current = `core.design.draft/${p.key}/${a.pageId}`;
@@ -282,7 +292,7 @@ export const useWorkspace = ({
     try {
       await save(threads);
       if (reset) {
-        setText('');
+        clearText();
         setDraft(undefined);
       }
       if (reset) setThread('');
@@ -303,10 +313,11 @@ export const useWorkspace = ({
     if (!busy) {
       setThread('');
       setDraft(undefined);
-      setText('');
+      clearText();
     }
   }
   function submit() {
+    const text = textRef.current;
     if (!text.trim()) return;
     const msg = { message: text.trim(), author: 'You', createdAt: new Date().toISOString() };
     if (draft) {
@@ -367,7 +378,7 @@ export const useWorkspace = ({
       draft,
       thread,
       busy,
-      text,
+      initialText,
       removed,
       finding,
       everywhere,
@@ -396,7 +407,7 @@ export const useWorkspace = ({
       setMessage,
       setDraft,
       setThread,
-      setText,
+      updateText,
       setRemoved,
       setFinding,
       setEverywhere,
