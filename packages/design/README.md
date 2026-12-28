@@ -21,7 +21,7 @@ Visit [siberiacancode.dev/docs/design](https://siberiacancode.dev/docs/design/) 
 npm install @siberiacancode/design
 ```
 
-Save the [Figma file response](https://developers.figma.com/docs/rest-api/file-endpoints/) as `design/document.json`. Include `geometry=paths` for vector icons.
+Place your Figma JSON file in `design/document.json`.
 
 ```bash
 npx core-design ui design --open
