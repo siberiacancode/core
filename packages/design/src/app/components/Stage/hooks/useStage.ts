@@ -14,6 +14,7 @@ import {
   selectionRect,
   targetAt
 } from '@/app/components/Stage/selection';
+import { toolShortcut } from '@/app/components/Stage/shortcuts';
 import { tools } from '@/app/components/Stage/tools';
 import { useViewerRoot } from '@/app/root';
 import { anchor, mountScene, prepareFonts, screen, world, zoomAt } from '@/index';
@@ -283,7 +284,8 @@ export const useStage = ({
       if (next) pick(next.id);
     }
     if (e.key === '0') fit();
-    if (tools.some(([k]) => k === e.key.toLowerCase())) change(e.key.toLowerCase());
+    const shortcut = toolShortcut(e);
+    if (shortcut && tools.some(([k]) => k === shortcut)) change(shortcut);
   }
   function up(e: KeyboardEvent) {
     if (e.code === 'Space') setSpace(false);
