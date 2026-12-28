@@ -1,27 +1,35 @@
 import { Button } from '@base-ui/react/button';
-import { Tooltip } from '@base-ui/react/tooltip';
 
-import { useViewerRoot } from '@/app/root';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface IconButtonProps {
   active?: boolean;
   children: React.ReactNode;
+  shortcut?: string;
   title: string;
   onClick: () => void;
 }
-export const IconButton = ({ title, children, active, onClick }: IconButtonProps) => (
-  <Tooltip.Root>
-    <Tooltip.Trigger
+export const IconButton = ({ title, children, active, shortcut, onClick }: IconButtonProps) => (
+  <Tooltip>
+    <TooltipTrigger
       render={
-        <Button aria-label={title} className={`icon ${active ? 'active' : ''}`} onClick={onClick} />
+        <Button
+          aria-keyshortcuts={shortcut}
+          aria-label={shortcut ? `${title} (${shortcut})` : title}
+          className={`icon ${active ? 'active' : ''}`}
+          onClick={onClick}
+        />
       }
     >
       {children}
-    </Tooltip.Trigger>
-    <Tooltip.Portal container={useViewerRoot().querySelector<HTMLElement>('.app') ?? undefined}>
-      <Tooltip.Positioner sideOffset={7}>
-        <Tooltip.Popup className='tip'>{title}</Tooltip.Popup>
-      </Tooltip.Positioner>
-    </Tooltip.Portal>
-  </Tooltip.Root>
+    </TooltipTrigger>
+    <TooltipContent>
+      {title}
+      {shortcut && (
+        <kbd className='font-sans text-white/70' data-slot='kbd'>
+          {shortcut}
+        </kbd>
+      )}
+    </TooltipContent>
+  </Tooltip>
 );
