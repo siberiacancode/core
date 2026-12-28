@@ -7,6 +7,7 @@ import { handler } from './plugin';
 export const defaultConfig: OFetchPlugin['Config'] = {
   config: {
     generateOutput: '',
+    raw: false,
     exportFromIndex: true
   },
   dependencies: ['@hey-api/typescript'],

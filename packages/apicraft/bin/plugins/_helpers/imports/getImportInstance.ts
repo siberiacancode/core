@@ -7,14 +7,12 @@ interface GetImportInstanceParams {
   folderPath: string;
   generateOutput: string;
   output: string;
-  runtimeInstancePath?: string;
 }
 
 // import { instance } from '../../instance.gen';
 export const getImportInstance = ({
   output,
   generateOutput,
-  runtimeInstancePath,
   folderPath
 }: GetImportInstanceParams) =>
   ts.factory.createImportDeclaration(
@@ -27,9 +25,6 @@ export const getImportInstance = ({
       ])
     ),
     ts.factory.createStringLiteral(
-      getRelativePath(
-        folderPath,
-        runtimeInstancePath ?? nodePath.normalize(`${generateOutput}/${output}/instance.gen`)
-      )
+      getRelativePath(folderPath, nodePath.normalize(`${generateOutput}/${output}/instance.gen`))
     )
   );

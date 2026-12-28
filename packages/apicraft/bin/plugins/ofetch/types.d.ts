@@ -10,6 +10,7 @@ export interface OFetchPluginConfig {
   name: 'ofetch';
   nameBy?: ApicraftOption['nameBy'];
   output?: string;
+  raw?: boolean;
   runtimeInstancePath?: string;
 }
 

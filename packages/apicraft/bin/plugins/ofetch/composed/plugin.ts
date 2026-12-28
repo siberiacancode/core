@@ -5,17 +5,15 @@ import {
   capitalize,
   generateRequestName,
   getApicraftImport,
-  getApicraftTypeImport,
   getImportInstance,
-  getImportRuntimeResponseType,
   getImportTypes,
-  getRequestErrorTypeName,
+  getRequestErrorType,
   getRequestFilePath,
   getRequestInfo,
   getRequestParamsType,
   getRequestReturnType,
-  hasRuntimeResponseType
-} from '@/bin/plugins/helpers';
+  getRequestTypeImports
+} from '@/bin/plugins/_helpers';
 
 import type { OFetchPlugin } from '../types';
 
@@ -26,10 +24,7 @@ import {
 } from '../helpers';
 
 export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
-  if (!plugin.config.runtimeInstancePath) addInstanceFile(plugin);
-  const useRuntimeResponseType =
-    !!plugin.config.runtimeInstancePath &&
-    hasRuntimeResponseType(plugin.config.runtimeInstancePath);
+  addInstanceFile(plugin);
 
   plugin.forEach('operation', (event) => {
     const request = event.operation;
@@ -50,19 +45,20 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
 
     const requestParamsTypeName = `${capitalize(requestName)}RequestParams`;
     const requestDataTypeName = `${capitalize(request.id)}Data`;
-    const requestResponseTypeName = `${capitalize(request.id)}Response`;
-    const requestErrorTypeName = getRequestErrorTypeName(request.id);
+    const { requestResponseTypeName, requestErrorTypeName } = requestInfo;
 
     const requestFolderPath = nodePath.dirname(
       `${plugin.config.generateOutput}/${requestFilePath}`
     );
 
     // import type { OfetchRequestParams, ... } from '@siberiacancode/apicraft';
-    const importApicraftTypes = getApicraftTypeImport([
-      'OfetchRequestParams',
-      ...(!useRuntimeResponseType ? ['ApicraftOfetchResponse'] : [])
-    ]);
-    // import type { RequestData, RequestResponse } from 'generated/types.gen';
+    // import type { ApicraftResponse, ApicraftError } from './instance.gen';
+    const importApicraftTypes = getRequestTypeImports({
+      plugin,
+      folderPath: requestFolderPath,
+      hasErrors: requestInfo.hasErrorResponse
+    });
+    // import type { RequestData, RequestResponses, RequestErrors } from 'generated/types.gen';
     const importTypes = getImportTypes({
       typeNames: [
         requestDataTypeName,
@@ -77,25 +73,20 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
     const importInstance = getImportInstance({
       folderPath: requestFolderPath,
       output: plugin.output,
-      generateOutput: plugin.config.generateOutput,
-      runtimeInstancePath: plugin.config.runtimeInstancePath
+      generateOutput: plugin.config.generateOutput
     });
 
     // type RequestParams = OfetchRequestParams<RequestData>;
     const requestParamsType = getRequestParamsType({
-      instanceName: 'ofetch',
+      instanceName: plugin.name,
       requestInfo,
       requestDataTypeName,
       requestParamsTypeName
     });
 
-    const requestReturnType = getRequestReturnType({
-      useRuntimeResponseType,
-      instanceName: 'ofetch',
-      requestInfo,
-      requestResponseTypeName,
-      requestErrorTypeName
-    });
+    const requestReturnType = plugin.config.raw
+      ? undefined
+      : getRequestReturnType({ ...requestInfo, hasErrorResponse: false });
 
     // export const request = ({ path, body, query, config }) => ...
     const requestFunction = ts.factory.createVariableStatement(
@@ -123,7 +114,8 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
               getOfetchRequestCallExpression({
                 request,
                 requestInfo,
-                groupBy: plugin.config.groupBy
+                groupBy: plugin.config.groupBy,
+                raw: plugin.config.raw
               })
             )
           )
@@ -132,20 +124,15 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
       )
     );
 
-    requestFile.add(importApicraftTypes);
+    requestFile.add(...importApicraftTypes);
     if (requestInfo.bodySerializer)
       requestFile.add(getApicraftImport([requestInfo.bodySerializer]));
     requestFile.add(importTypes);
-    if (useRuntimeResponseType) {
-      requestFile.add(
-        getImportRuntimeResponseType({
-          folderPath: requestFolderPath,
-          runtimeInstancePath: plugin.config.runtimeInstancePath!
-        })
-      );
-    }
     requestFile.add(importInstance);
     requestFile.add(requestParamsType);
+    if (requestInfo.hasErrorResponse) {
+      requestFile.add(getRequestErrorType(requestName, requestErrorTypeName));
+    }
     requestFile.add(requestFunction);
   });
 };
