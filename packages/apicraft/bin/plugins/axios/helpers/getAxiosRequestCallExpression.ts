@@ -5,7 +5,7 @@ import ts from 'typescript';
 import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
 import type { ApicraftOption } from '@/bin/schemas';
 
-import { buildRequestParamsPath } from '@/bin/plugins/helpers';
+import { buildRequestParamsPath, getRequestBodyProperty } from '@/bin/plugins/helpers';
 
 interface GetAxiosRequestCallExpressionParams {
   groupBy: ApicraftOption['groupBy'];
@@ -46,14 +46,7 @@ export const getAxiosRequestCallExpression = ({
               ? buildRequestParamsPath(request.path)
               : ts.factory.createStringLiteral(request.path)
           ),
-          ...(request.body
-            ? [
-                ts.factory.createPropertyAssignment(
-                  ts.factory.createIdentifier('data'),
-                  ts.factory.createIdentifier('body')
-                )
-              ]
-            : []),
+          ...getRequestBodyProperty(request.body, requestInfo.bodySerializer, 'data'),
           ...(request.parameters?.query
             ? [
                 ts.factory.createPropertyAssignment(

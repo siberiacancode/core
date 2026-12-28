@@ -84,7 +84,7 @@ export const handler: FakerPlugin['Handler'] = ({ plugin }) => {
     fakersFile.add(getFakerImport());
   }
   // import { deepMerge } from '@siberiacancode/apicraft';
-  fakersFile.add(getApicraftImport('deepMerge'));
+  fakersFile.add(getApicraftImport(['deepMerge']));
   // import type { TypeA, TypeB, ... } from './types.gen';
   fakersFile.add(
     getImportTypes({

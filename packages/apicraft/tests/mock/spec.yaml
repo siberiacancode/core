@@ -132,6 +132,49 @@ paths:
           description: Deleted
         '404':
           description: Entry not found
+  /api/build:
+    post:
+      tags:
+        - Project
+      operationId: build
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+                - filePath
+              properties:
+                file:
+                  type: string
+                  format: binary
+                filePath:
+                  type: string
+                rootDirectory:
+                  type: string
+                metadata:
+                  type: string
+      responses:
+        '200':
+          description: Successful build
+  /api/login:
+    post:
+      tags:
+        - User
+      operationId: login
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+      responses:
+        '200':
+          description: OK
 components:
   schemas:
     User:

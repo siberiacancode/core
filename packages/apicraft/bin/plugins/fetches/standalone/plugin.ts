@@ -4,6 +4,7 @@ import ts from 'typescript';
 import {
   capitalize,
   generateRequestName,
+  getApicraftImport,
   getApicraftTypeImport,
   getImportInstance,
   getImportRuntimeResponseType,
@@ -35,6 +36,7 @@ export const standaloneHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
     path: requestsFilePath
   });
 
+  const serializers = new Set<string>();
   const typeImportNames = new Set<string>();
   const typeStatements: ts.Statement[] = [];
   const requestStatements: ts.Statement[] = [];
@@ -46,6 +48,7 @@ export const standaloneHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
     const request = event.operation;
     const requestName = generateRequestName(request, plugin.config.nameBy);
     const requestInfo = getRequestInfo(request);
+    if (requestInfo.bodySerializer) serializers.add(requestInfo.bodySerializer);
 
     const requestDataTypeName = `${capitalize(request.id)}Data`;
     typeImportNames.add(requestDataTypeName);
@@ -134,6 +137,7 @@ export const standaloneHandler: FetchesPlugin['Handler'] = ({ plugin }) => {
   });
 
   requestsFile.add(importApicraftTypes);
+  if (serializers.size) requestsFile.add(getApicraftImport([...serializers]));
   requestsFile.add(importTypes);
   if (useRuntimeResponseType) {
     requestsFile.add(

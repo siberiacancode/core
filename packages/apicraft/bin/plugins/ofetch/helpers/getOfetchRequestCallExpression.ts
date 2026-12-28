@@ -5,7 +5,7 @@ import ts from 'typescript';
 import type { GetRequestInfoResult } from '@/bin/plugins/helpers';
 import type { ApicraftOption } from '@/bin/schemas';
 
-import { buildRequestParamsPath } from '@/bin/plugins/helpers';
+import { buildRequestParamsPath, getRequestBodyProperty } from '@/bin/plugins/helpers';
 
 interface GetOfetchRequestCallExpressionParams {
   groupBy: ApicraftOption['groupBy'];
@@ -37,14 +37,7 @@ export const getOfetchRequestCallExpression = ({
             ts.factory.createIdentifier('method'),
             ts.factory.createStringLiteral(request.method.toUpperCase())
           ),
-          ...(request.body
-            ? [
-                ts.factory.createShorthandPropertyAssignment(
-                  ts.factory.createIdentifier('body'),
-                  undefined
-                )
-              ]
-            : []),
+          ...getRequestBodyProperty(request.body, requestInfo.bodySerializer, 'body'),
           ...(request.parameters?.query
             ? [
                 ts.factory.createShorthandPropertyAssignment(
