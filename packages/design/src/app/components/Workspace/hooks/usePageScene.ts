@@ -1,15 +1,13 @@
-import { useEvent } from '@siberiacancode/reactuse';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 import type { createDesignProject, Scene } from '@/index';
 
 interface UsePageSceneParams {
   initialPage?: string;
   project: ReturnType<typeof createDesignProject>;
-  rendered: () => void;
 }
 
-export function usePageScene({ project, initialPage, rendered }: UsePageSceneParams) {
+export const usePageScene = ({ project, initialPage }: UsePageSceneParams) => {
   const { pages } = project;
   const [page, setPage] = useState(initialPage ?? pages[0].id);
   const [target, setTarget] = useState<string>();
@@ -21,11 +19,16 @@ export function usePageScene({ project, initialPage, rendered }: UsePageScenePar
     return () => document.fonts.removeEventListener('loadingdone', update);
   }, []);
 
-  const scenes = useMemo(() => {
+  const functions = useMemo(() => {
     const cache = new Map<string, Scene>();
     return {
-      has: (id: string) => cache.has(id),
-      get(id: string) {
+      selectPage: (id: string) => {
+        if (cache.has(id)) {
+          setTarget(undefined);
+          setPage(id);
+        } else setTarget(id);
+      },
+      getScene: (id: string) => {
         const cached = cache.get(id);
         if (cached) return cached;
         const scene = project.pageScene(id);
@@ -37,35 +40,26 @@ export function usePageScene({ project, initialPage, rendered }: UsePageScenePar
   }, [project, fontRevision]);
 
   const pageId = pages.find((item) => item.id === page)?.id ?? pages[0].id;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!pending || pending === pageId) return;
     // Paint the previous canvas and progress bar before synchronous layout.
     let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => setPage(pending));
+      frame = requestAnimationFrame(() => {
+        setPage(pending);
+        setTarget(undefined);
+      });
     });
     return () => cancelAnimationFrame(frame);
   }, [pending, pageId]);
 
-  const onRendered = useEvent(() => {
-    if (pending === pageId) setTarget(undefined);
-    rendered();
-  });
-
-  function selectPage(id: string) {
-    if (scenes.has(id)) {
-      setTarget(undefined);
-      setPage(id);
-    } else setTarget(id);
-  }
-
   let result: string | Scene;
   try {
-    result = scenes.get(pageId);
+    result = functions.getScene(pageId);
   } catch (error) {
     result = String(error);
   }
   return {
     state: { pageId, pending, result },
-    functions: { getScene: scenes.get, selectPage, onRendered }
+    functions
   };
-}
+};

@@ -76,9 +76,9 @@
     "dist/cjs",
     "dist/esm",
     "dist/react",
-    "src/react/index.d.ts",
     "dist/static",
-    "dist/viewer"
+    "dist/viewer",
+    "src/react/index.d.ts"
   ],
   "engines": {
     "node": ">=22.13"
@@ -101,14 +101,6 @@
     "lint-inspector": "npx @eslint/config-inspector",
     "pretty": "pnpm type && pnpm lint && pnpm format"
   },
-  "dependencies": {
-    "@figma/rest-api-spec": "^0.47.0",
-    "fontkit": "^2.0.4",
-    "tailwindcss": "^4.3.5",
-    "vite": "^7.2.0",
-    "yargs": "^18.0.0",
-    "zod": "^4.1.0"
-  },
   "peerDependencies": {
     "react": ">=18.2",
     "react-dom": ">=18.2"
@@ -120,6 +112,14 @@
     "react-dom": {
       "optional": true
     }
+  },
+  "dependencies": {
+    "@figma/rest-api-spec": "^0.47.0",
+    "fontkit": "^2.0.4",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.2.0",
+    "yargs": "^18.0.0",
+    "zod": "^4.1.0"
   },
   "devDependencies": {
     "@base-ui/react": "^1.10.0",

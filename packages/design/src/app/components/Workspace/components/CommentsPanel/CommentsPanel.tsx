@@ -15,7 +15,6 @@ interface CommentsPanelProps {
 }
 export const CommentsPanel = ({ workspace }: CommentsPanelProps) => {
   const { state, functions } = workspace;
-  const { selected } = state;
   return (
     <Tabs.Panel value='Comments'>
       <section>
@@ -29,7 +28,7 @@ export const CommentsPanel = ({ workspace }: CommentsPanelProps) => {
           {(['DOCUMENT', 'PAGE', 'NODE'] as const).map((type) => (
             <Button
               key={type}
-              disabled={type === 'NODE' && !selected}
+              disabled={type === 'NODE' && !state.selected}
               onClick={() =>
                 functions.comment(
                   type === 'DOCUMENT'

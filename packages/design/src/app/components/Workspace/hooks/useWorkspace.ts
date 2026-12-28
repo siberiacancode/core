@@ -30,7 +30,6 @@ export interface UseWorkspaceParams {
 const draftCache = new Map<string, { draft?: Target; thread: string; text: string }>();
 
 export const useWorkspace = ({
-  rendered,
   failed,
   showLeft,
   p,
@@ -52,17 +51,13 @@ export const useWorkspace = ({
     const page = pages.find((pg) => pg.id === params.get('page'));
     if (page) return { page: page.id, id: params.get('node-id') ?? '' };
   });
-  const {
-    state: { pageId, pending, result },
-    functions: { getScene, selectPage: setPage, onRendered }
-  } = usePageScene({
+  const { state, functions } = usePageScene({
     project,
-    initialPage: initial?.page,
-    rendered
+    initialPage: initial?.page
   });
   useEffect(() => {
-    if (typeof result === 'string') failed(result);
-  }, [result, failed]);
+    if (typeof state.result === 'string') failed(state.result);
+  }, [state.result, failed]);
   const [ids, setIds] = useState<string[]>(() => (initial?.id ? [initial.id] : []));
   const [focus, setFocus] = useState<{ id: string; zoom?: boolean }>(() => ({
     id: initial?.id ?? '',
@@ -77,7 +72,7 @@ export const useWorkspace = ({
   const [busy, setBusy] = useState(false);
   const [initialText, setInitialText] = useState('');
   const textRef = useRef('');
-  const draftKey = `core.design.draft/${p.key}/${pageId}`;
+  const draftKey = `core.design.draft/${p.key}/${state.pageId}`;
   const previousKeyRef = useRef('');
   useEffect(() => {
     if (previousKeyRef.current !== draftKey) {
@@ -127,11 +122,11 @@ export const useWorkspace = ({
   });
   const matches = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    if (!q || !left || !finding || typeof result === 'string') return [];
+    if (!q || !left || !finding || typeof state.result === 'string') return [];
     return pages.flatMap((pg) => {
-      if (pg.id !== pageId && !everywhere) return [];
+      if (pg.id !== state.pageId && !everywhere) return [];
       try {
-        const data = pg.id === pageId ? result : getScene(pg.id);
+        const data = functions.getScene(pg.id);
         return [...data.byId.values()]
           .filter(
             (n) =>
@@ -143,11 +138,11 @@ export const useWorkspace = ({
         return [];
       }
     });
-  }, [filter, left, finding, everywhere, result, pageId, getScene, pages]);
+  }, [filter, left, finding, everywhere, state.result, state.pageId, functions, pages]);
   function jump(index: number) {
     if (!matches.length) return;
     const { pg, n } = matches[(index + matches.length) % matches.length];
-    setPage(pg.id);
+    functions.selectPage(pg.id);
     setIds([n.id]);
     setFocus({ id: n.id, zoom: true });
     setTab((t) => (t === 'Code' ? t : 'Design'));
@@ -181,24 +176,25 @@ export const useWorkspace = ({
       return () => clearTimeout(t);
     }
   }, [message]);
-  const selection =
-    typeof result === 'string' ? [] : ids.flatMap((id) => result.byId.get(id) ?? []);
+  const selection = ids.flatMap((id) =>
+    typeof state.result === 'string' ? [] : (state.result.byId.get(id) ?? [])
+  );
   const selected = selection.at(-1);
   const nodeId = selected?.id;
   const href = useMemo(() => {
     const url = new URL(location.href);
     url.searchParams.set('project', p.key);
-    url.searchParams.set('page', pageId);
+    url.searchParams.set('page', state.pageId);
     if (nodeId) url.searchParams.set('node-id', nodeId);
     else url.searchParams.delete('node-id');
     return url.href;
-  }, [p.key, pageId, nodeId]);
+  }, [p.key, state.pageId, nodeId]);
   useEffect(() => {
     if (href !== location.href) history.replaceState(history.state, '', href);
   }, [href]);
   const layerList = useContextMenu<HTMLDivElement>((pos, e) => {
     const id = (e.target as Element).closest<HTMLElement>('[data-layer-id]')?.dataset.layerId;
-    if (id && typeof result !== 'string' && result.byId.has(id)) openMenu(pos, id);
+    if (id && typeof state.result !== 'string' && state.result.byId.has(id)) openMenu(pos, id);
   });
   function openMenu(pos: { x: number; y: number }, id: string) {
     if (!ids.includes(id)) pick(id, true);
@@ -210,7 +206,7 @@ export const useWorkspace = ({
       e.code !== 'KeyC' ||
       !(e.ctrlKey || e.metaKey) ||
       e.shiftKey ||
-      typeof result === 'string' ||
+      typeof state.result === 'string' ||
       !selection.length
     )
       return;
@@ -219,15 +215,14 @@ export const useWorkspace = ({
     setMenu(undefined);
     copy(copyData(selection, e.altKey ? 'css' : 'json'));
   });
-  if (typeof result === 'string') return result;
-  const scene = result;
+  if (typeof state.result === 'string') return state.result;
 
   const componentId = selected?.source.componentId;
   const componentPage = componentId && project.componentPages.get(componentId);
   const goToComponent =
     componentId && componentPage
       ? () => {
-          setPage(componentPage);
+          functions.selectPage(componentPage);
           pick(componentId);
           setFocus({ id: componentId, zoom: true });
           if (innerWidth <= 900) closeLeft();
@@ -265,8 +260,9 @@ export const useWorkspace = ({
     clearText();
     const a = t.target;
     if (a.type !== 'DOCUMENT') {
-      if (a.pageId !== pageId) previousKeyRef.current = `core.design.draft/${p.key}/${a.pageId}`;
-      setPage(a.pageId);
+      if (a.pageId !== state.pageId)
+        previousKeyRef.current = `core.design.draft/${p.key}/${a.pageId}`;
+      functions.selectPage(a.pageId);
     }
     if (a.type === 'NODE') {
       setIds([a.nodeId]);
@@ -274,8 +270,8 @@ export const useWorkspace = ({
     } else if (a.type === 'POINT') setFocus({ id: `@${t.id}` });
   }
   const nodeTarget: Target = selected
-    ? { type: 'NODE', pageId, nodeId: selected.id, position: { x: 0.5, y: 0.5 } }
-    : { type: 'PAGE', pageId };
+    ? { type: 'NODE', pageId: state.pageId, nodeId: selected.id, position: { x: 0.5, y: 0.5 } }
+    : { type: 'PAGE', pageId: state.pageId };
   async function persist(threads: Thread[], _id: string, reset = false, removedThread?: Thread) {
     if (busy) return;
     setBusy(true);
@@ -356,8 +352,8 @@ export const useWorkspace = ({
       controls,
       pages,
 
-      pending,
-      pageId,
+      pending: state.pending,
+      pageId: state.pageId,
 
       ids,
       focus,
@@ -375,7 +371,7 @@ export const useWorkspace = ({
       matches,
       cursor,
       threads,
-      scene,
+      scene: state.result,
       selection,
       selected,
       active,
@@ -387,10 +383,11 @@ export const useWorkspace = ({
       goToComponent,
       copyLink: () => copy(href),
       setControls,
-      onRendered,
-      setPage,
+      selectPage: functions.selectPage,
       setIds,
-      setFocus,
+      zoomToSelection: () => {
+        if (selected) setFocus({ id: selected.id, zoom: true });
+      },
       setTab,
       setFilter,
       setMark,
@@ -398,7 +395,11 @@ export const useWorkspace = ({
       setDraft,
       setThread,
       updateText,
-      setRemoved,
+      undoRemoval: () => {
+        if (!removed) return;
+        if (p.threads.some((thread) => thread.id === removed.id)) setRemoved(undefined);
+        else persist([...p.threads, removed], removed.id);
+      },
       setFinding,
       setEverywhere,
       startSearch,
@@ -407,7 +408,6 @@ export const useWorkspace = ({
       pick,
       comment,
       open,
-      persist,
       dismiss,
       submit,
       download,

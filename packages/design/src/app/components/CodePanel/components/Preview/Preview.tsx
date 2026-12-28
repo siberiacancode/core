@@ -14,28 +14,26 @@ interface PreviewProps {
   close: () => void;
 }
 export const Preview = ({ node, html, close }: PreviewProps) => {
-  const {
-    refs: { ref },
-    state: { actual, previewContainer, width, height, scale },
-    functions: { setActual }
-  } = usePreview(node, close);
+  const { refs, state, functions } = usePreview(node, close);
   return createPortal(
     <div className='code-preview'>
       <div className='preview-head'>
         <strong>Preview</strong>
         <span>
-          {width} × {height}
+          {state.width} × {state.height}
         </span>
-        <Button onClick={() => setActual(!actual)}>{actual ? 'Fit' : '100%'}</Button>
+        <Button onClick={() => functions.setActual(!state.actual)}>
+          {state.actual ? 'Fit' : '100%'}
+        </Button>
         <IconButton title='Close preview' onClick={close}>
           <X />
         </IconButton>
       </div>
-      <div ref={ref} className='preview-scroll'>
+      <div ref={refs.ref} className='preview-scroll'>
         <div
           style={{
-            width: width * scale,
-            height: height * scale,
+            width: state.width * state.scale,
+            height: state.height * state.scale,
             overflow: 'hidden',
             margin: 'auto',
             flexShrink: 0
@@ -43,9 +41,9 @@ export const Preview = ({ node, html, close }: PreviewProps) => {
         >
           <iframe
             style={{
-              width,
-              height,
-              transform: `scale(${scale})`,
+              width: state.width,
+              height: state.height,
+              transform: `scale(${state.scale})`,
               transformOrigin: 'top left'
             }}
             sandbox=''
@@ -55,6 +53,6 @@ export const Preview = ({ node, html, close }: PreviewProps) => {
         </div>
       </div>
     </div>,
-    previewContainer
+    state.previewContainer
   );
 };

@@ -13,7 +13,6 @@ interface LayerListProps {
 }
 export const LayerList = ({ workspace, closeLeft }: LayerListProps) => {
   const { state, functions } = workspace;
-  const { selected } = state;
   return (
     <>
       <section>
@@ -23,7 +22,7 @@ export const LayerList = ({ workspace, closeLeft }: LayerListProps) => {
             key={pg.id}
             className={`row ${(state.pending ?? state.pageId) === pg.id ? 'current' : ''}`}
             onClick={() => {
-              functions.setPage(pg.id);
+              functions.selectPage(pg.id);
               functions.pick('');
               functions.setFilter('');
               functions.setThread('');
@@ -53,7 +52,7 @@ export const LayerList = ({ workspace, closeLeft }: LayerListProps) => {
             level={0}
             n={n}
             pick={functions.pick}
-            selected={selected}
+            selected={state.selected}
           />
         ))}
         {!state.scene.roots.length && (

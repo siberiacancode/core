@@ -72,7 +72,7 @@ export const Stage = (props: UseStageParams) => {
     <main
       ref={refs.stageRef}
       aria-busy={props.loading}
-      className='transition-opacity duration-150 aria-busy:pointer-events-none aria-busy:opacity-40 motion-reduce:transition-none'
+      className='aria-busy:pointer-events-none aria-busy:opacity-40'
     >
       {state.warning && (
         <div className='font-warning' role='status'>
@@ -84,7 +84,7 @@ export const Stage = (props: UseStageParams) => {
               missing fonts to the project’s fonts/ folder or use --fonts.
             </span>
           </div>
-          <IconButton title='Dismiss warning' onClick={() => functions.setFontWarning(null)}>
+          <IconButton title='Dismiss warning' onClick={functions.dismissWarning}>
             <X />
           </IconButton>
         </div>
@@ -96,21 +96,10 @@ export const Stage = (props: UseStageParams) => {
         }
         aria-label='Design canvas'
         data-surface=''
-        onLostPointerCapture={() => (refs.dragRef.current = null)}
-
-        onPointerCancel={() => {
-          refs.rendererRef.current?.clear('active');
-          state.clicks.reset();
-          functions.setPressed(undefined);
-          refs.startRef.current = null;
-          functions.setArea(undefined);
-          refs.dragRef.current = null;
-        }}
+        onLostPointerCapture={functions.release}
+        onPointerCancel={functions.cancel}
         onPointerDown={functions.down}
-        onPointerLeave={() => {
-          functions.setHover('');
-          refs.rendererRef.current?.clear('hover');
-        }}
+        onPointerLeave={functions.leave}
         onPointerMove={functions.move}
         onPointerUp={functions.finish}
       >

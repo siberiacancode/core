@@ -13,13 +13,15 @@ interface CommentEditorProps {
 }
 export const CommentEditor = ({ workspace, p }: CommentEditorProps) => {
   const { state, functions } = workspace;
-  const { active } = state;
   return (
     <section aria-label='Comment' className='compose' role='dialog'>
       <h3>
         <span>{state.draft ? 'New comment' : 'Comment'}</span>
-        {active && (
-          <IconButton title='Approve and remove' onClick={() => functions.approve(active)}>
+        {state.active && (
+          <IconButton
+            title='Approve and remove'
+            onClick={() => state.active && functions.approve(state.active)}
+          >
             <CircleCheck />
           </IconButton>
         )}
@@ -27,9 +29,9 @@ export const CommentEditor = ({ workspace, p }: CommentEditorProps) => {
           <X />
         </IconButton>
       </h3>
-      {active && (
+      {state.active && (
         <div className='conversation'>
-          {[active, ...active.replies].map((r) => (
+          {[state.active, ...state.active.replies].map((r) => (
             <div key={r.createdAt + r.author}>
               <CommentByline item={r} />
               <p>{r.message}</p>
@@ -38,7 +40,7 @@ export const CommentEditor = ({ workspace, p }: CommentEditorProps) => {
         </div>
       )}
       <CommentEntry
-        key={JSON.stringify([p.key, state.pageId, active?.id])}
+        key={JSON.stringify([p.key, state.pageId, state.active?.id])}
         busy={state.busy}
         initialText={state.initialText}
         isDraft={!!state.draft}

@@ -36,9 +36,9 @@ Place `document.json` in `public/design/` and render the full viewer on a page.
 ```tsx
 import { Design } from '@siberiacancode/design/react';
 
-export default function DesignPage() {
-  return <Design src='/design' />;
-}
+const DesignPage = () => <Design src='/design' />;
+
+export default DesignPage;
 ```
 
 To publish a [static site](https://siberiacancode.dev/docs/design/static-site/), run `npx core-design build design` and deploy `dist/`.

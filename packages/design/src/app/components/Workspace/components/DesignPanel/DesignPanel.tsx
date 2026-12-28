@@ -15,7 +15,6 @@ interface DesignPanelProps {
 }
 export const DesignPanel = ({ workspace, p }: DesignPanelProps) => {
   const { state, functions } = workspace;
-  const { selected } = state;
   return (
     <Tabs.Panel value='Design'>
       {state.selection.length > 1 ? (
@@ -28,11 +27,11 @@ export const DesignPanel = ({ workspace, p }: DesignPanelProps) => {
             </Button>
           ))}
         </section>
-      ) : selected ? (
+      ) : state.selected ? (
         <Inspector
           comment={() => functions.comment(state.nodeTarget)}
           copy={functions.copy}
-          n={selected}
+          n={state.selected}
           p={p}
         />
       ) : (

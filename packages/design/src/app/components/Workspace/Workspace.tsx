@@ -29,11 +29,10 @@ export const Workspace = (props: UseWorkspaceParams) => {
       </>
     );
   const { state, functions } = workspace;
-  const { active, removed, selected } = state;
   return (
     <div className='workspace'>
       {p.fontCss && createPortal(<style data-design-fonts=''>{p.fontCss}</style>, document.head)}
-      {state.menu && selected && (
+      {state.menu && state.selected && (
         <LayerMenu
           nodes={
             state.selection.length === 1
@@ -52,7 +51,7 @@ export const Workspace = (props: UseWorkspaceParams) => {
           notify={functions.setMessage}
           parent={(id) => functions.pick(id, true)}
           position={state.menu}
-          zoom={() => functions.setFocus({ id: selected.id, zoom: true })}
+          zoom={functions.zoomToSelection}
         />
       )}
       {!left && header}
@@ -68,20 +67,19 @@ export const Workspace = (props: UseWorkspaceParams) => {
       )}
       <PageProgress pending={state.pending} />
       <Stage
-        key={state.pageId}
         loading={!!state.pending}
         {...{
-          rendered: functions.onRendered,
+          rendered: props.rendered,
           scene: state.scene,
           openMenu: functions.openMenu,
           selection: state.selection,
-          selected,
+          selected: state.selected,
           selectArea: (values: string[]) => {
             functions.setIds(values);
             functions.setTab((t) => (t === 'Code' ? t : 'Design'));
             functions.setFilter('');
           },
-          popupTarget: state.draft ?? active?.target,
+          popupTarget: state.draft ?? state.active?.target,
           dismiss: functions.dismiss,
           pick: functions.pick,
           focus: state.focus,
@@ -94,7 +92,7 @@ export const Workspace = (props: UseWorkspaceParams) => {
           controls: state.controls
         }}
         editor={
-          features.comments && (state.draft || active) ? (
+          features.comments && (state.draft || state.active) ? (
             <CommentEditor p={p} workspace={workspace} />
           ) : null
         }
@@ -107,17 +105,10 @@ export const Workspace = (props: UseWorkspaceParams) => {
         switchInspector={switchInspector}
         workspace={workspace}
       />
-      {removed && (
+      {state.removed && (
         <div className='notice'>
           Comment removed{' '}
-          <Button
-            disabled={state.busy}
-            onClick={() => {
-              if (!p.threads.some((t) => t.id === removed.id))
-                functions.persist([...p.threads, removed], removed.id);
-              else functions.setRemoved(undefined);
-            }}
-          >
+          <Button disabled={state.busy} onClick={functions.undoRemoval}>
             Undo
           </Button>
         </div>
