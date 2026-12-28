@@ -1,4 +1,3 @@
-import { Tooltip } from '@base-ui/react/tooltip';
 import { ChevronDown, PanelLeft } from 'lucide-react';
 
 import type { DesignProps } from '@/react';
@@ -9,6 +8,7 @@ import { Logo } from '@/app/components/Loader/Logo';
 import { ValidationReport } from '@/app/components/ValidationReport';
 import { Workspace } from '@/app/components/Workspace';
 import { IconButton } from '@/components/ui/icon-button';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 import { useApp } from './hooks';
 
@@ -43,7 +43,7 @@ export const App = (props: Partial<DesignProps>) => {
     </header>
   );
   return (
-    <Tooltip.Provider delay={300}>
+    <TooltipProvider delay={300}>
       <div className={`app ${state.dark ? 'dark' : ''}`}>
         {state.loading && <Loader phase={state.phase}>{props.loading}</Loader>}
         {state.error || state.current?.error || !state.current ? (
@@ -99,6 +99,6 @@ export const App = (props: Partial<DesignProps>) => {
           />
         )}
       </div>
-    </Tooltip.Provider>
+    </TooltipProvider>
   );
 };

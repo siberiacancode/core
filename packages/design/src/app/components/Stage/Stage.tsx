@@ -230,7 +230,8 @@ export const Stage = (props: UseStageParams) => {
           <IconButton
             key={key}
             active={state.tool === key}
-            title={`${label} (${key.toUpperCase()})`}
+            shortcut={key.toUpperCase()}
+            title={label}
             onClick={() => functions.change(key)}
           >
             <I />
