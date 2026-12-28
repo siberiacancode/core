@@ -4,7 +4,7 @@ import type { SceneNode } from '@/index';
 
 import { bounds, rasterSelection } from '@/index';
 
-import { downloadSelection } from '../downloadSelection';
+import { downloadSelection } from '../helpers';
 
 export interface UseExportPanelParams {
   nodes: SceneNode[];

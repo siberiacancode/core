@@ -202,7 +202,8 @@ const vars = z.object({
 export function validateDesign(
   data: unknown,
   variables: unknown = { variables: {}, variableCollections: {} },
-  imageFills?: unknown
+  imageFills?: unknown,
+  { validateScenes = true } = {}
 ) {
   const issues: Issue[] = [];
   const add = (
@@ -349,6 +350,7 @@ export function validateDesign(
     try {
       const file = readDocument(data);
       if (images) file.images = { ...file.images, ...images };
+      if (!validateScenes) return { valid: true as const, issues, file, meta };
       const project = createDesignProject(file, meta);
       const reported = new Set<string>();
       for (const page of project.pages) {

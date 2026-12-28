@@ -155,6 +155,10 @@ test('Unknown namespaces are preserved and invalid known keyframes are reported'
   assert.deepEqual(validateDesign(documentOf(box)).issues, []);
   assert.deepEqual(scene(box).roots[0].source.sharedPluginData, box.sharedPluginData);
   box.sharedPluginData = plugin('spin 1s', 123);
+  const structure = validateDesign(documentOf(box), undefined, undefined, { validateScenes: false });
+  assert.equal(structure.valid, true);
+  assert.deepEqual(structure.issues, []);
+  assert.equal(scene(box).issues.length, 1);
   const { issues } = validateDesign(documentOf(box));
   assert.equal(issues.length, 1);
   assert.match(issues[0].path, /design-animations\.keyframes$/);

@@ -33,7 +33,7 @@ body,
   --line: #323236;
   --soft: #27272c;
   --muted: #ababba;
-  --board: #0e0e10;
+  --preview: #0e0e10;
   --sel: #1d3858;
   --blue: #60a5fa;
 }
@@ -458,6 +458,7 @@ main {
   isolation: isolate;
 }
 [data-surface] iframe {
+  color-scheme: light;
   display: block;
   width: 100%;
   height: 100%;
@@ -478,7 +479,7 @@ main {
   line-height: 1.2;
   text-align: left;
   font-size: 11px;
-  color: var(--muted);
+  color: #65656e;
   white-space: nowrap;
 }
 .blue {
@@ -1170,7 +1171,7 @@ main:has(.marquee) .outlineBox {
   position: absolute;
   inset: 0;
   z-index: 20;
-  background: var(--board);
+  background: var(--preview, var(--board));
   display: flex;
   flex-direction: column;
 }

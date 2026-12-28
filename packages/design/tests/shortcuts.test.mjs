@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { toolShortcut as resolveTool } from '../src/app/components/Stage/shortcuts.ts';
+import { toolShortcut as resolveTool } from '../src/app/components/Stage/helpers/shortcuts.ts';
 
 const tools = [['c'], ['v'], ['h'], ['i']];
 const toolShortcut = (event) => resolveTool(event, tools);

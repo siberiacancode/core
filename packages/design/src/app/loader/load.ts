@@ -71,7 +71,7 @@ export async function loadProjects(
     read(relative('images.json'), signal, true)
   ]);
   progress('preparing');
-  const result = validateDesign(document, variables, images);
+  const result = validateDesign(document, variables, images, { validateScenes: false });
   if (!result.valid)
     throw new Error(
       result.issues

@@ -53,7 +53,7 @@ export async function scan(
           variableCollections: {}
         });
         const images = await optional(join(dir, 'images.json'), undefined);
-        const result = validateDesign(raw, vars, images);
+        const result = validateDesign(raw, vars, images, { validateScenes: mode === 'build' });
         if (!result.valid) {
           projects.push({ key, error: 'Invalid Figma JSON', issues: result.issues } as Project);
         } else {

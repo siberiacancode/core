@@ -8,17 +8,12 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import type { Box, Camera, Point, Scene, SceneNode, Target, Thread } from '@/index';
 
-import {
-  createClickSequence,
-  inRect,
-  selectionRect,
-  targetAt
-} from '@/app/components/Stage/selection';
-import { toolShortcut } from '@/app/components/Stage/shortcuts';
-import { tools } from '@/app/components/Stage/tools';
 import { isEditing } from '@/app/isEditing';
 import { useViewerRoot } from '@/app/root';
 import { anchor, mountScene, prepareFonts, screen, world, zoomAt } from '@/index';
+
+import { tools } from '../constants';
+import { createClickSequence, inRect, selectionRect, targetAt, toolShortcut } from '../helpers';
 
 export interface UseStageParams {
   active: string;
@@ -26,6 +21,7 @@ export interface UseStageParams {
   dark: boolean;
   editor: React.ReactNode;
   focus: { id: string; zoom?: boolean };
+  loading: boolean;
   mark: boolean;
   pageId: string;
   popupTarget?: Target;

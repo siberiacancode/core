@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "variables": {
+      "VariableID:Card": {
+        "id": "VariableID:Card",
+        "name": "Card",
+        "variableCollectionId": "Colors",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "Light": {
+            "r": 0.86,
+            "g": 0.86,
+            "b": 0.86,
+            "a": 1
+          },
+          "Dark": {
+            "r": 0.23,
+            "g": 0.23,
+            "b": 0.23,
+            "a": 1
+          }
+        }
+      },
+      "VariableID:Content": {
+        "id": "VariableID:Content",
+        "name": "Content",
+        "variableCollectionId": "Colors",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "Light": {
+            "r": 0.34,
+            "g": 0.34,
+            "b": 0.34,
+            "a": 1
+          },
+          "Dark": {
+            "r": 0.85,
+            "g": 0.85,
+            "b": 0.85,
+            "a": 1
+          }
+        }
+      },
+      "VariableID:Corner": {
+        "id": "VariableID:Corner",
+        "name": "Corner",
+        "variableCollectionId": "Radius",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "Rounded": 12,
+          "Square": 0
+        }
+      }
+    },
+    "variableCollections": {
+      "Colors": {
+        "id": "Colors",
+        "name": "Colors",
+        "defaultModeId": "Light",
+        "modes": [
+          {
+            "modeId": "Light",
+            "name": "Light"
+          },
+          {
+            "modeId": "Dark",
+            "name": "Dark"
+          }
+        ],
+        "variableIds": ["VariableID:Card", "VariableID:Content"]
+      },
+      "Radius": {
+        "id": "Radius",
+        "name": "Radius",
+        "defaultModeId": "Rounded",
+        "modes": [
+          {
+            "modeId": "Rounded",
+            "name": "Rounded"
+          },
+          {
+            "modeId": "Square",
+            "name": "Square"
+          }
+        ],
+        "variableIds": ["VariableID:Corner"]
+      }
+    }
+  }
+}

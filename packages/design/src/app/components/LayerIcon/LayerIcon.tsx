@@ -2,7 +2,7 @@ import { Box, Circle, Diamond, Frame, PenTool, Square, Type } from 'lucide-react
 
 import type { SceneNode } from '@/index';
 
-export const renderLayerIcon = (n: SceneNode) => {
+export const LayerIcon = ({ node: n }: { node: SceneNode }) => {
   const I =
     (
       {

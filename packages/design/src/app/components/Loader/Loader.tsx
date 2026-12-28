@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import type { Phase } from '@/app/loader/load';
 
-import { Logo } from './Logo';
+import { Logo } from '@/app/components/Logo';
 
 const MESSAGES = {
   opening: 'Opening your designs…',

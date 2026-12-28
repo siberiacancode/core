@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { SceneNode } from '@/index';
 
-import { renderLayerIcon } from '@/app/components/LayerIcon';
+import { LayerIcon } from '@/app/components/LayerIcon';
 
 interface LayerTreeProps {
   flat: boolean;
@@ -42,7 +42,7 @@ export const LayerTree = ({ n, level, selected, ids, pick, flat }: LayerTreeProp
           <span className='indent' />
         )}
         <Button className='name' onClick={(e) => pick(n.id, true, e.shiftKey)}>
-          {renderLayerIcon(n)}
+          <LayerIcon node={n} />
           <span>{n.source.name}</span>
           {n.source.visible === false && <EyeOff />}
         </Button>

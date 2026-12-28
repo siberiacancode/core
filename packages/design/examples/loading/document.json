@@ -261,6 +261,2113 @@
             }
           }
         ]
+      },
+      {
+        "id": "Cards",
+        "name": "Cards",
+        "type": "CANVAS",
+        "children": [
+          {
+            "id": "Card1",
+            "name": "Card 01",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 0, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card1Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 0, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card2",
+            "name": "Card 02",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 168, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card2Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 168, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card3",
+            "name": "Card 03",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 336, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card3Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 336, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card4",
+            "name": "Card 04",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 504, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card4Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 504, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card5",
+            "name": "Card 05",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 672, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card5Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 672, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card6",
+            "name": "Card 06",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 840, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card6Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 840, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card7",
+            "name": "Card 07",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1008, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card7Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1008, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card8",
+            "name": "Card 08",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1176, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card8Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1176, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card9",
+            "name": "Card 09",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1344, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card9Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1344, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card10",
+            "name": "Card 10",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1512, "y": 0, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card10Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1512, "y": 42, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card11",
+            "name": "Card 11",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 0, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card11Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 0, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card12",
+            "name": "Card 12",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 168, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card12Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 168, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card13",
+            "name": "Card 13",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 336, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card13Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 336, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card14",
+            "name": "Card 14",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 504, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card14Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 504, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card15",
+            "name": "Card 15",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 672, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card15Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 672, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card16",
+            "name": "Card 16",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 840, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card16Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 840, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card17",
+            "name": "Card 17",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1008, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card17Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1008, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card18",
+            "name": "Card 18",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1176, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card18Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1176, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card19",
+            "name": "Card 19",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1344, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card19Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1344, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card20",
+            "name": "Card 20",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1512, "y": 148, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card20Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1512, "y": 190, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card21",
+            "name": "Card 21",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 0, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card21Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 0, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card22",
+            "name": "Card 22",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 168, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card22Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 168, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card23",
+            "name": "Card 23",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 336, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card23Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 336, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card24",
+            "name": "Card 24",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 504, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card24Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 504, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card25",
+            "name": "Card 25",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 672, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card25Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 672, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card26",
+            "name": "Card 26",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 840, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card26Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 840, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card27",
+            "name": "Card 27",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1008, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card27Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1008, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card28",
+            "name": "Card 28",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1176, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card28Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1176, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card29",
+            "name": "Card 29",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1344, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card29Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1344, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card30",
+            "name": "Card 30",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1512, "y": 296, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card30Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1512, "y": 338, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card31",
+            "name": "Card 31",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 0, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card31Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 0, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card32",
+            "name": "Card 32",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 168, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card32Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 168, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card33",
+            "name": "Card 33",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 336, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card33Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 336, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card34",
+            "name": "Card 34",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 504, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card34Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 504, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card35",
+            "name": "Card 35",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 672, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card35Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 672, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card36",
+            "name": "Card 36",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 840, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card36Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 840, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card37",
+            "name": "Card 37",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1008, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card37Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1008, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card38",
+            "name": "Card 38",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1176, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card38Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1176, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card39",
+            "name": "Card 39",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1344, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card39Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1344, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card40",
+            "name": "Card 40",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1512, "y": 444, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card40Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1512, "y": 486, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card41",
+            "name": "Card 41",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 0, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card41Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 0, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card42",
+            "name": "Card 42",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 168, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card42Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 168, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card43",
+            "name": "Card 43",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 336, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card43Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 336, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card44",
+            "name": "Card 44",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 504, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card44Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 504, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card45",
+            "name": "Card 45",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 672, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card45Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 672, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card46",
+            "name": "Card 46",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 840, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card46Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 840, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card47",
+            "name": "Card 47",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1008, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card47Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1008, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card48",
+            "name": "Card 48",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1176, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card48Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1176, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card49",
+            "name": "Card 49",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1344, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card49Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1344, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Card50",
+            "name": "Card 50",
+            "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1512, "y": 592, "width": 144, "height": 104 },
+            "cornerRadius": 12,
+            "boundVariables": {
+              "cornerRadius": { "type": "VARIABLE_ALIAS", "id": "VariableID:Corner" }
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": { "r": 0.86, "g": 0.86, "b": 0.86, "a": 1 },
+                "boundVariables": { "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Card" } }
+              }
+            ],
+            "children": [
+              {
+                "id": "Card50Text",
+                "name": "Content",
+                "type": "TEXT",
+                "absoluteBoundingBox": { "x": 1512, "y": 634, "width": 144, "height": 20 },
+                "characters": "Content",
+                "style": {
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": 500,
+                  "lineHeightPx": 20,
+                  "textAlignHorizontal": "CENTER"
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": { "r": 0.34, "g": 0.34, "b": 0.34, "a": 1 },
+                    "boundVariables": {
+                      "color": { "type": "VARIABLE_ALIAS", "id": "VariableID:Content" }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   }

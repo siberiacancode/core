@@ -1,14 +1,6 @@
-import { Button } from '@base-ui/react/button';
 import { Menu } from '@base-ui/react/menu';
-import { useResizeObserver, useWindowEvent } from '@siberiacancode/reactuse';
-import { strToU8, zipSync } from 'fflate';
-import { Check, CodeXml, Copy, Download, Ellipsis, Eye, Terminal, X } from 'lucide-react';
-import Prism from 'prismjs';
-import { useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { Check, CodeXml, Copy, Download, Ellipsis, Eye, Terminal } from 'lucide-react';
 
-import type { generateCode } from '@/codegen/index';
-import type { SceneNode } from '@/engine/scene';
 import type { Format } from '@/formats';
 
 import { useViewerRoot } from '@/app/root';
@@ -17,104 +9,10 @@ import { cssOption, formats } from '@/formats';
 
 import type { UseCodePanelParams } from './hooks';
 
+import { Preview, Source } from './components';
+import { download, quote } from './helpers';
 import { useCodePanel } from './hooks';
 
-import 'prismjs/components/prism-typescript';
-import 'prismjs/components/prism-jsx';
-import 'prismjs/components/prism-tsx';
-
-const quote = (s: string) => `'${s.replaceAll("'", "'\\''")}'`;
-type Output = Awaited<ReturnType<typeof generateCode>>;
-function download({ files, assets }: Output) {
-  const data = zipSync({
-    ...Object.fromEntries(Object.entries(files).map(([name, value]) => [name, strToU8(value)])),
-    ...Object.fromEntries(
-      Object.entries(assets).map(([path, uri]) => [
-        path,
-        Uint8Array.from(atob(uri.split(',')[1]), (c) => c.charCodeAt(0))
-      ])
-    )
-  });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: 'application/zip' }));
-  a.download = 'design-code.zip';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-}
-interface PreviewProps {
-  html: string;
-  node: SceneNode;
-  close: () => void;
-}
-const Preview = ({ node, html, close }: PreviewProps) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const previewContainer = useViewerRoot().querySelector('main')!;
-  const [actual, setActual] = useState(false);
-  useResizeObserver(ref, ([entry]) => setSize(entry.contentRect));
-  useWindowEvent('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  });
-  const width = Math.max(1, Math.ceil(node.box.width));
-  const height = Math.max(1, Math.ceil(node.box.height));
-  const scale = actual
-    ? 1
-    : Math.max(0, Math.min(1, (size.width - 36) / width, (size.height - 36) / height));
-  return createPortal(
-    <div className='code-preview'>
-      <div className='preview-head'>
-        <strong>Preview</strong>
-        <span>
-          {width} × {height}
-        </span>
-        <Button onClick={() => setActual(!actual)}>{actual ? 'Fit' : '100%'}</Button>
-        <IconButton title='Close preview' onClick={close}>
-          <X />
-        </IconButton>
-      </div>
-      <div ref={ref} className='preview-scroll'>
-        <div
-          style={{
-            width: width * scale,
-            height: height * scale,
-            overflow: 'hidden',
-            margin: 'auto',
-            flexShrink: 0
-          }}
-        >
-          <iframe
-            style={{
-              width,
-              height,
-              transform: `scale(${scale})`,
-              transformOrigin: 'top left'
-            }}
-            sandbox=''
-            srcDoc={html}
-            title='Design preview'
-          />
-        </div>
-      </div>
-    </div>,
-    previewContainer
-  );
-};
-interface SourceProps {
-  file: string;
-  source: string;
-}
-const Source = ({ file, source }: SourceProps) => {
-  const lang = file.endsWith('css') ? 'css' : file.endsWith('tsx') ? 'tsx' : 'markup';
-  const first = source.slice(0, 4800);
-  const html = useMemo(() => Prism.highlight(first, Prism.languages[lang], lang), [first, lang]);
-  return (
-    <pre key={file}>
-      {/* eslint-disable-next-line react/dom-no-dangerously-set-innerhtml -- Prism escapes source text before highlighting. */}
-      <span dangerouslySetInnerHTML={{ __html: html }} />
-      {source.slice(first.length)}
-    </pre>
-  );
-};
 export const CodePanel = (props: UseCodePanelParams) => {
   const menuContainer = useViewerRoot().querySelector<HTMLElement>('.app') ?? undefined;
   const { node, copy, path } = props;
