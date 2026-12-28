@@ -6,6 +6,7 @@ import type { Modes, Project, Target, Thread } from '@/index';
 import { copyData } from '@/app/components/LayerMenu';
 import { last } from '@/app/components/Workspace/last';
 import { features } from '@/app/features';
+import { isEditing } from '@/app/isEditing';
 import { useViewerRoot } from '@/app/root';
 import { createDesignProject } from '@/index';
 
@@ -220,11 +221,7 @@ export const useWorkspace = ({
       !selection.length
     )
       return;
-    if (
-      (e.composedPath()[0] as Element).closest('textarea,input,select,[contenteditable=true]') ||
-      window.getSelection()?.toString()
-    )
-      return;
+    if (isEditing(e.composedPath()[0]) || window.getSelection()?.toString()) return;
     e.preventDefault();
     setMenu(undefined);
     copy(copyData(selection, e.altKey ? 'css' : 'json'));

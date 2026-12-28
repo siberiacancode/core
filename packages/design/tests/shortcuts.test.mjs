@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { toolShortcut } from '../src/app/components/Stage/shortcuts.ts';
+import { toolShortcut as resolveTool } from '../src/app/components/Stage/shortcuts.ts';
+
+const tools = [['c'], ['v'], ['h'], ['i']];
+const toolShortcut = (event) => resolveTool(event, tools);
 
 test('stage shortcuts follow the physical key across keyboard layouts', () => {
   assert.equal(toolShortcut({ code: 'KeyC', key: 'c' }), 'c');
@@ -17,4 +20,12 @@ test('stage shortcuts ignore composition and Alt and fall back when code is unav
   assert.equal(toolShortcut({ code: 'KeyC', key: 'ç', altKey: true }), undefined);
   assert.equal(toolShortcut({ code: '', key: 'C' }), 'c');
   assert.equal(toolShortcut({ code: 'Unidentified', key: 'c' }), 'c');
+});
+
+test('stage shortcuts only activate enabled tools', () => {
+  const withoutComments = [['v'], ['h'], ['i']];
+  assert.equal(resolveTool({ code: 'KeyC', key: 'с' }, withoutComments), undefined);
+  assert.equal(resolveTool({ code: '', key: 'c' }, withoutComments), undefined);
+  assert.equal(resolveTool({ code: 'KeyV', key: 'м' }, withoutComments), 'v');
+  assert.equal(resolveTool({ code: 'Digit1', key: 'c' }, tools), undefined);
 });

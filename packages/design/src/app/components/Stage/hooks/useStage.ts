@@ -16,6 +16,7 @@ import {
 } from '@/app/components/Stage/selection';
 import { toolShortcut } from '@/app/components/Stage/shortcuts';
 import { tools } from '@/app/components/Stage/tools';
+import { isEditing } from '@/app/isEditing';
 import { useViewerRoot } from '@/app/root';
 import { anchor, mountScene, prepareFonts, screen, world, zoomAt } from '@/index';
 
@@ -252,12 +253,8 @@ export const useStage = ({
   function key(e: KeyboardEvent) {
     if (root !== document && e.target !== document.body && !e.composedPath().includes(root)) return;
     if (e.defaultPrevented || root.querySelector('.layer-menu, .code-preview')) return;
-    if (
-      (e.composedPath()[0] as HTMLElement)?.closest('input,textarea,select') ||
-      e.metaKey ||
-      e.ctrlKey
-    )
-      return;
+    const target = e.composedPath()[0];
+    if (e.metaKey || e.ctrlKey || isEditing(target)) return;
     if (e.code === 'Space') {
       e.preventDefault();
       setSpace(true);
@@ -277,15 +274,15 @@ export const useStage = ({
       change('v');
       pick(selection.length === 1 ? (selected?.parent?.id ?? '') : '');
     }
-    if (e.key === 'Enter' && selected && !(e.composedPath()[0] as Element).closest('button')) {
+    if (e.key === 'Enter' && selected && !(target instanceof Element && target.closest('button'))) {
       const next = e.shiftKey
         ? selected.parent
         : selected.children.find((n) => n.source.visible !== false);
       if (next) pick(next.id);
     }
     if (e.key === '0') fit();
-    const shortcut = toolShortcut(e);
-    if (shortcut && tools.some(([k]) => k === shortcut)) change(shortcut);
+    const shortcut = toolShortcut(e, tools);
+    if (shortcut) change(shortcut);
   }
   function up(e: KeyboardEvent) {
     if (e.code === 'Space') setSpace(false);
