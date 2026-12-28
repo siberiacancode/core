@@ -6,7 +6,7 @@ import {
   inRect,
   selectionRect,
   targetAt
-} from '../src/app/components/Stage/selection.ts';
+} from '../src/app/components/Stage/helpers/selection.ts';
 
 const frame = { id: 'root', source: {}, box: { x: 0, y: 0, width: 300, height: 500 } };
 const group = {

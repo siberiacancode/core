@@ -1,14 +1,16 @@
 import { useContextMenu, useCopy, useWindowEvent } from '@siberiacancode/reactuse';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import type { Modes, Project, Target, Thread } from '@/index';
+import type { Project, Target, Thread } from '@/index';
 
 import { copyData } from '@/app/components/LayerMenu';
-import { last } from '@/app/components/Workspace/last';
 import { features } from '@/app/features';
 import { isEditing } from '@/app/isEditing';
 import { useViewerRoot } from '@/app/root';
 import { createDesignProject } from '@/index';
+
+import { last } from '../helpers';
+import { usePageScene } from './usePageScene';
 
 export interface UseWorkspaceParams {
   dark: boolean;
@@ -28,6 +30,7 @@ export interface UseWorkspaceParams {
 const draftCache = new Map<string, { draft?: Target; thread: string; text: string }>();
 
 export const useWorkspace = ({
+  rendered,
   failed,
   showLeft,
   p,
@@ -49,24 +52,14 @@ export const useWorkspace = ({
     const page = pages.find((pg) => pg.id === params.get('page'));
     if (page) return { page: page.id, id: params.get('node-id') ?? '' };
   });
-  const [page, setPage] = useState(initial?.page ?? pages[0].id);
-  const [modes, setModes] = useState<Modes>({});
-  const pageId = pages.find((n) => n.id === page)?.id ?? pages[0].id;
-  const [fontRevision, setFontRevision] = useState(0);
-  useEffect(() => {
-    const update = () => setFontRevision((v) => v + 1);
-    document.fonts.addEventListener('loadingdone', update);
-    document.fonts.ready.then(update);
-    return () => document.fonts.removeEventListener('loadingdone', update);
-  }, []);
-  const result = useMemo(() => {
-    try {
-      return project.pageScene(pageId, modes);
-    } catch (e) {
-      return String(e);
-    }
-    // eslint-disable-next-line react/exhaustive-deps -- Recompute HUG metrics when local fonts load.
-  }, [project, pageId, modes, fontRevision]);
+  const {
+    state: { pageId, pending, result },
+    functions: { getScene, selectPage: setPage, onRendered }
+  } = usePageScene({
+    project,
+    initialPage: initial?.page,
+    rendered
+  });
   useEffect(() => {
     if (typeof result === 'string') failed(result);
   }, [result, failed]);
@@ -138,7 +131,7 @@ export const useWorkspace = ({
     return pages.flatMap((pg) => {
       if (pg.id !== pageId && !everywhere) return [];
       try {
-        const data = pg.id === pageId ? result : project.pageScene(pg.id, modes);
+        const data = pg.id === pageId ? result : getScene(pg.id);
         return [...data.byId.values()]
           .filter(
             (n) =>
@@ -150,7 +143,7 @@ export const useWorkspace = ({
         return [];
       }
     });
-  }, [filter, left, finding, everywhere, result, pageId, project, pages, modes]);
+  }, [filter, left, finding, everywhere, result, pageId, getScene, pages]);
   function jump(index: number) {
     if (!matches.length) return;
     const { pg, n } = matches[(index + matches.length) % matches.length];
@@ -363,7 +356,7 @@ export const useWorkspace = ({
       controls,
       pages,
 
-      modes,
+      pending,
       pageId,
 
       ids,
@@ -394,8 +387,8 @@ export const useWorkspace = ({
       goToComponent,
       copyLink: () => copy(href),
       setControls,
+      onRendered,
       setPage,
-      setModes,
       setIds,
       setFocus,
       setTab,
@@ -422,3 +415,5 @@ export const useWorkspace = ({
     }
   };
 };
+
+export type WorkspaceData = Exclude<ReturnType<typeof useWorkspace>, string>;

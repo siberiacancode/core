@@ -3,8 +3,8 @@ import { ChevronDown, PanelLeft } from 'lucide-react';
 import type { DesignProps } from '@/react';
 
 import { EmptyState } from '@/app/components/EmptyState';
-import { Loader } from '@/app/components/Loader/Loader';
-import { Logo } from '@/app/components/Loader/Logo';
+import { Loader } from '@/app/components/Loader';
+import { Logo } from '@/app/components/Logo';
 import { ValidationReport } from '@/app/components/ValidationReport';
 import { Workspace } from '@/app/components/Workspace';
 import { IconButton } from '@/components/ui/icon-button';

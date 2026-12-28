@@ -3,12 +3,12 @@ import { createPortal } from 'react-dom';
 
 import type { SceneNode } from '@/index';
 
-import { tools } from '@/app/components/Stage/tools';
 import { IconButton } from '@/components/ui/icon-button';
 import { anchor, designDocument, screen } from '@/index';
 
 import type { UseStageParams } from './hooks';
 
+import { tools } from './constants';
 import { useStage } from './hooks';
 
 export const Stage = (props: UseStageParams) => {
@@ -69,7 +69,11 @@ export const Stage = (props: UseStageParams) => {
     );
   };
   return (
-    <main ref={refs.stageRef}>
+    <main
+      ref={refs.stageRef}
+      aria-busy={props.loading}
+      className='transition-opacity duration-150 aria-busy:pointer-events-none aria-busy:opacity-40 motion-reduce:transition-none'
+    >
       {state.warning && (
         <div className='font-warning' role='status'>
           <TriangleAlert />

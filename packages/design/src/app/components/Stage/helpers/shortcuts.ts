@@ -1,4 +1,4 @@
-import type { tools } from './tools.ts';
+import type { tools } from '../constants';
 
 type ShortcutEvent = Pick<KeyboardEvent, 'altKey' | 'code' | 'isComposing' | 'key'>;
 

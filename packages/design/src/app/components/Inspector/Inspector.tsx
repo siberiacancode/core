@@ -3,22 +3,13 @@ import { Copy, Frame, MessageSquare, Scan } from 'lucide-react';
 
 import type { Project, SceneNode } from '@/index';
 
-import { renderLayerIcon } from '@/app/components/LayerIcon';
+import { LayerIcon } from '@/app/components/LayerIcon';
 import { features } from '@/app/features';
 import { IconButton } from '@/components/ui/icon-button';
 import { isComponentDefinition } from '@/engine/animations';
 import { gradient } from '@/engine/paints';
 
-function formatKeyframes(name: string, frames: string) {
-  const blocks = Array.from(frames.matchAll(/([^{]+)\{([^}]+)\}/g), ([, selector, body]) => {
-    const declarations = body
-      .split(';')
-      .map((value) => value.trim())
-      .filter(Boolean);
-    return `  ${selector.trim()} {\n    ${declarations.join(';\n    ')};\n  }`;
-  });
-  return `@keyframes ${name} {\n${blocks.join('\n')}\n}`;
-}
+import { formatKeyframes } from './helpers';
 
 interface InspectorProps {
   n: SceneNode;
@@ -47,7 +38,7 @@ export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
     <>
       <section>
         <h3 className='name'>
-          {renderLayerIcon(n)}
+          <LayerIcon node={n} />
           <span>{s.name}</span>
           {features.comments && (
             <IconButton title='Comment on layer' onClick={comment}>
@@ -100,7 +91,12 @@ export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
             <>
               {row('Source', 'design-animations')}
               {row(origin.custom ? 'Custom' : 'Preset', origin.name)}
-              {row('Timing', animation.timing)}
+              <Button className='prop' onClick={() => copy(animation.timing)}>
+                <span className='shrink-0'>Timing</span>
+                <code className='block! min-w-0 truncate' title={animation.timing}>
+                  {animation.timing}
+                </code>
+              </Button>
             </>
           )}
           {isComponentDefinition(n) && <small>Static here. Plays on instances.</small>}
