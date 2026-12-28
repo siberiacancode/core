@@ -106,8 +106,8 @@ export const images = {
     )
   ),
   images: {
-    a: 'iVBORAAAA',
-    b: 'iVBORBBBB',
-    c: 'iVBORCCCC'
+    a: './images/a.png',
+    b: './images/b.png',
+    c: './images/c.png'
   }
 };

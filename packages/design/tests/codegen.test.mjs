@@ -50,7 +50,7 @@ test('Export reuses images and emits parseable TSX for both styling modes', asyn
   for (const styles of ['modules', 'tailwind']) {
     const result = await generateCode(root, { framework: 'react', styles });
     assert.equal(Object.keys(result.assets).length, 3);
-    assert.match(result.preview, /data:image\//);
+    assert.match(result.preview, /\.\/images\//);
     assert.ok(result.code.includes('assets/image-1'));
     assert.ok(!result.code.includes('base64,'));
     assert.equal(!!result.files['Design.module.css'], styles === 'modules');
@@ -62,6 +62,6 @@ test('Export reuses images and emits parseable TSX for both styling modes', asyn
   }
   assert.match(
     generateSource(root, { framework: 'html', styles: 'tailwind' }).markup,
-    /src="data:image\//
+    /src="\.\/images\//
   );
 });

@@ -1,12 +1,13 @@
 import type { Box, Camera, Point, Scene, SceneNode } from './scene.ts';
 
 import { generateSource } from './html.ts';
+import { mapFontFaces, selectionResources } from './resources.ts';
 import { bounds } from './scene.ts';
 
 export { prepareFonts } from './fonts.ts';
 
 // Share only the bundled fallback and the active project fonts with the isolated canvas.
-function fonts() {
+function fonts(projectCss = document.querySelector('style[data-design-fonts]')?.textContent) {
   const fonts: string[] = [];
   for (const sheet of document.styleSheets) {
     try {
@@ -22,8 +23,7 @@ function fonts() {
       /* External stylesheets are not readable. */
     }
   }
-  const project = document.querySelector('style[data-design-fonts]')?.textContent;
-  if (project) fonts.push(project);
+  if (projectCss) fonts.push(projectCss);
   return fonts.join('\n');
 }
 function createRoot(
@@ -31,14 +31,9 @@ function createRoot(
   n: SceneNode,
   index: number,
   origin: Point,
-  resolve?: (uri: string) => string
+  embedded?: Map<string, string>
 ) {
-  const { markup, css, assets } = generateSource(
-    n,
-    { framework: 'html', styles: 'css' },
-    !resolve,
-    index
-  );
+  const { markup, css } = generateSource(n, { framework: 'html', styles: 'css' }, true, index);
   const root = doc.createElement('div');
   Object.assign(root.style, {
     position: 'absolute',
@@ -50,11 +45,12 @@ function createRoot(
   });
   const style = doc.createElement('style');
   style.textContent = `${css}\n.root${index}_layer1 { pointer-events:auto }`;
-  root.innerHTML = resolve
-    ? markup.replace(
-        /src="\.\/(assets\/image-\d+\.(?:jpg|png))"/g,
-        (_, path) => `src="${resolve(assets[path])}"`
-      )
+  root.innerHTML = embedded
+    ? markup
+        .replace(/(src="|background-image:url\()([^"()\s]+)(?=[")])/g, (original, prefix, url) =>
+          embedded.has(url) ? prefix + embedded.get(url) : original
+        )
+        .replaceAll('loading="lazy"', 'loading="eager"')
     : markup;
   root.prepend(style);
   return root;
@@ -64,26 +60,11 @@ function extent(n: SceneNode): Box {
   return bounds([n, ...n.children.map((c) => ({ ...c, box: extent(c) }))]);
 }
 export const designDocument =
-  '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:"><style>html,body{margin:0;overflow:clip;user-select:none}svg[data-node-id]{pointer-events:visiblePainted}</style><body></body>';
+  "<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:\"><style>html,body{margin:0;overflow:clip;user-select:none}svg[data-node-id]{pointer-events:visiblePainted}</style><body></body>";
 
 // Mount one document per page. A camera change only touches the transform and
 // frames entering/leaving the viewport, never the existing layer DOM.
 export function mountScene(doc: Document, scene: Scene) {
-  // Share bitmap URLs across all instances, including remounts after zooming.
-  const urls = new Map<string, string>();
-  function imageURL(uri: string) {
-    const cached = urls.get(uri);
-    if (cached) return cached;
-    const base = uri.indexOf(',');
-    try {
-      const data = Uint8Array.from(atob(uri.slice(base + 1)), (c) => c.charCodeAt(0));
-      const url = URL.createObjectURL(new Blob([data], { type: uri.slice(5, uri.indexOf(';')) }));
-      urls.set(uri, url);
-      return url;
-    } catch {
-      return uri;
-    }
-  }
   const plane = doc.createElement('div');
   plane.style.cssText = 'position:absolute;inset:0;transform-origin:0 0;pointer-events:none';
   const style = doc.createElement('style');
@@ -124,7 +105,7 @@ export function mountScene(doc: Document, scene: Scene) {
           continue;
         }
         if (!element) {
-          element = createRoot(doc, n, index, { x: 0, y: 0 }, imageURL);
+          element = createRoot(doc, n, index, { x: 0, y: 0 });
           plane.insertBefore(element, next);
           mounted.set(index, element);
         }
@@ -142,10 +123,39 @@ export function mountScene(doc: Document, scene: Scene) {
       plane.remove();
       style.remove();
       mounted.clear();
-      for (const url of urls.values()) URL.revokeObjectURL(url);
-      urls.clear();
     }
   };
+}
+
+// A foreignObject rendered as an SVG image cannot load external files.
+async function embedResources(roots: SceneNode[]) {
+  const { families, images } = selectionResources(roots);
+  const css = document.querySelector('style[data-design-fonts]')?.textContent ?? '';
+  const urls = new Set(images);
+  mapFontFaces(
+    css,
+    (url) => {
+      urls.add(url);
+      return url;
+    },
+    families
+  );
+  const embedded = new Map<string, string>();
+  await Promise.all(
+    [...urls].map(async (url) => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Could not load ${url}`);
+      const blob = await response.blob();
+      const data = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+      embedded.set(url, data);
+    })
+  );
+  return { embedded, css: mapFontFaces(css, (url) => embedded.get(url)!, families) };
 }
 
 // Serialize the same isolated DOM at document scale. A temporary bitmap is
@@ -167,8 +177,9 @@ export async function rasterSelection(nodes: SceneNode[], scale: number, format:
   const body = document.createElement('div');
   body.style.cssText = 'position:relative;width:100%;height:100%';
   const style = document.createElement('style');
-  style.textContent = fonts();
-  body.append(style, ...roots.map((n, i) => createRoot(document, n, i, box)));
+  const resources = await embedResources(roots);
+  style.textContent = fonts(resources.css);
+  body.append(style, ...roots.map((n, i) => createRoot(document, n, i, box, resources.embedded)));
   const xml = new XMLSerializer().serializeToString(body);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width / scale} ${height / scale}"><foreignObject width="100%" height="100%">${xml}</foreignObject></svg>`;
   const img = new Image();

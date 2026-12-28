@@ -4,16 +4,18 @@ import type { generateCode } from '@/codegen/index';
 
 export const quote = (s: string) => `'${s.replaceAll("'", "'\\''")}'`;
 type Output = Awaited<ReturnType<typeof generateCode>>;
-export function download({ files, assets }: Output) {
-  const data = zipSync({
-    ...Object.fromEntries(Object.entries(files).map(([name, value]) => [name, strToU8(value)])),
-    ...Object.fromEntries(
-      Object.entries(assets).map(([path, uri]) => [
-        path,
-        Uint8Array.from(atob(uri.split(',')[1]), (c) => c.charCodeAt(0))
-      ])
-    )
-  });
+export async function download({ files, assets }: Output) {
+  const entries: Record<string, Uint8Array> = Object.fromEntries(
+    Object.entries(files).map(([name, value]) => [name, strToU8(value)])
+  );
+  await Promise.all(
+    Object.entries(assets).map(async ([path, url]) => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Could not load ${path}`);
+      entries[path] = new Uint8Array(await response.arrayBuffer());
+    })
+  );
+  const data = zipSync(entries);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([new Uint8Array(data)], { type: 'application/zip' }));
   a.download = 'design-code.zip';

@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import type { Layer, Variables } from './scene.ts';
 
-import { imageFillsSchema } from './images.ts';
+import { imageFillsSchema, localImage } from './images.ts';
 import { readDocument } from './import.ts';
 import { createDesignProject, resolveVariable } from './scene.ts';
 
@@ -265,7 +265,7 @@ export function validateDesign(
     if (!Object.hasOwn(images ?? {}, ref) && !Object.hasOwn(input.images ?? {}, ref))
       add(path, 'Image missing from images map', id, 'warning');
     else if (images?.[ref]?.startsWith('https://'))
-      add(path, 'Remote image requires local embedding for offline rendering', id, 'warning');
+      add(path, 'Run core-design images to download this remote image', id, 'warning');
   }
   const paths = new Map<string, string>();
   const seen = new Map<string, Layer>();
@@ -330,7 +330,7 @@ export function validateDesign(
     input?.images !== undefined &&
     !z.record(z.string(), z.string()).safeParse(input.images).success
   )
-    add('images', 'Expected a map of base64 images');
+    add('images', 'Expected a map of image paths');
   if (input?.document) walk(input.document, 'document');
   else if (input?.nodes && typeof input.nodes === 'object')
     for (const [id, n] of Object.entries(input.nodes))
@@ -349,6 +349,13 @@ export function validateDesign(
   if (!issues.some((i) => i.severity === 'error')) {
     try {
       const file = readDocument(data);
+      if (
+        file.images &&
+        Object.values(file.images).some(
+          (path) => typeof path !== 'string' || !localImage.test(path)
+        )
+      )
+        throw new Error('Expected relative image file paths');
       if (images) file.images = { ...file.images, ...images };
       if (!validateScenes) return { valid: true as const, issues, file, meta };
       const project = createDesignProject(file, meta);

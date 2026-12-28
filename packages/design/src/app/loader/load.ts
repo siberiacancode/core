@@ -1,5 +1,7 @@
 import type { Project } from '../../comments.ts';
 
+import { localImage } from '../../engine/images.ts';
+import { mapFontFaces } from '../../engine/resources.ts';
 import { validateDesign } from '../../engine/validate.ts';
 
 export interface ProjectEntry {
@@ -51,6 +53,17 @@ export async function loadProjects(
 ): Promise<Project[]> {
   const { url } = source;
   const relative = (path: string) => new URL(path, url).href;
+  const resource = (path: string) => {
+    if (!/^(?:\.\/)?(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|woff2?|ttf|otf)$/i.test(path))
+      throw new Error(`Invalid asset path ${path}`);
+    return relative(path).replaceAll('(', '%28').replaceAll(')', '%29').replaceAll("'", '%27');
+  };
+  const resolveImages = (images: Record<string, string>) =>
+    Object.fromEntries(
+      Object.entries(images)
+        .filter(([, path]) => localImage.test(path))
+        .map(([ref, path]) => [ref, resource(path)])
+    );
   progress('loading');
   if (source.kind === 'local') return read(url, signal);
   if (source.kind === 'build') {
@@ -61,14 +74,20 @@ export async function loadProjects(
       fonts && read(relative(fonts), signal)
     ]);
     if (!project?.file?.document || project.key !== key) throw new Error('Invalid project data');
-    if (fills) project.file.images = fills;
-    if (fontCss) project.fontCss = fontCss;
+    if (fills) project.file.images = resolveImages(fills);
+    if (fontCss) project.fontCss = mapFontFaces(fontCss, resource);
     return [project];
   }
-  const [document, variables, images] = await Promise.all([
+  const [document, variables, images, fonts] = await Promise.all([
     read(url, signal),
     read(relative('variables.json'), signal, true),
-    read(relative('images.json'), signal, true)
+    read(relative('images.json'), signal, true),
+    fetch(relative('fonts.css'), { signal }).then((response) => {
+      if (response.status === 404 || response.headers.get('content-type')?.includes('text/html'))
+        return '';
+      if (!response.ok) throw new Error('Could not load fonts.css');
+      return response.text();
+    })
   ]);
   progress('preparing');
   const result = validateDesign(document, variables, images, { validateScenes: false });
@@ -79,8 +98,10 @@ export async function loadProjects(
         .map((issue) => `${issue.path}: ${issue.message}`)
         .join('\n')
     );
+  if (result.file.images) result.file.images = resolveImages(result.file.images);
   return [
     {
+      fontCss: fonts ? mapFontFaces(fonts, resource) : undefined,
       key: '.',
       file: result.file,
       meta: result.meta,

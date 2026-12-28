@@ -2,7 +2,6 @@ import type { SceneNode } from './scene.ts';
 
 import { isComponentDefinition } from './animations.ts';
 import { reactComponents } from './components.ts';
-import { imageBytes } from './images.ts';
 import { gradient, stretchMatrix } from './paints.ts';
 import { hex } from './scene.ts';
 import { renderText } from './textRuns.ts';
@@ -179,7 +178,7 @@ function rules(n: SceneNode, parent: SceneNode | undefined, adaptive: boolean) {
     (!s.fills?.some((p) => p.type.startsWith('GRADIENT_')) &&
       !n.children.length &&
       !!(s.fillGeometry?.length || s.strokeGeometry?.length) &&
-      !n.imageData)
+      !n.imageUrl)
   )
     r.overflow = 'visible';
   else {
@@ -397,7 +396,7 @@ export function generateSource(
       (s.type === 'VECTOR' ||
         (!n.children.length &&
           !!(s.fillGeometry?.length || s.strokeGeometry?.length) &&
-          !n.imageData &&
+          !n.imageUrl &&
           s.type !== 'TEXT'));
     const tag = svg ? 'svg' : s.type === 'TEXT' ? 'span' : 'div';
     const children = n.children
@@ -434,7 +433,12 @@ export function generateSource(
       if (s.type === 'TEXT' && s.characterStyleOverrides?.length && r.display === 'flex')
         content = `<span>${content}</span>`;
       function image(data: string, stroke: boolean) {
-        if (!imageBytes(data)) return '';
+        if (
+          !/^(?:(?:https?:\/\/[\w.[\]:-]+)?\/|\.\/)?(?:[\w.%~-]+\/)*[\w.-]+\.(?:png|jpe?g)$/i.test(
+            data
+          )
+        )
+          return '';
         const paint = (stroke ? s.strokes : s.fills)?.find(
           (p) => p.visible !== false && p.type === 'IMAGE'
         );
@@ -444,19 +448,19 @@ export function generateSource(
         const attributes = react
           ? `{{position:'absolute',inset:0,width:'100%',height:'100%',borderRadius:'inherit',objectFit:'${fit}',opacity:${opacity}}}`
           : `"position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:${fit};opacity:${opacity}"`;
-        const png = data.startsWith('iVBOR');
-        const uri = `data:image/${png ? 'png' : 'jpeg'};base64,${data}`;
-        let src = `"${uri}"`;
-        if (!inline && paint?.scaleMode !== 'TILE') {
+        let uri = data;
+        if (!inline) {
           let path = paths.get(data);
           if (!path) {
-            path = `assets/image-${paths.size + 1}${png ? '.png' : '.jpg'}`;
+            path = `assets/image-${paths.size + 1}${/\.png$/i.test(data) ? '.png' : '.jpg'}`;
             paths.set(data, path);
-            assets[path] = uri;
+            assets[path] = data;
           }
-          src = react ? `{new URL("./${path}", import.meta.url).href}` : `"./${path}"`;
+          uri = `./${path}`;
         }
-        let img = `<img alt="" style=${attributes} src=${src}/>`;
+        const src =
+          react && !inline ? `{new URL("${uri}", import.meta.url).href}` : `"${esc(uri)}"`;
+        let img = `<img alt="" loading="lazy" decoding="async" style=${attributes} src=${src}/>`;
         if (
           paint?.scaleMode === 'TILE' ||
           (paint?.scaleMode === 'STRETCH' && paint.imageTransform)
@@ -467,10 +471,18 @@ export function generateSource(
           if (paint.scaleMode === 'TILE') {
             const scale = Math.max(0.001, num(paint.scalingFactor ?? 1));
             const size = num(100 / scale);
+            const background = inline
+              ? `'url(${uri})'`
+              : `'url(' + new URL("${uri}", import.meta.url).href + ')'`;
             const tile = react
-              ? `{{position:'absolute',inset:0,width:'${size}%',height:'${size}%',backgroundImage:'url(${uri})',transformOrigin:'0 0',transform:'scale(${scale})',opacity:${opacity}}}`
+              ? `{{position:'absolute',inset:0,width:'${size}%',height:'${size}%',backgroundImage:${background},transformOrigin:'0 0',transform:'scale(${scale})',opacity:${opacity}}}`
               : `"position:absolute;inset:0;width:${size}%;height:${size}%;background-image:url(${uri});transform-origin:0 0;transform:scale(${scale});opacity:${opacity}"`;
-            img = `<span style=${tile}></span>`;
+            if (component && vue && !inline) {
+              const tileId = [id, stroke ? 'StrokeTile' : 'FillTile'].join('');
+              styles.push(`.${tileId} { background-image:url(${uri}); }`);
+              const attr = tw ? `class="${tileId}"` : `:class="$style.${tileId}"`;
+              img = `<span ${attr} style=${tile.replace(`background-image:url(${uri});`, '')}></span>`;
+            } else img = `<span style=${tile}></span>`;
           } else if (paint.imageTransform) {
             const matrix = stretchMatrix(paint.imageTransform, n.box) ?? 'none';
             const transform = react
@@ -493,10 +505,10 @@ export function generateSource(
           : `"position:absolute;inset:0;padding:${width};border-radius:inherit;mask:${mask};mask-composite:exclude;pointer-events:none"`;
         return `<span style=${ring}>${img}</span>`;
       }
-      if (!svg && s.type !== 'TEXT' && n.imageData) content = image(n.imageData, false);
+      if (!svg && s.type !== 'TEXT' && n.imageUrl) content = image(n.imageUrl, false);
       if (children.length)
         content += `\n${children.map((c) => c[component ? 1 : 0]).join('\n')}\n${pad}`;
-      if (!svg && s.type !== 'TEXT' && n.strokeImageData) content += image(n.strokeImageData, true);
+      if (!svg && s.type !== 'TEXT' && n.strokeImageUrl) content += image(n.strokeImageUrl, true);
       if (!svg && s.type !== 'TEXT' && s.strokes?.length) {
         const stroke = gradient({ ...s, fills: s.strokes }, n.box);
         if (stroke) {

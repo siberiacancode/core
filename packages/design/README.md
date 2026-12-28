@@ -29,9 +29,28 @@ npx core-design ui design --open
 
 Select a layer and open **Code** to preview or download the source.
 
+## Assets and CLI
+
+Save the Figma image fills response as `fills.json`. Run the following command while its download URLs are valid.
+
+```bash
+npx core-design images fills.json --out design/images.json
+```
+
+The command saves PNG and JPEG files in `design/images/` and maps each Figma reference to a relative path in `images.json`. Keep both together. Place project fonts in `design/fonts/` or pass `--fonts` to the CLI.
+
+```bash
+npx core-design validate design
+npx core-design list design
+npx core-design export design --node 1:2 --format json
+npx core-design export design --node 1:2 --framework react --css modules --out ./selection
+```
+
+Use a node ID from `list`. Without `--out`, agents receive source text in `files` and a map from export paths to local files in `assets`. With `--out`, the CLI copies the selection and its assets into a new directory.
+
 ## React
 
-Place `document.json` in `public/design/` and render the full viewer on a page.
+Place `document.json` in `public/design/` and render the full viewer on a page. For images, include `images.json` and `images/` alongside it. For custom fonts, add `fonts.css` with local `@font-face` URLs such as `url(./fonts/inter.woff2)`.
 
 ```tsx
 import { Design } from '@siberiacancode/design/react';

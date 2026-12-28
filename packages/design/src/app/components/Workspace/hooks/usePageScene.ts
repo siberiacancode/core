@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useReducer, useState } from 'react';
 
 import type { createDesignProject, Scene } from '@/index';
 
@@ -7,20 +7,31 @@ interface UsePageSceneParams {
   project: ReturnType<typeof createDesignProject>;
 }
 
+const measuredFonts = (scene: Scene) => {
+  const measured = new Set<string>();
+  for (const node of scene.byId.values()) {
+    const layer = node.source;
+    if (layer.type !== 'TEXT' || layer.absoluteBoundingBox) continue;
+    if (
+      layer.layoutSizingHorizontal === 'HUG' ||
+      layer.style?.textAutoResize === 'WIDTH_AND_HEIGHT'
+    ) {
+      measured.add((layer.style?.fontFamily || 'Geist').toLowerCase());
+      measured.add('geist variable');
+    }
+  }
+
+  return measured;
+};
+
 export const usePageScene = ({ project, initialPage }: UsePageSceneParams) => {
   const { pages } = project;
   const [page, setPage] = useState(initialPage ?? pages[0].id);
   const [target, setTarget] = useState<string>();
   const pending = pages.find((item) => item.id === target)?.id;
-  const [fontRevision, setFontRevision] = useState(0);
-  useEffect(() => {
-    const update = () => setFontRevision((v) => v + 1);
-    document.fonts.addEventListener('loadingdone', update);
-    return () => document.fonts.removeEventListener('loadingdone', update);
-  }, []);
-
+  const [, refresh] = useReducer((revision: number) => revision + 1, 0);
   const functions = useMemo(() => {
-    const cache = new Map<string, Scene>();
+    const cache = new Map<string, { scene: Scene; fonts: Set<string> }>();
     return {
       selectPage: (id: string) => {
         if (cache.has(id)) {
@@ -30,14 +41,25 @@ export const usePageScene = ({ project, initialPage }: UsePageSceneParams) => {
       },
       getScene: (id: string) => {
         const cached = cache.get(id);
-        if (cached) return cached;
+        if (cached) return cached.scene;
         const scene = project.pageScene(id);
-        cache.set(id, scene);
+        cache.set(id, { scene, fonts: measuredFonts(scene) });
         return scene;
+      },
+      updateFonts: (event: FontFaceSetLoadEvent) => {
+        const loaded = event.fontfaces.map((face) =>
+          face.family.replace(/['"]/g, '').toLowerCase()
+        );
+        let changed = false;
+        for (const [id, { fonts }] of cache) {
+          if (!loaded.some((name) => fonts.has(name))) continue;
+          cache.delete(id);
+          changed = true;
+        }
+        if (changed) refresh();
       }
     };
-    // eslint-disable-next-line react/exhaustive-deps -- Font metrics affect HUG layout.
-  }, [project, fontRevision]);
+  }, [project]);
 
   const pageId = pages.find((item) => item.id === page)?.id ?? pages[0].id;
   useLayoutEffect(() => {
@@ -58,6 +80,10 @@ export const usePageScene = ({ project, initialPage }: UsePageSceneParams) => {
   } catch (error) {
     result = String(error);
   }
+  useEffect(() => {
+    document.fonts.addEventListener('loadingdone', functions.updateFonts);
+    return () => document.fonts.removeEventListener('loadingdone', functions.updateFonts);
+  }, [functions]);
   return {
     state: { pageId, pending, result },
     functions

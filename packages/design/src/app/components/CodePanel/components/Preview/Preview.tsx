@@ -46,7 +46,7 @@ export const Preview = ({ node, html, close }: PreviewProps) => {
               transform: `scale(${state.scale})`,
               transformOrigin: 'top left'
             }}
-            sandbox=''
+            sandbox='allow-same-origin'
             srcDoc={html}
             title='Design preview'
           />

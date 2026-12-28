@@ -1,16 +1,18 @@
 import type { Plugin } from 'vite';
 
 import { createHash, randomUUID } from 'node:crypto';
-import { readdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
-import { join, relative, resolve } from 'node:path';
+import { readdir, readFile, realpath, rename, unlink, writeFile } from 'node:fs/promises';
+import { extname, join, relative, resolve } from 'node:path';
 import process from 'node:process';
 
 import type { Project } from '../comments.ts';
 import type { ViewerMode } from '../features.ts';
+import type { RegisterAsset } from './assets.ts';
 
 import { commentsSchema } from '../comments.ts';
 import { validateDesign } from '../engine/validate.ts';
 import { resolveFeatures } from '../features.ts';
+import { resolveImages } from './assets.ts';
 import { fontFile, projectFonts } from './fonts.ts';
 
 const empty = { version: 1, comments: [] };
@@ -28,7 +30,8 @@ export async function scan(
   directory: string,
   filename?: string,
   fonts?: string,
-  mode: ViewerMode = 'ui'
+  mode: ViewerMode = 'ui',
+  register: RegisterAsset = (_, name) => `/__design-assets/${name}`
 ) {
   const features = resolveFeatures(mode);
   const projects: Project[] = [];
@@ -58,12 +61,13 @@ export async function scan(
           projects.push({ key, error: 'Invalid Figma JSON', issues: result.issues } as Project);
         } else {
           const { file, issues } = result;
+          if (file.images) file.images = await resolveImages(dir, file.images, register);
           const folder =
             fonts ??
             (entries.some((entry) => entry.isDirectory() && entry.name === 'fonts')
               ? join(dir, 'fonts')
               : undefined);
-          const fontCss = folder ? await projectFonts(folder, file.document) : undefined;
+          const fontCss = folder ? await projectFonts(folder, file.document, register) : undefined;
           const comments = features.comments
             ? await optional(join(dir, 'comments.json'), empty)
             : undefined;
@@ -96,6 +100,11 @@ export async function scan(
 export function design(directory = 'designs', filename?: string, fonts?: string): Plugin {
   const root = resolve(directory);
   const fontRoot = fonts ? resolve(fonts) : undefined;
+  const assets = new Map<string, string>();
+  const register: RegisterAsset = (path, name) => {
+    assets.set(name, path);
+    return `/__design-assets/${name}`;
+  };
   let busy = false;
   let embedProjects = false;
   return {
@@ -108,8 +117,15 @@ export function design(directory = 'designs', filename?: string, fonts?: string)
       if (id === 'virtual:designs') return `\0${id}`;
     },
     async load(id) {
-      if (id === '\0virtual:designs')
-        return `export default ${JSON.stringify(embedProjects ? await scan(root, filename, fontRoot, 'build') : [])}`;
+      if (id !== '\0virtual:designs') return;
+      if (!embedProjects) return 'export default []';
+      const projects = await scan(root, filename, fontRoot, 'build', (path, name) => {
+        assets.set(name, path);
+        return `./assets/${name}`;
+      });
+      for (const [name, path] of assets)
+        this.emitFile({ type: 'asset', fileName: `assets/${name}`, source: await readFile(path) });
+      return `export default ${JSON.stringify(projects)}`;
     },
     configureServer(server) {
       server.watcher.add(root);
@@ -120,9 +136,34 @@ export function design(directory = 'designs', filename?: string, fonts?: string)
             (file.startsWith(root) || (fontRoot && file.startsWith(fontRoot)))) ||
           (file.startsWith(root) &&
             (/(?:document|variables|images|comments)\.json$/.test(file) ||
+              /\.(?:png|jpe?g)$/i.test(file) ||
               (filename && file === join(root, filename))))
         )
           server.ws.send({ type: 'custom', event: 'design-change' });
+      });
+      server.middlewares.use('/__design-assets', async (req, res) => {
+        const name = req.url?.slice(1) ?? '';
+        const path = assets.get(name);
+        if (!path || req.method !== 'GET') {
+          res.statusCode = 404;
+          res.end();
+          return;
+        }
+        try {
+          if ((await realpath(path)) !== path) throw new Error('Asset changed');
+          const bytes = await readFile(path);
+          const ext = extname(name).slice(1);
+          res.setHeader(
+            'Content-Type',
+            fontFile.test(name) ? `font/${ext}` : ext === 'png' ? 'image/png' : 'image/jpeg'
+          );
+          res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          res.end(bytes);
+        } catch {
+          res.statusCode = 404;
+          res.end();
+        }
       });
       server.middlewares.use('/__design', async (req, res) => {
         res.setHeader('Content-Type', 'application/json');
@@ -132,7 +173,16 @@ export function design(directory = 'designs', filename?: string, fonts?: string)
           res.end(JSON.stringify(data));
         }
         try {
-          if (req.method === 'GET') return send(200, await scan(root, filename, fontRoot));
+          if (req.method === 'GET') {
+            const next = new Map<string, string>();
+            const projects = await scan(root, filename, fontRoot, 'ui', (path, name) => {
+              next.set(name, path);
+              return `/__design-assets/${name}`;
+            });
+            assets.clear();
+            for (const [name, path] of next) assets.set(name, path);
+            return send(200, projects);
+          }
           if (
             req.method !== 'POST' ||
             req.headers['content-type'] !== 'application/json' ||
@@ -150,7 +200,7 @@ export function design(directory = 'designs', filename?: string, fonts?: string)
           if (busy) return send(409, 'Save in progress');
           busy = true;
           try {
-            const project = (await scan(root, filename, fontRoot)).find(
+            const project = (await scan(root, filename, fontRoot, 'ui', register)).find(
               (p) => p.key === key && !p.error
             );
             if (!project || base !== project.revision)

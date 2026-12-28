@@ -15,7 +15,6 @@ import type { Issue } from './validate.ts';
 import { createPluginResolver } from '../plugins/index.ts';
 import { createVariantAnimator } from './animations.ts';
 import { measureHugText } from './fonts.ts';
-import { imageBytes } from './images.ts';
 import { layoutInstance, move } from './layout.ts';
 
 export type { GetFileResponse, GetLocalVariablesResponse };
@@ -186,12 +185,12 @@ export interface SceneNode {
   component?: { id: string; name: string; variant?: string; label?: string };
   fill?: string;
   id: string;
-  imageData?: string;
+  imageUrl?: string;
   parent?: SceneNode;
   source: Layer;
   states?: Partial<Record<'active' | 'hover', Layer>>;
   stroke?: string;
-  strokeImageData?: string;
+  strokeImageUrl?: string;
 }
 export function bounds(nodes: SceneNode[]): Box {
   if (!nodes.length) return { x: 0, y: 0, width: 1, height: 1 };
@@ -206,9 +205,7 @@ export function bounds(nodes: SceneNode[]): Box {
 }
 // A document owns its definitions. A page only owns the instances rendered on it.
 export const createDesignProject = (file: FileData, meta: Variables) => {
-  const images = new Map(
-    Object.entries(file.images ?? {}).map(([key, value]) => [key, imageBytes(value)])
-  );
+  const images = new Map(Object.entries(file.images ?? {}));
   const index = new Map<string, Layer>();
   const animateVariants = createVariantAnimator(index);
   const resolvePlugins = createPluginResolver();
@@ -299,8 +296,8 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
       const imageKey =
         s.imageKey ?? s.fills?.find((p) => p.visible !== false && p.type === 'IMAGE')?.imageRef;
       const strokeKey = s.strokes?.find((p) => p.visible !== false && p.type === 'IMAGE')?.imageRef;
-      const imageData = imageKey ? images.get(imageKey) : undefined;
-      const strokeImageData = strokeKey ? images.get(strokeKey) : undefined;
+      const imageUrl = imageKey ? images.get(imageKey) : undefined;
+      const strokeImageUrl = strokeKey ? images.get(strokeKey) : undefined;
       function paint(key: 'fills' | 'strokes') {
         const p = s[key]?.find((p) => p.visible !== false);
         if (!p) return;
@@ -328,8 +325,8 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
         return color ? hex(color, p.opacity) : undefined;
       }
       const n: SceneNode = {
-        imageData,
-        strokeImageData,
+        imageUrl,
+        strokeImageUrl,
         id,
         source: s,
         box,

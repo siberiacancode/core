@@ -10,7 +10,7 @@ import { cssOption, formats } from '@/formats';
 import type { UseCodePanelParams } from './hooks';
 
 import { Preview, Source } from './components';
-import { download, quote } from './helpers';
+import { quote } from './helpers';
 import { useCodePanel } from './hooks';
 
 export const CodePanel = (props: UseCodePanelParams) => {
@@ -77,10 +77,7 @@ export const CodePanel = (props: UseCodePanelParams) => {
                   <Terminal />
                   Copy CLI command
                 </Menu.Item>
-                <Menu.Item
-                  disabled={!state.result}
-                  onClick={() => state.result && download(state.result)}
-                >
+                <Menu.Item disabled={!state.result} onClick={functions.downloadZip}>
                   <Download />
                   Download ZIP
                 </Menu.Item>
@@ -105,15 +102,14 @@ export const CodePanel = (props: UseCodePanelParams) => {
               <Copy />
             </IconButton>
           </div>
+          {state.error && (
+            <span role='alert'>Could not download project files. Check the asset paths.</span>
+          )}
           <Source file={name} source={files[name]} />
           {state.preview && (
             <Preview
-              html={
-                props.fontCss
-                  ? state.result.preview.replace('<style>', `<style>${props.fontCss}`)
-                  : state.result.preview
-              }
               close={() => functions.setPreview(false)}
+              html={state.result.preview}
               node={node}
             />
           )}

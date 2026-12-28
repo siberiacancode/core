@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import {
-  createDesignProject,
-  embedImageFills,
-  generateSource,
-  validateDesign
-} from '../src/index.ts';
+import { images } from '../bin/images.ts';
+import { createDesignProject, generateSource, validateDesign } from '../src/index.ts';
 import { scan } from '../src/server/plugin.ts';
 
 const pixel =
@@ -41,6 +38,8 @@ test('image diagnostics identify the reference and node without changing REST da
   );
   for (const invalid of [
     { images: {} },
+    response({ photo: '../private.png' }),
+    response({ photo: pixel }),
     response({ photo: 'javascript:bad' }),
     response({ photo: 'data:image/png;base64,abc' })
   ]) {
@@ -50,34 +49,40 @@ test('image diagnostics identify the reference and node without changing REST da
   }
   assert.equal(file.images, undefined);
 });
-test('remote images only load with an explicit resolver', async () => {
-  const url = 'https://example.org/photo.png';
-  const input = response({ photo: url, ring: pixel });
-  const result = validateDesign(file, undefined, input);
-  assert.equal(result.valid, true);
-  assert.equal(result.issues.length, 1);
-  const calls = [];
-  const map = await embedImageFills(input, async (value) => {
-    calls.push(value);
-    return pixel;
-  });
-  assert.deepEqual(calls, [url]);
-  assert.equal(map.photo, map.ring);
-});
 test('CLI and viewer share the sidecar and export fills and strokes', async (t) => {
   const dir = mkdtempSync('./.test-images-');
   t.after(() => rmSync(dir, { recursive: true }));
   writeFileSync(`${dir}/document.json`, JSON.stringify(file));
-  writeFileSync(`${dir}/source.json`, JSON.stringify(response({ photo: pixel, ring: pixel })));
-  assert.deepEqual(cli('validate', dir, '--images', `${dir}/source.json`).issues, []);
-  assert.equal(cli('images', `${dir}/source.json`, '--out', `${dir}/images.json`).count, 2);
-  assert.equal(cli('images', `${dir}/source.json`, '--out', `${dir}/images.json`).status, 1);
+  const url = 'https://example.org/photo.png';
+  const input = `${dir}/source.json`;
+  const manifest = `${dir}/images.json`;
+  writeFileSync(input, JSON.stringify(response({ photo: url, ring: url, unrelated: url })));
+  const bytes = Buffer.from(pixel.split(',')[1], 'base64');
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(bytes));
+  await images.handler({ input, out: manifest });
+  assert.equal(fetch.mock.callCount(), 1);
+  const map = JSON.parse(readFileSync(manifest)).meta.images;
+  assert.equal(map.photo, map.ring);
+  assert.deepEqual(readFileSync(`${dir}/${map.photo}`), bytes);
+  await assert.rejects(images.handler({ input, out: manifest }), { code: 'EEXIST' });
   assert.deepEqual(cli('validate', dir).issues, []);
-  assert.equal((await scan(dir))[0].file.images.photo, pixel);
+  assert.match((await scan(dir))[0].file.images.photo, /^\/__design-assets\//);
+  const json = cli('export', dir, '--node', '1:2', '--format', 'json');
+  const refs = JSON.parse(json.files['images.json']).meta.images;
+  assert.equal(refs.photo, refs.ring);
+  assert.equal(refs.unrelated, undefined);
+  assert.deepEqual(readFileSync(json.assets[refs.photo.slice(2)]), bytes);
+  const dest = `${dir}/output`;
+  assert.equal(cli('export', dir, '--node', '1:2', '--out', dest).status, 0);
+  assert.deepEqual(readFileSync(`${dest}/assets/image-1.png`), bytes);
   const out = cli('export', dir, '--node', '1:2');
   assert.equal(out.status, 0);
   assert.match(out.files['index.html'], /object-fit:cover/);
   assert.match(out.files['index.html'], /mask-composite:exclude/);
+  rmSync(`${dir}/${map.photo}`);
+  const missing = cli('validate', dir);
+  assert.equal(missing.status, 1);
+  assert.equal(missing.issues[0].path, 'images.json.meta.images.photo');
   writeFileSync(`${dir}/images.json`, JSON.stringify(response({ photo: 42 })));
   const invalid = cli('validate', dir);
   assert.equal(invalid.status, 1);
@@ -86,7 +91,7 @@ test('CLI and viewer share the sidecar and export fills and strokes', async (t) 
 
 test('TILE repeats at the requested scale and STRETCH inverts the normalized crop', () => {
   for (const [mode, attributes, expected] of [
-    ['TILE', { scalingFactor: 0.5 }, /background-image:url\(data:image.*scale\(0.5\)/],
+    ['TILE', { scalingFactor: 0.5 }, /background-image:url\(\.\/images.*scale\(0.5\)/],
     [
       'STRETCH',
       {
@@ -101,7 +106,11 @@ test('TILE repeats at the requested scale and STRETCH inverts the normalized cro
   ]) {
     const doc = structuredClone(file);
     Object.assign(doc.document.children[0].fills[0], attributes, { scaleMode: mode });
-    const result = validateDesign(doc, undefined, response({ photo: pixel, ring: pixel }));
+    const result = validateDesign(
+      doc,
+      undefined,
+      response({ photo: './images/a.png', ring: './images/a.png' })
+    );
     assert.deepEqual(result.issues, []);
     const root = createDesignProject(result.file, result.meta).pageScene('1:1').roots[0];
     assert.match(generateSource(root).markup, expected);

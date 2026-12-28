@@ -1,6 +1,6 @@
 import type { Argv } from 'yargs';
 
-import { mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 import { scan } from '../src/server/plugin.ts';
@@ -32,7 +32,11 @@ export const build = {
       }),
   handler: async ({ input = 'designs', fonts, out = 'dist' }: BuildOptions) => {
     const { directory, filename, fontDirectory } = await viewerInput(input, fonts);
-    const projects = await scan(directory, filename, fontDirectory, 'build');
+    const assets = new Map<string, string>();
+    const projects = await scan(directory, filename, fontDirectory, 'build', (path, name) => {
+      assets.set(name, path);
+      return `./projects/${name}`;
+    });
     if (!projects.length) throw new Error('No design projects found');
     const invalid = projects.find((project) => project.error);
     if (invalid) throw new Error(`${invalid.key}: ${invalid.error}`);
@@ -52,7 +56,11 @@ export const build = {
       managed &&
       (!files.some((e) => e.name === 'core-design.json') ||
         files.some(
-          (e) => !e.isFile() || !/^(?:core-design|\d+(?:\.(?:images|fonts))?)\.json$/.test(e.name)
+          (e) =>
+            !e.isFile() ||
+            !/^(?:(?:core-design|\d+(?:\.(?:images|fonts))?)\.json|[a-f0-9]{64}\.(?:png|jpe?g|woff2?|ttf|otf))$/.test(
+              e.name
+            )
         ))
     )
       throw new Error('Unexpected files in output directory');
@@ -64,6 +72,10 @@ export const build = {
       remaining.delete(name);
       return `./projects/${name}`;
     };
+    for (const [name, path] of assets) {
+      await copyFile(path, join(data, name));
+      remaining.delete(name);
+    }
     const manifest = [];
     for (const [index, project] of projects.entries()) {
       const {

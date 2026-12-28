@@ -7,7 +7,7 @@ export const list = {
   describe: 'List layers and component IDs',
   builder: projectOptions,
   handler: async (options: ProjectOptions) => {
-    const result = await loadProject(options);
+    const result = await loadProject(options, 'list');
     if (!result) return;
     const { valid, issues, pages, project } = result;
     const scenes = pages.map((p) => ({ page: p, scene: project.pageScene(p.id) }));

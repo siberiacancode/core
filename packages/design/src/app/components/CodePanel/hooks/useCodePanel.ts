@@ -7,6 +7,8 @@ import type { Format } from '@/formats';
 import { generateCode } from '@/codegen/index';
 import { formats } from '@/formats';
 
+import { download } from '../helpers';
+
 export interface UseCodePanelParams {
   fontCss?: string;
   node?: SceneNode;
@@ -15,7 +17,7 @@ export interface UseCodePanelParams {
 }
 type Output = Awaited<ReturnType<typeof generateCode>>;
 
-export const useCodePanel = ({ node }: UseCodePanelParams) => {
+export const useCodePanel = ({ node, fontCss }: UseCodePanelParams) => {
   const [format, setFormat] = useState<Format>('react-tailwind');
   const [layout, setLayout] = useState<CodeOptions['layout']>('exact');
   const [wrap, setWrap] = useState(false);
@@ -23,7 +25,10 @@ export const useCodePanel = ({ node }: UseCodePanelParams) => {
   const [file, setFile] = useState('');
   const [preview, setPreview] = useState(false);
   const [error, setError] = useState(false);
-  const request = useMemo(() => ({ node, format, layout }), [node, format, layout]);
+  const request = useMemo(
+    () => ({ node, format, layout, fontCss }),
+    [node, format, layout, fontCss]
+  );
   const [previousRequest, setPreviousRequest] = useState(request);
   if (previousRequest !== request) {
     setPreviousRequest(request);
@@ -35,7 +40,7 @@ export const useCodePanel = ({ node }: UseCodePanelParams) => {
   useEffect(() => {
     if (!node) return;
     let current = true;
-    generateCode(node, { ...formats[format], layout }).then(
+    generateCode(node, { ...formats[format], layout }, fontCss).then(
       (r) => {
         if (current) setResult(r);
       },
@@ -47,10 +52,20 @@ export const useCodePanel = ({ node }: UseCodePanelParams) => {
     return () => {
       current = false;
     };
-  }, [node, format, layout]);
+  }, [node, format, layout, fontCss]);
+
+  const downloadZip = async () => {
+    if (!result) return;
+    setError(false);
+    try {
+      await download(result);
+    } catch {
+      setError(true);
+    }
+  };
 
   return {
     state: { format, layout, wrap, result, file, preview, error },
-    functions: { setFormat, setLayout, setWrap, setFile, setPreview }
+    functions: { downloadZip, setFormat, setLayout, setWrap, setFile, setPreview }
   };
 };
