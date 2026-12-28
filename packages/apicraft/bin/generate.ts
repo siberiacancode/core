@@ -97,9 +97,11 @@ export const generate = {
         }
 
         if (matchInstance('ofetch')) {
+          const { instance } = option;
           dependencies.add('ofetch');
           plugins.push(
             defineOfetchPlugin({
+              ...(typeof instance === 'object' && 'raw' in instance && { raw: instance.raw }),
               generateOutput,
               runtimeInstancePath,
               exportFromIndex: true,

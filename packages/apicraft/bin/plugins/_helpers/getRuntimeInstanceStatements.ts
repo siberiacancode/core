@@ -71,11 +71,22 @@ export const getRuntimeInstanceStatements = (plugin: InstancePlugin) => {
     : ts.factory.createTypeReferenceNode('Errors');
   const response = ts.factory.createTypeReferenceNode(clientTypes.response, [responses, errors]);
 
+  // Errors extends ApicraftStatusMap | undefined = undefined
+  const optionalErrors = ts.factory.createTypeParameterDeclaration(
+    undefined,
+    'Errors',
+    ts.factory.createUnionTypeNode([
+      ts.factory.createTypeReferenceNode(APICRAFT_TYPE_NAMES.statusMap),
+      ts.factory.createKeywordTypeNode(ts.SyntaxKind.UndefinedKeyword)
+    ]),
+    ts.factory.createKeywordTypeNode(ts.SyntaxKind.UndefinedKeyword)
+  );
+
   // export type ApicraftResponse<Responses, Errors> = ApicraftApiResponse<...>;
   const apiResponse = ts.factory.createTypeAliasDeclaration(
     [ts.factory.createModifier(ts.SyntaxKind.ExportKeyword)],
     APICRAFT_TYPE_NAMES.response,
-    [getStatusMapParameter('Responses'), getStatusMapParameter('Errors')],
+    [getStatusMapParameter('Responses'), optionalErrors],
     overrides.includes(APICRAFT_TYPE_NAMES.apiResponse)
       ? ts.factory.createTypeReferenceNode(APICRAFT_TYPE_NAMES.apiResponse, [response])
       : response

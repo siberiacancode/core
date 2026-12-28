@@ -2091,7 +2091,7 @@ import type { ApicraftStatusMap, ApicraftAxiosResponse, ApicraftAxiosError } fro
 
 import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from "../../../../../axios-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftApiResponse<ApicraftAxiosResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftApiResponse<ApicraftAxiosResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
@@ -2452,7 +2452,7 @@ import type { ApicraftStatusMap, ApicraftAxiosResponse, ApicraftAxiosError } fro
 
 import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from "../../../../../axios-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftApiResponse<ApicraftAxiosResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftApiResponse<ApicraftAxiosResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
@@ -2991,7 +2991,7 @@ import type { ApicraftStatusMap, ApicraftAxiosResponse, ApicraftAxiosError } fro
 
 import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from "../../../../../axios-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftApiResponse<ApicraftAxiosResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftApiResponse<ApicraftAxiosResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
@@ -3575,7 +3575,7 @@ import type { ApicraftStatusMap, ApicraftAxiosResponse, ApicraftAxiosError } fro
 
 import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from "../../../../../axios-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftApiResponse<ApicraftAxiosResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftApiResponse<ApicraftAxiosResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
@@ -3972,7 +3972,7 @@ import type { ApicraftStatusMap, ApicraftAxiosResponse, ApicraftAxiosError } fro
 
 import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from "../../../../../axios-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftApiResponse<ApicraftAxiosResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftApiResponse<ApicraftAxiosResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
@@ -4322,7 +4322,7 @@ import type { ApicraftStatusMap, ApicraftAxiosResponse, ApicraftAxiosError } fro
 
 import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from "../../../../../axios-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftApiResponse<ApicraftAxiosResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftApiResponse<ApicraftAxiosResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
@@ -4859,7 +4859,7 @@ import type { ApicraftStatusMap, ApicraftAxiosResponse, ApicraftAxiosError } fro
 
 import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from "../../../../../axios-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftApiResponse<ApicraftAxiosResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftApiResponse<ApicraftAxiosResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
@@ -5443,7 +5443,7 @@ import type { ApicraftStatusMap, ApicraftAxiosResponse, ApicraftAxiosError } fro
 
 import type { ApicraftApiData, ApicraftApiError, ApicraftApiResponse } from "../../../../../axios-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftApiResponse<ApicraftAxiosResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftApiResponse<ApicraftAxiosResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
@@ -9472,7 +9472,7 @@ import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError }
 
 import type { ApicraftApiData } from "../../../../../fetches-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftFetchesResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftFetchesResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, Errors>;
 
@@ -9817,7 +9817,7 @@ import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError }
 
 import type { ApicraftApiData } from "../../../../../fetches-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftFetchesResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftFetchesResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, Errors>;
 
@@ -10340,7 +10340,7 @@ import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError }
 
 import type { ApicraftApiData } from "../../../../../fetches-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftFetchesResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftFetchesResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, Errors>;
 
@@ -10908,7 +10908,7 @@ import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError }
 
 import type { ApicraftApiData } from "../../../../../fetches-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftFetchesResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftFetchesResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, Errors>;
 
@@ -11289,7 +11289,7 @@ import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError }
 
 import type { ApicraftApiData } from "../../../../../fetches-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftFetchesResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftFetchesResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, Errors>;
 
@@ -11623,7 +11623,7 @@ import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError }
 
 import type { ApicraftApiData } from "../../../../../fetches-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftFetchesResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftFetchesResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, Errors>;
 
@@ -12144,7 +12144,7 @@ import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError }
 
 import type { ApicraftApiData } from "../../../../../fetches-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftFetchesResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftFetchesResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, Errors>;
 
@@ -12712,7 +12712,7 @@ import type { ApicraftStatusMap, ApicraftFetchesResponse, ApicraftFetchesError }
 
 import type { ApicraftApiData } from "../../../../../fetches-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftFetchesResponse<{
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftFetchesResponse<{
     [Status in keyof Responses]: ApicraftApiData<Responses[Status], Status>;
 }, Errors>;
 
@@ -14871,14 +14871,14 @@ export class ApiInstance {
     constructor(config?: FetchOptions) {
         this.instance = ofetch.create({ baseURL: "/api", ...config });
     }
-    getUserByName({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> {
+    getUserByName({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> {
         return this.instance(\`/users/\${path.username}\`, {
             method: "GET",
             query,
             ...config
         });
     }
-    createUserRecord({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> {
+    createUserRecord({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> {
         return this.instance("/users", {
             method: "POST",
             body,
@@ -14886,14 +14886,14 @@ export class ApiInstance {
             ...config
         });
     }
-    updateTaskStatus({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> {
+    updateTaskStatus({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> {
         return this.instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
             method: "PATCH",
             body,
             ...config
         });
     }
-    deleteReportEntry({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> {
+    deleteReportEntry({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> {
         return this.instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
             method: "DELETE",
             ...config
@@ -15216,14 +15216,14 @@ export class ApiInstance {
     constructor(config?: FetchOptions) {
         this.instance = ofetch.create({ baseURL: "/api", ...config });
     }
-    getUserByUsername({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> {
+    getUserByUsername({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> {
         return this.instance(\`/users/\${path.username}\`, {
             method: "GET",
             query,
             ...config
         });
     }
-    postUsers({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> {
+    postUsers({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> {
         return this.instance("/users", {
             method: "POST",
             body,
@@ -15231,14 +15231,14 @@ export class ApiInstance {
             ...config
         });
     }
-    patchProjectByProjectIdTaskByTaskId({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> {
+    patchProjectByProjectIdTaskByTaskId({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> {
         return this.instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
             method: "PATCH",
             body,
             ...config
         });
     }
-    deleteReportByReportIdEntrieByEntryId({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> {
+    deleteReportByReportIdEntrieByEntryId({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> {
         return this.instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
             method: "DELETE",
             ...config
@@ -15765,7 +15765,7 @@ export type UpdateTaskStatusRequestParams = OfetchRequestParams<UpdateTaskStatus
 
 export type UpdateTaskStatusRequestError = ApicraftError<UpdateTaskStatusErrors>;
 
-export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
@@ -15782,7 +15782,7 @@ export type DeleteReportEntryRequestParams = OfetchRequestParams<DeleteReportEnt
 
 export type DeleteReportEntryRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });",
@@ -15798,7 +15798,7 @@ export type CreateUserRecordRequestParams = OfetchRequestParams<CreateUserRecord
 
 export type CreateUserRecordRequestError = ApicraftError<CreateUserRecordErrors>;
 
-export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
@@ -15816,7 +15816,7 @@ export type GetUserByNameRequestParams = OfetchRequestParams<GetUserByNameData>;
 
 export type GetUserByNameRequestError = ApicraftError<GetUserByNameErrors>;
 
-export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
@@ -16325,7 +16325,7 @@ export type PatchProjectByProjectIdTaskByTaskIdRequestParams = OfetchRequestPara
 
 export type PatchProjectByProjectIdTaskByTaskIdRequestError = ApicraftError<UpdateTaskStatusErrors>;
 
-export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
@@ -16342,7 +16342,7 @@ export type DeleteReportByReportIdEntrieByEntryIdRequestParams = OfetchRequestPa
 
 export type DeleteReportByReportIdEntrieByEntryIdRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });",
@@ -16358,7 +16358,7 @@ export type PostUsersRequestParams = OfetchRequestParams<CreateUserRecordData> |
 
 export type PostUsersRequestError = ApicraftError<CreateUserRecordErrors>;
 
-export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
@@ -16376,11 +16376,91 @@ export type GetUserByUsernameRequestParams = OfetchRequestParams<GetUserByNameDa
 
 export type GetUserByUsernameRequestError = ApicraftError<GetUserByNameErrors>;
 
-export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
 });",
+  "ofetch/raw/index.ts": "// This file is auto-generated by @hey-api/openapi-ts
+export * from './types.gen';
+export * from './instance.gen';
+export * from './requests.gen';",
+  "ofetch/raw/instance.gen.ts": "// This file is auto-generated by @hey-api/openapi-ts
+
+import { ofetch } from "ofetch";
+
+import type { $Fetch, FetchOptions, FetchRequest, ResponseType } from "ofetch";
+
+interface Instance extends $Fetch {
+    <T = any>(request: FetchRequest, options?: FetchOptions<ResponseType>): Promise<T>;
+}
+
+export const instance: Instance = ofetch.create({});",
+  "ofetch/raw/requests.gen.ts": "// This file is auto-generated by @hey-api/openapi-ts
+
+import type { OfetchRequestParams, ApicraftOfetchResponse as ApicraftResponse, ApicraftOfetchError as ApicraftError } from "@siberiacancode/apicraft";
+
+import { toFormData, toURLSearchParams } from "@siberiacancode/apicraft";
+
+import type { GetUserByNameData, GetUserByNameResponses, GetUserByNameErrors, CreateUserRecordData, CreateUserRecordResponses, CreateUserRecordErrors, UpdateTaskStatusData, UpdateTaskStatusResponses, UpdateTaskStatusErrors, DeleteReportEntryData, DeleteReportEntryResponses, DeleteReportEntryErrors, BuildData, BuildResponses, LoginData, LoginResponses } from "./types.gen";
+
+import { instance } from "./instance.gen";
+
+export type GetUserByNameRequestParams = OfetchRequestParams<GetUserByNameData>;
+
+export type CreateUserRecordRequestParams = OfetchRequestParams<CreateUserRecordData> | void;
+
+export type UpdateTaskStatusRequestParams = OfetchRequestParams<UpdateTaskStatusData>;
+
+export type DeleteReportEntryRequestParams = OfetchRequestParams<DeleteReportEntryData>;
+
+export type BuildRequestParams = OfetchRequestParams<BuildData>;
+
+export type LoginRequestParams = OfetchRequestParams<LoginData> | void;
+
+export type GetUserByNameRequestError = ApicraftError<GetUserByNameErrors>;
+
+export type CreateUserRecordRequestError = ApicraftError<CreateUserRecordErrors>;
+
+export type UpdateTaskStatusRequestError = ApicraftError<UpdateTaskStatusErrors>;
+
+export type DeleteReportEntryRequestError = ApicraftError<DeleteReportEntryErrors>;
+
+export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams) => instance.raw(\`/api/users/\${path.username}\`, {
+    method: "GET",
+    query,
+    ...config
+}) as Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>>;
+
+export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}) => instance.raw("/api/users", {
+    method: "POST",
+    body,
+    query,
+    ...config
+}) as Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>>;
+
+export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams) => instance.raw(\`/api/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+    method: "PATCH",
+    body,
+    ...config
+}) as Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>>;
+
+export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams) => instance.raw(\`/api/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+    method: "DELETE",
+    ...config
+}) as Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>>;
+
+export const build = ({ config, body }: BuildRequestParams) => instance.raw("/api/build", {
+    method: "POST",
+    body: toFormData(body),
+    ...config
+}) as Promise<ApicraftResponse<BuildResponses, {}>>;
+
+export const login = ({ config, body }: LoginRequestParams = {}) => instance.raw("/api/login", {
+    method: "POST",
+    ...(body && { body: toURLSearchParams(body) }),
+    ...config
+}) as Promise<ApicraftResponse<LoginResponses, {}>>;",
   "ofetch/runtime/class/operationId/hooks.gen.ts": "// This file is auto-generated by @hey-api/openapi-ts
 
 import type { UseSuspenseQueryOptions, UseQueryOptions, UseMutationOptions, DefaultError } from "@tanstack/react-query";
@@ -16656,7 +16736,7 @@ import type { ApicraftStatusMap, ApicraftOfetchResponse, ApicraftOfetchError } f
 
 import type { ApicraftApiError } from "../../../../../ofetch-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftOfetchResponse<Responses, {
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftOfetchResponse<Responses, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
 }>;
 
@@ -16693,14 +16773,14 @@ export class ApiInstance {
     constructor() {
         this.instance = runtimeInstance;
     }
-    getUserByName({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> {
+    getUserByName({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> {
         return this.instance(\`/users/\${path.username}\`, {
             method: "GET",
             query,
             ...config
         });
     }
-    createUserRecord({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> {
+    createUserRecord({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> {
         return this.instance("/users", {
             method: "POST",
             body,
@@ -16708,14 +16788,14 @@ export class ApiInstance {
             ...config
         });
     }
-    updateTaskStatus({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> {
+    updateTaskStatus({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> {
         return this.instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
             method: "PATCH",
             body,
             ...config
         });
     }
-    deleteReportEntry({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> {
+    deleteReportEntry({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> {
         return this.instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
             method: "DELETE",
             ...config
@@ -17013,7 +17093,7 @@ import type { ApicraftStatusMap, ApicraftOfetchResponse, ApicraftOfetchError } f
 
 import type { ApicraftApiError } from "../../../../../ofetch-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftOfetchResponse<Responses, {
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftOfetchResponse<Responses, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
 }>;
 
@@ -17050,14 +17130,14 @@ export class ApiInstance {
     constructor() {
         this.instance = runtimeInstance;
     }
-    getUserByUsername({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> {
+    getUserByUsername({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> {
         return this.instance(\`/users/\${path.username}\`, {
             method: "GET",
             query,
             ...config
         });
     }
-    postUsers({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> {
+    postUsers({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> {
         return this.instance("/users", {
             method: "POST",
             body,
@@ -17065,14 +17145,14 @@ export class ApiInstance {
             ...config
         });
     }
-    patchProjectByProjectIdTaskByTaskId({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> {
+    patchProjectByProjectIdTaskByTaskId({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> {
         return this.instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
             method: "PATCH",
             body,
             ...config
         });
     }
-    deleteReportByReportIdEntrieByEntryId({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> {
+    deleteReportByReportIdEntrieByEntryId({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> {
         return this.instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
             method: "DELETE",
             ...config
@@ -17548,7 +17628,7 @@ import type { ApicraftStatusMap, ApicraftOfetchResponse, ApicraftOfetchError } f
 
 import type { ApicraftApiError } from "../../../../../ofetch-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftOfetchResponse<Responses, {
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftOfetchResponse<Responses, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
 }>;
 
@@ -17609,7 +17689,7 @@ export type UpdateTaskStatusRequestParams = OfetchRequestParams<UpdateTaskStatus
 
 export type UpdateTaskStatusRequestError = ApicraftError<UpdateTaskStatusErrors>;
 
-export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
@@ -17628,7 +17708,7 @@ export type DeleteReportEntryRequestParams = OfetchRequestParams<DeleteReportEnt
 
 export type DeleteReportEntryRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });",
@@ -17646,7 +17726,7 @@ export type CreateUserRecordRequestParams = OfetchRequestParams<CreateUserRecord
 
 export type CreateUserRecordRequestError = ApicraftError<CreateUserRecordErrors>;
 
-export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
@@ -17666,7 +17746,7 @@ export type GetUserByNameRequestParams = OfetchRequestParams<GetUserByNameData>;
 
 export type GetUserByNameRequestError = ApicraftError<GetUserByNameErrors>;
 
-export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
@@ -18124,7 +18204,7 @@ import type { ApicraftStatusMap, ApicraftOfetchResponse, ApicraftOfetchError } f
 
 import type { ApicraftApiError } from "../../../../../ofetch-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftOfetchResponse<Responses, {
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftOfetchResponse<Responses, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
 }>;
 
@@ -18185,7 +18265,7 @@ export type PatchProjectByProjectIdTaskByTaskIdRequestParams = OfetchRequestPara
 
 export type PatchProjectByProjectIdTaskByTaskIdRequestError = ApicraftError<UpdateTaskStatusErrors>;
 
-export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
@@ -18204,7 +18284,7 @@ export type DeleteReportByReportIdEntrieByEntryIdRequestParams = OfetchRequestPa
 
 export type DeleteReportByReportIdEntrieByEntryIdRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });",
@@ -18222,7 +18302,7 @@ export type PostUsersRequestParams = OfetchRequestParams<CreateUserRecordData> |
 
 export type PostUsersRequestError = ApicraftError<CreateUserRecordErrors>;
 
-export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
@@ -18242,7 +18322,7 @@ export type GetUserByUsernameRequestParams = OfetchRequestParams<GetUserByNameDa
 
 export type GetUserByUsernameRequestError = ApicraftError<GetUserByNameErrors>;
 
-export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
@@ -18513,7 +18593,7 @@ import type { ApicraftStatusMap, ApicraftOfetchResponse, ApicraftOfetchError } f
 
 import type { ApicraftApiError } from "../../../../../ofetch-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftOfetchResponse<Responses, {
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftOfetchResponse<Responses, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
 }>;
 
@@ -18554,26 +18634,26 @@ export type UpdateTaskStatusRequestError = ApicraftError<UpdateTaskStatusErrors>
 
 export type DeleteReportEntryRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
 });
 
-export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
     ...config
 });
 
-export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
 });
 
-export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });
@@ -18855,7 +18935,7 @@ import type { ApicraftStatusMap, ApicraftOfetchResponse, ApicraftOfetchError } f
 
 import type { ApicraftApiError } from "../../../../../ofetch-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftOfetchResponse<Responses, {
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftOfetchResponse<Responses, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
 }>;
 
@@ -18896,26 +18976,26 @@ export type PatchProjectByProjectIdTaskByTaskIdRequestError = ApicraftError<Upda
 
 export type DeleteReportByReportIdEntrieByEntryIdRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
 });
 
-export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
     ...config
 });
 
-export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
 });
 
-export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });
@@ -19384,7 +19464,7 @@ import type { ApicraftStatusMap, ApicraftOfetchResponse, ApicraftOfetchError } f
 
 import type { ApicraftApiError } from "../../../../../ofetch-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftOfetchResponse<Responses, {
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftOfetchResponse<Responses, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
 }>;
 
@@ -19426,7 +19506,7 @@ export type UpdateTaskStatusRequestParams = OfetchRequestParams<UpdateTaskStatus
 
 export type UpdateTaskStatusRequestError = ApicraftError<UpdateTaskStatusErrors>;
 
-export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
@@ -19445,7 +19525,7 @@ export type DeleteReportEntryRequestParams = OfetchRequestParams<DeleteReportEnt
 
 export type DeleteReportEntryRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });",
@@ -19463,7 +19543,7 @@ export type CreateUserRecordRequestParams = OfetchRequestParams<CreateUserRecord
 
 export type CreateUserRecordRequestError = ApicraftError<CreateUserRecordErrors>;
 
-export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
@@ -19483,7 +19563,7 @@ export type GetUserByNameRequestParams = OfetchRequestParams<GetUserByNameData>;
 
 export type GetUserByNameRequestError = ApicraftError<GetUserByNameErrors>;
 
-export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
@@ -19960,7 +20040,7 @@ import type { ApicraftStatusMap, ApicraftOfetchResponse, ApicraftOfetchError } f
 
 import type { ApicraftApiError } from "../../../../../ofetch-instance";
 
-export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap = {}> = ApicraftOfetchResponse<Responses, {
+export type ApicraftResponse<Responses extends ApicraftStatusMap = {}, Errors extends ApicraftStatusMap | undefined = undefined> = ApicraftOfetchResponse<Responses, {
     [Status in keyof Errors]: ApicraftApiError<Errors[Status], Status>;
 }>;
 
@@ -19983,7 +20063,7 @@ export type PatchProjectByProjectIdTaskByTaskIdRequestParams = OfetchRequestPara
 
 export type PatchProjectByProjectIdTaskByTaskIdRequestError = ApicraftError<UpdateTaskStatusErrors>;
 
-export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
@@ -20021,7 +20101,7 @@ export type DeleteReportByReportIdEntrieByEntryIdRequestParams = OfetchRequestPa
 
 export type DeleteReportByReportIdEntrieByEntryIdRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });",
@@ -20039,7 +20119,7 @@ export type GetUserByUsernameRequestParams = OfetchRequestParams<GetUserByNameDa
 
 export type GetUserByUsernameRequestError = ApicraftError<GetUserByNameErrors>;
 
-export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
@@ -20077,7 +20157,7 @@ export type PostUsersRequestParams = OfetchRequestParams<CreateUserRecordData> |
 
 export type PostUsersRequestError = ApicraftError<CreateUserRecordErrors>;
 
-export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
@@ -20384,26 +20464,26 @@ export type UpdateTaskStatusRequestError = ApicraftError<UpdateTaskStatusErrors>
 
 export type DeleteReportEntryRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
 });
 
-export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
     ...config
 });
 
-export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
 });
 
-export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });
@@ -20720,26 +20800,26 @@ export type PatchProjectByProjectIdTaskByTaskIdRequestError = ApicraftError<Upda
 
 export type DeleteReportByReportIdEntrieByEntryIdRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
 });
 
-export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
     ...config
 });
 
-export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
 });
 
-export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });
@@ -21242,7 +21322,7 @@ export type UpdateTaskStatusRequestParams = OfetchRequestParams<UpdateTaskStatus
 
 export type UpdateTaskStatusRequestError = ApicraftError<UpdateTaskStatusErrors>;
 
-export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const updateTaskStatus = ({ config, body, path }: UpdateTaskStatusRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
@@ -21259,7 +21339,7 @@ export type DeleteReportEntryRequestParams = OfetchRequestParams<DeleteReportEnt
 
 export type DeleteReportEntryRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportEntry = ({ config, path }: DeleteReportEntryRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });",
@@ -21275,7 +21355,7 @@ export type CreateUserRecordRequestParams = OfetchRequestParams<CreateUserRecord
 
 export type CreateUserRecordRequestError = ApicraftError<CreateUserRecordErrors>;
 
-export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const createUserRecord = ({ config, body, query }: CreateUserRecordRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,
@@ -21293,7 +21373,7 @@ export type GetUserByNameRequestParams = OfetchRequestParams<GetUserByNameData>;
 
 export type GetUserByNameRequestError = ApicraftError<GetUserByNameErrors>;
 
-export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByName = ({ config, query, path }: GetUserByNameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
@@ -21785,7 +21865,7 @@ export type PatchProjectByProjectIdTaskByTaskIdRequestParams = OfetchRequestPara
 
 export type PatchProjectByProjectIdTaskByTaskIdRequestError = ApicraftError<UpdateTaskStatusErrors>;
 
-export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses, UpdateTaskStatusErrors>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
+export const patchProjectByProjectIdTaskByTaskId = ({ config, body, path }: PatchProjectByProjectIdTaskByTaskIdRequestParams): Promise<ApicraftResponse<UpdateTaskStatusResponses>> => instance(\`/projects/\${path.projectId}/tasks/\${path.task_id}\`, {
     method: "PATCH",
     body,
     ...config
@@ -21819,7 +21899,7 @@ export type DeleteReportByReportIdEntrieByEntryIdRequestParams = OfetchRequestPa
 
 export type DeleteReportByReportIdEntrieByEntryIdRequestError = ApicraftError<DeleteReportEntryErrors>;
 
-export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses, DeleteReportEntryErrors>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
+export const deleteReportByReportIdEntrieByEntryId = ({ config, path }: DeleteReportByReportIdEntrieByEntryIdRequestParams): Promise<ApicraftResponse<DeleteReportEntryResponses>> => instance(\`/reports/\${path.report_id}/entries/\${path.entry_id}\`, {
     method: "DELETE",
     ...config
 });",
@@ -21835,7 +21915,7 @@ export type GetUserByUsernameRequestParams = OfetchRequestParams<GetUserByNameDa
 
 export type GetUserByUsernameRequestError = ApicraftError<GetUserByNameErrors>;
 
-export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses, GetUserByNameErrors>> => instance(\`/users/\${path.username}\`, {
+export const getUserByUsername = ({ config, query, path }: GetUserByUsernameRequestParams): Promise<ApicraftResponse<GetUserByNameResponses>> => instance(\`/users/\${path.username}\`, {
     method: "GET",
     query,
     ...config
@@ -21869,7 +21949,7 @@ export type PostUsersRequestParams = OfetchRequestParams<CreateUserRecordData> |
 
 export type PostUsersRequestError = ApicraftError<CreateUserRecordErrors>;
 
-export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses, CreateUserRecordErrors>> => instance("/users", {
+export const postUsers = ({ config, body, query }: PostUsersRequestParams = {}): Promise<ApicraftResponse<CreateUserRecordResponses>> => instance("/users", {
     method: "POST",
     body,
     query,

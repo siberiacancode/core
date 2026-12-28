@@ -84,8 +84,9 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
       requestParamsTypeName
     });
 
-    // Promise<ApicraftResponse<RequestResponses, RequestErrors>>
-    const requestReturnType = getRequestReturnType(requestInfo);
+    const requestReturnType = plugin.config.raw
+      ? undefined
+      : getRequestReturnType({ ...requestInfo, hasErrorResponse: false });
 
     // export const request = ({ path, body, query, config }) => ...
     const requestFunction = ts.factory.createVariableStatement(
@@ -113,7 +114,8 @@ export const composedHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
               getOfetchRequestCallExpression({
                 request,
                 requestInfo,
-                groupBy: plugin.config.groupBy
+                groupBy: plugin.config.groupBy,
+                raw: plugin.config.raw
               })
             )
           )

@@ -68,8 +68,9 @@ export const classHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
       errorStatements.push(getRequestErrorType(requestName, requestErrorTypeName));
     }
 
-    // Promise<ApicraftResponse<RequestResponses, RequestErrors>>
-    const requestReturnType = getRequestReturnType(requestInfo);
+    const requestReturnType = plugin.config.raw
+      ? undefined
+      : getRequestReturnType({ ...requestInfo, hasErrorResponse: false });
 
     // ({ path, body, query, config }: RequestParams)
     const requestParameter = getOfetchRequestParameterDeclaration({
@@ -85,7 +86,8 @@ export const classHandler: OFetchPlugin['Handler'] = ({ plugin }) => {
           getOfetchRequestCallExpression({
             request,
             requestInfo,
-            groupBy: plugin.config.groupBy
+            groupBy: plugin.config.groupBy,
+            raw: plugin.config.raw
           })
         )
       ],

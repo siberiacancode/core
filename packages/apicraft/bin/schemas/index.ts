@@ -1,10 +1,17 @@
 import * as z from 'zod';
 
 const instanceNameSchema = z.enum(['fetches', 'axios', 'ofetch']);
-const instanceSchema = z.object({
-  name: instanceNameSchema,
-  runtimeInstancePath: z.string().optional()
-});
+const instanceSchema = z.discriminatedUnion('name', [
+  z.object({
+    name: z.enum(['axios', 'fetches']),
+    runtimeInstancePath: z.string().optional()
+  }),
+  z.object({
+    name: z.literal('ofetch'),
+    raw: z.boolean().optional(),
+    runtimeInstancePath: z.string().optional()
+  })
+]);
 
 const pathSchema = z.string();
 
