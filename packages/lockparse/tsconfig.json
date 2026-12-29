@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@siberiacancode/tsconfig/tsconfig.bundler.json",
+  "compilerOptions": {
+    "composite": false,
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "allowJs": true,
+    "sourceMap": true
+  },
+  "exclude": ["node_modules"]
+}

@@ -37,6 +37,7 @@
     "prepare": "lefthook install"
   },
   "devDependencies": {
+    "@siberiacancode/frost": "workspace:*",
     "prettier": "^3.10.2",
     "shx": "0.4.0",
     "tsdown": "^0.22.14",

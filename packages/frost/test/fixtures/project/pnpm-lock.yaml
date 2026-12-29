@@ -1,0 +1,19 @@
+lockfileVersion: '9.0'
+importers:
+  .:
+    dependencies:
+      lib:
+        specifier: ^1.0.0
+        version: 1.0.0
+  packages/site:
+    devDependencies:
+      lib:
+        specifier: ^2
+        version: 2.0.0
+snapshots:
+  lib@1.0.0:
+    dependencies:
+      helper: 1.0.0
+  helper@1.0.0:
+    dependencies:
+      lib: 1.0.0

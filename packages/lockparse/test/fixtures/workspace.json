@@ -1,0 +1,10 @@
+{
+  "name": "example",
+  "lockfileVersion": 3,
+  "packages": {
+    "": { "name": "example", "dependencies": { "lib": "^1.0.0" } },
+    "packages/app": { "name": "app", "dependencies": { "lib": "^1.0.0" } },
+    "node_modules/lib": { "version": "1.2.0", "dependencies": { "helper": "^2" } },
+    "node_modules/helper": { "version": "2.0.0", "dependencies": { "lib": "^1" } }
+  }
+}

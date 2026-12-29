@@ -1,0 +1,76 @@
+{
+  "name": "@siberiacancode/lockparse",
+  "type": "module",
+  "version": "0.0.4",
+  "description": "A lightweight zero-dependency lockfile parser with version-range preservation, rich tree traversal, and dependency intelligence (npm, e18e, CVE).",
+  "author": {
+    "name": "SIBERIA CAN CODE 🧊",
+    "url": "https://github.com/siberiacancode"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/siberiacancode/core/tree/main/packages/lockparse",
+  "repository": {
+    "url": "https://github.com/siberiacancode/core",
+    "directory": "packages/lockparse"
+  },
+  "bugs": {
+    "url": "https://github.com/siberiacancode/core/issues"
+  },
+  "keywords": [
+    "lockfile",
+    "lock",
+    "parse",
+    "pnpm",
+    "npm",
+    "yarn",
+    "bun",
+    "semver",
+    "dependency-tree",
+    "cve",
+    "e18e"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "pnpm unit-test",
+    "prepublishOnly": "pnpm type && pnpm unit-test",
+    "build": "tsdown",
+    "unit-test": "vitest run --typecheck && pnpm smoke-test",
+    "lint": "eslint . --fix",
+    "lint-inspector": "npx @eslint/config-inspector",
+    "type": "tsc --noEmit",
+    "format": "oxfmt .",
+    "pretty": "pnpm type && pnpm lint && pnpm format",
+    "smoke-test": "pnpm build && node --test test/dist.smoke.mjs",
+    "dev": "tsdown --watch"
+  },
+  "devDependencies": {
+    "@siberiacancode/eslint": "2.18.1",
+    "@siberiacancode/oxfmt": "1.0.1",
+    "@siberiacancode/tsconfig": "1.2.0",
+    "@siberiacancode/vitest": "2.5.0",
+    "@types/node": "^26.2.0",
+    "@vitest/coverage-v8": "4.1.10",
+    "vitest": "4.1.10"
+  }
+}

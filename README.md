@@ -6,6 +6,8 @@
 
 - apicraft
 - fetches
+- [frost](packages/frost)
+- [lockparse](packages/lockparse)
 
 ## 🔮 Инструменты
 
