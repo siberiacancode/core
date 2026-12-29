@@ -1,7 +1,7 @@
 {
   "name": "@siberiacancode/frost",
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Dependency health reports for terminals, CI and Node.js",
   "author": {
     "name": "SIBERIA CAN CODE 🧊",
