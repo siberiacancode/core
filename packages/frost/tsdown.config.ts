@@ -14,8 +14,6 @@ export default defineConfig([
     entry: ['src/index.ts'],
     fixedExtension: true,
     format,
-    // Keep the ESM default export of fetches when converting the library to CommonJS.
-    deps: format === 'cjs' ? { alwaysBundle: ['@siberiacancode/fetches'] } : undefined,
     platform: 'node' as const,
     target: 'node22',
     outDir: `dist/${format}`,

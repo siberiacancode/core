@@ -10,4 +10,5 @@ allowBuilds:
   esbuild: true
   lefthook: true
 minimumReleaseAgeExclude:
-  - '@siberiacancode/fetches@1.15.0'
+  - '@siberiacancode/fetches@1.15.0 || 1.16.0'
+  - '@siberiacancode/lockparse@0.0.4'

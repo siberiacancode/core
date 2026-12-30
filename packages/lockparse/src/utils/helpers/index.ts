@@ -1,4 +1,4 @@
-import type { DependencyType, ParsedDependency, VersionRange } from '../../types';
+import type { Catalogs, DependencyType, ParsedDependency, VersionRange } from '../../types';
 
 import { parseRange } from '../../range';
 import { SPACE_PATTERN, YAML_PAIR_PATTERN } from '../constants';
@@ -16,18 +16,41 @@ export const createNode = (name = '', version = '') =>
     requires: []
   }) as ParsedDependency;
 
+export const getCatalogRange = (catalogs: Catalogs | undefined, name: string, range: string) => {
+  if (!catalogs || !range.startsWith('catalog:')) return;
+
+  const catalog = catalogs[range.slice('catalog:'.length) || 'default'];
+  if (catalog && Object.hasOwn(catalog, name)) return catalog[name];
+};
+
+export const resolveRange = (range: VersionRange, name: string, requested: string) => {
+  const target = `npm:${name}`;
+
+  if (requested === target) range.resolved = '*';
+  else if (requested.startsWith(`${target}@`)) range.resolved = requested.slice(target.length + 1);
+  else if (requested !== range.raw) range.resolved = requested;
+};
+
 export const linkDependency = (
   from: ParsedDependency,
   to: ParsedDependency,
   type: DependencyType,
-  range: string | VersionRange | null
+  range: string | VersionRange | null,
+  name = to.name,
+  catalogRange?: string
 ) => {
+  const parsedRange = typeof range === 'string' || range === null ? parseRange(range) : range;
+
+  if (typeof range === 'string' && parsedRange && (catalogRange || parsedRange.operator === 'npm:'))
+    resolveRange(parsedRange, to.name, catalogRange ?? parsedRange.raw);
+
   from[type].push(to);
   from.requires.push({
+    ...(name !== to.name && { alias: name }),
     from,
     node: to,
     type,
-    range: typeof range === 'string' || range === null ? parseRange(range) : range
+    range: parsedRange
   });
 };
 

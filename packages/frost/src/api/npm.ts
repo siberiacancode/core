@@ -8,6 +8,7 @@ export interface PackageMetadata {
 
 export const createRegistryClient = (registry = 'https://registry.npmjs.org') => {
   const client = createClient(registry);
+
   return {
     getPackageMetadata: (name: string) =>
       request((signal) => client.get<PackageMetadata>(`/${encodeURIComponent(name)}`, { signal }))

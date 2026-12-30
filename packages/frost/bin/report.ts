@@ -15,6 +15,7 @@ export const report = async ({ failOn, json, ...options }: ReportOptions) => {
   if (failOn && (!failOn.length || failOn.some((level) => !allowedLevels.includes(level)))) {
     throw new Error('Invalid --fail-on level');
   }
+
   const analysis = await analyze(options);
   const failed = analysis.vulnerabilities.some(({ severity }) => failOn?.includes(severity));
 

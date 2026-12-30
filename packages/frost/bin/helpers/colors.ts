@@ -4,6 +4,7 @@ import process from 'node:process';
 import type { Severity } from '../../src';
 
 const enabled = !process.env.NO_COLOR && (process.stdout.isTTY || process.env.FORCE_COLOR);
+
 export const color = enabled ? ansis : new Ansis(0);
 
 export const severityColor = {
@@ -26,9 +27,11 @@ export const highlightVersion = (current: string, target: string | null) => {
   if (!target || target === current) return color.dim(target ?? '-');
 
   const [major, minor] = current.split('.');
+
   if (!target.startsWith(`${major}.`)) return updateColor.major.bold(target);
 
   const prefix = `${major}.${minor}.`;
+
   if (target.startsWith(prefix))
     return prefix + updateColor.patch.bold(target.slice(prefix.length));
 

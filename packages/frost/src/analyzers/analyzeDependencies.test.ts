@@ -30,8 +30,11 @@ describe('analyzeDependencies', () => {
   it('Should report missing direct dependencies', () => {
     const result = analyzeDependencies({
       ...files,
-      packageJson: { dependencies: { missing: '^1' } }
+      packageJson: { dependencies: { missing: '^1', alias: 'npm:lib@^1' } }
     });
-    expect(result.errors).toMatchObject([{ source: 'lockfile', target: '. / missing' }]);
+    expect(result.errors).toMatchObject([
+      { source: 'lockfile', target: '. / missing' },
+      { source: 'lockfile', target: '. / alias' }
+    ]);
   });
 });

@@ -61,7 +61,7 @@ const processDependencyMap = (
 
       possiblePackage ??= packageMap[`node_modules/${depName}`];
       if (possiblePackage) {
-        linkDependency(parsed, possiblePackage, depType, range);
+        linkDependency(parsed, possiblePackage, depType, range, depName);
       }
     }
   }

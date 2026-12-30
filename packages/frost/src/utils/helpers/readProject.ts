@@ -16,27 +16,34 @@ const LOCK_FILES = {
 export async function readProject(cwd = process.cwd()): Promise<ProjectFiles> {
   const entries = await readdir(cwd);
   const packageJson: PackageJson = JSON.parse(await readFile(join(cwd, 'package.json'), 'utf8'));
+
   const names = (Object.keys(LOCK_FILES) as LockFileName[]).filter((file) =>
     entries.includes(file)
   );
+
   const lockFileName =
     names.length === 1
       ? names[0]
       : names.find((name) => LOCK_FILES[name] === packageJson.packageManager?.split('@')[0]);
+
   if (!lockFileName)
     throw new Error(
       names.length
         ? 'Multiple lockfiles. Specify packageManager in package.json.'
         : 'No supported lockfile found'
     );
+
   const workspaces: Record<string, PackageJson> = {};
+
   if (lockFileName === 'yarn.lock' && packageJson.workspaces) {
     const patterns = Array.isArray(packageJson.workspaces)
       ? packageJson.workspaces
       : packageJson.workspaces.packages;
+
     for (const pattern of patterns) {
       if (pattern.startsWith('!') || pattern.startsWith('/') || pattern.split('/').includes('..'))
         throw new Error(`Unsupported workspace pattern: ${pattern}`);
+
       for await (const path of glob(`${pattern}/package.json`, {
         cwd,
         exclude: (entry) => entry.split(sep).includes('node_modules')
@@ -45,6 +52,7 @@ export async function readProject(cwd = process.cwd()): Promise<ProjectFiles> {
       }
     }
   }
+
   return {
     packageJson,
     lockFileName,

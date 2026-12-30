@@ -20,6 +20,7 @@ export { indexNodes } from './graph';
  * makes the in-memory graph circular).
  */
 export interface SerializedRequirement {
+  alias?: string;
   /** Id of the required node inside {@link SerializedLockFile.nodes}. */
   node: string;
   range: VersionRange | null;
@@ -105,6 +106,7 @@ export const serializeLockFile = (
       peerDependencies: node.peerDependencies.map((dependency) => idOf(dependency)),
       optionalDependencies: node.optionalDependencies.map((dependency) => idOf(dependency)),
       requires: node.requires.map((edge) => ({
+        ...(edge.alias && { alias: edge.alias }),
         node: idOf(edge.node),
         type: edge.type,
         range: edge.range
@@ -155,6 +157,7 @@ export const deserializeLockFile = (data: SerializedLockFile): ParsedLockFile =>
 
     for (const edge of serialized.requires) {
       node.requires.push({
+        ...(edge.alias && { alias: edge.alias }),
         from: node,
         node: nodeOf(edge.node),
         type: edge.type,

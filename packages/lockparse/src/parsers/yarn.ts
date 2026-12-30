@@ -15,6 +15,21 @@ const INDENT_PATTERN = /^( *)/;
 const DESCRIPTOR_PATTERN = /@[a-z+]+:/;
 const QUOTE_PATTERN = /^['"]|['"]$/g;
 
+const getPackageName = (key: string, isV1 = false) => {
+  const separator = key.indexOf('@', 1);
+  const name = key.slice(0, separator);
+  const selector = key.slice(separator + 1);
+
+  if (!selector.startsWith('npm:')) return name;
+
+  const target = selector.slice(4);
+  const versionIndex = target.indexOf('@', 1);
+
+  if (versionIndex !== -1) return target.slice(0, versionIndex);
+
+  return isV1 ? target : name;
+};
+
 const isDependencyType = (value: string): value is DependencyType =>
   DEPENDENCY_TYPES.includes(value as DependencyType);
 
@@ -54,9 +69,9 @@ const mergeAliases = (
 
   // Move anything the placeholder managed to collect onto the real node.
   for (const [alias, canonical] of aliases) {
-    for (const dependencyType of DEPENDENCY_TYPES) {
-      canonical[dependencyType].push(...alias[dependencyType]);
-      alias[dependencyType].length = 0;
+    for (const depType of DEPENDENCY_TYPES) {
+      canonical[depType].push(...alias[depType]);
+      alias[depType].length = 0;
     }
 
     for (const edge of alias.requires) {
@@ -69,8 +84,8 @@ const mergeAliases = (
 
   // Repoint every inbound reference at the real node.
   for (const node of new Set(Object.values(packageMap))) {
-    for (const dependencyType of DEPENDENCY_TYPES) {
-      const dependencies = node[dependencyType];
+    for (const depType of DEPENDENCY_TYPES) {
+      const dependencies = node[depType];
 
       for (let index = 0; index < dependencies.length; index += 1) {
         dependencies[index] = resolve(dependencies[index]);
@@ -87,7 +102,7 @@ const processYarnV1 = (input: string, packageMap: Record<string, ParsedDependenc
   const lineReader = createLineReader(input);
   const aliases = new Map<ParsedDependency, ParsedDependency>();
   let currentPackage: ParsedDependency | null = null;
-  let currentDependencyType: DependencyType | null = null;
+  let depType: DependencyType | null = null;
 
   for (const line of lineReader) {
     if (line === '') {
@@ -103,12 +118,12 @@ const processYarnV1 = (input: string, packageMap: Record<string, ParsedDependenc
         .split(', ')
         .map((packageKeyRaw) => packageKeyRaw.replace(QUOTE_PATTERN, ''));
 
-      currentDependencyType = null;
+      depType = null;
 
       const existing = packageKeys
         .map((packageKey) => packageMap[packageKey])
         .filter((parsedPackage): parsedPackage is ParsedDependency => Boolean(parsedPackage));
-      const parsedPackage = existing[0] ?? createNode('', '');
+      const parsedPackage = existing[0] ?? createNode(getPackageName(packageKeys[0], true));
 
       for (const duplicate of existing) {
         if (duplicate !== parsedPackage) {
@@ -117,11 +132,6 @@ const processYarnV1 = (input: string, packageMap: Record<string, ParsedDependenc
       }
 
       for (const packageKey of packageKeys) {
-        if (!parsedPackage.name) {
-          const separatorIndex = packageKey.indexOf('@', 1);
-          parsedPackage.name = packageKey.slice(0, separatorIndex);
-        }
-
         packageMap[packageKey] = parsedPackage;
       }
 
@@ -131,13 +141,13 @@ const processYarnV1 = (input: string, packageMap: Record<string, ParsedDependenc
     }
 
     if (indentSize === 2) {
-      currentDependencyType = null;
+      depType = null;
 
       if (line.endsWith(':')) {
         const key = line.slice(indentSize, -1);
 
         if (isDependencyType(key)) {
-          currentDependencyType = key;
+          depType = key;
         }
       } else {
         const separatorIndex = line.indexOf(' ', indentSize);
@@ -152,20 +162,20 @@ const processYarnV1 = (input: string, packageMap: Record<string, ParsedDependenc
       continue;
     }
 
-    if (indentSize === 4 && currentDependencyType && currentPackage) {
+    if (indentSize === 4 && depType && currentPackage) {
       const separatorIndex = line.indexOf(' ', indentSize);
-      const dependencyName = line.slice(indentSize, separatorIndex).replace(QUOTE_PATTERN, '');
-      const dependencyRange = line.slice(separatorIndex + 1).replace(QUOTE_PATTERN, '');
-      const dependencyKey = `${dependencyName}@${dependencyRange}`;
+      const depName = line.slice(indentSize, separatorIndex).replace(QUOTE_PATTERN, '');
+      const range = line.slice(separatorIndex + 1).replace(QUOTE_PATTERN, '');
+      const dependencyKey = `${depName}@${range}`;
 
       let dependency = packageMap[dependencyKey];
 
       if (!dependency) {
-        dependency = createNode(dependencyName, '');
+        dependency = createNode(getPackageName(dependencyKey, true));
         packageMap[dependencyKey] = dependency;
       }
 
-      linkDependency(currentPackage, dependency, currentDependencyType, dependencyRange);
+      linkDependency(currentPackage, dependency, depType, range, depName);
     }
   }
 
@@ -183,7 +193,7 @@ const processYarn = (input: string, packageMap: Record<string, ParsedDependency>
       const existing = packageKeys
         .map((packageKey) => packageMap[packageKey])
         .filter((candidate): candidate is ParsedDependency => Boolean(candidate));
-      const parsedPackage = existing[0] ?? createNode('', '');
+      const parsedPackage = existing[0] ?? createNode(getPackageName(packageKeys[0]));
 
       for (const duplicate of existing) {
         if (duplicate !== parsedPackage) {
@@ -194,11 +204,6 @@ const processYarn = (input: string, packageMap: Record<string, ParsedDependency>
       packageMap[pair.key] = parsedPackage;
 
       for (const packageKey of packageKeys) {
-        if (!parsedPackage.name) {
-          const separatorIndex = packageKey.indexOf('@', 1);
-          parsedPackage.name = packageKey.slice(0, separatorIndex);
-        }
-
         packageMap[packageKey] = parsedPackage;
       }
     } else if (pair.path.length === 1 && pair.key === 'version' && pair.value) {
@@ -209,21 +214,21 @@ const processYarn = (input: string, packageMap: Record<string, ParsedDependency>
         parsedPackage.version = pair.value;
       }
     } else if (pair.path.length === 2 && pair.value && isDependencyType(pair.path[1])) {
-      const [packageKey, dependencyType] = pair.path;
-      const dependencyName = pair.key;
-      const dependencyRange = pair.value;
+      const [packageKey, depType] = pair.path;
+      const depName = pair.key;
+      const range = pair.value;
       const parsedPackage = packageMap[packageKey];
-      const dependencyKey = `${dependencyName}@${dependencyRange}`;
+      const dependencyKey = `${depName}@${range}`;
 
       let dependency = packageMap[dependencyKey];
 
       if (!dependency) {
-        dependency = createNode(dependencyName, '');
+        dependency = createNode(getPackageName(dependencyKey));
         packageMap[dependencyKey] = dependency;
       }
 
       if (parsedPackage) {
-        linkDependency(parsedPackage, dependency, dependencyType, dependencyRange);
+        linkDependency(parsedPackage, dependency, depType, range, depName);
       }
     } else if (
       pair.path.length === 3 &&
@@ -235,32 +240,23 @@ const processYarn = (input: string, packageMap: Record<string, ParsedDependency>
     }
   }
 
-  for (const [packageKey, dependencyName] of optionalDependencies) {
+  for (const [packageKey, depName] of optionalDependencies) {
     const parsedPackage = packageMap[packageKey];
 
     if (!parsedPackage) {
       continue;
     }
 
-    const dependencyIndex = parsedPackage.dependencies.findIndex(
-      (dependency) => dependency.name === dependencyName
-    );
-
-    if (dependencyIndex === -1) {
-      continue;
-    }
-
-    const [dependency] = parsedPackage.dependencies.splice(dependencyIndex, 1);
-
-    parsedPackage.optionalDependencies.push(dependency);
-
     const edge = parsedPackage.requires.find(
-      (item) => item.node === dependency && item.type === 'dependencies'
+      (item) => item.type === 'dependencies' && (item.alias ?? item.node.name) === depName
     );
 
-    if (edge) {
-      edge.type = 'optionalDependencies';
-    }
+    if (!edge) continue;
+
+    const dependencyIndex = parsedPackage.dependencies.indexOf(edge.node);
+    parsedPackage.dependencies.splice(dependencyIndex, 1);
+    parsedPackage.optionalDependencies.push(edge.node);
+    edge.type = 'optionalDependencies';
   }
 
   mergeAliases(packageMap, aliases);
@@ -272,28 +268,19 @@ const processRootDependencies = (
   packageMap: Record<string, ParsedDependency>,
   isV1: boolean
 ): void => {
-  for (const dependencyType of DEPENDENCY_TYPES) {
-    const dependencies = packageJson[dependencyType];
+  for (const depType of DEPENDENCY_TYPES) {
+    const dependencies = packageJson[depType];
 
     if (!dependencies) {
       continue;
     }
 
-    for (const [dependencyName, dependencyRange] of Object.entries(dependencies)) {
-      /*
-       * Berry keys a plain semver range as `name@npm:<range>`, but anything
-       * with its own protocol (`workspace:^`, `file:../x`, `patch:...`, an
-       * `npm:alias@^1` alias) is keyed by the raw descriptor. Try both, or the
-       * dependency is silently dropped and root ends up nearly empty.
-       */
-      const packageKey = isV1
-        ? `${dependencyName}@${dependencyRange}`
-        : `${dependencyName}@npm:${dependencyRange}`;
-      const dependency =
-        packageMap[packageKey] ?? packageMap[`${dependencyName}@${dependencyRange}`];
+    for (const [depName, range] of Object.entries(dependencies)) {
+      const packageKey = isV1 ? `${depName}@${range}` : `${depName}@npm:${range}`;
+      const dependency = packageMap[packageKey] ?? packageMap[`${depName}@${range}`];
 
       if (dependency) {
-        linkDependency(root, dependency, dependencyType, dependencyRange);
+        linkDependency(root, dependency, depType, range, depName);
       }
     }
   }

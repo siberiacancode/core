@@ -12,6 +12,7 @@ export interface Advisory {
   id: string;
   summary?: string;
 }
+
 interface BatchResult {
   next_page_token?: string;
   vulns?: { id: string }[];
@@ -19,6 +20,7 @@ interface BatchResult {
 
 export const createOsvClient = (osvUrl = 'https://api.osv.dev') => {
   const client = createClient(osvUrl);
+
   return {
     async queryBatch(pending: { dep: Dependency; token: string }[]) {
       const queries = pending.map(({ dep, token }) => ({
@@ -26,18 +28,22 @@ export const createOsvClient = (osvUrl = 'https://api.osv.dev') => {
         version: dep.version,
         page_token: token || undefined
       }));
+
       const { results } = await request((signal) =>
         client.post<{ results: BatchResult[] }>('/v1/querybatch', { queries }, { signal })
       );
+
       if (!Array.isArray(results) || results.length !== pending.length)
         throw new Error('Incomplete OSV response');
 
       return results;
     },
+
     async getAdvisory(id: string) {
       const data = await request((signal) =>
         client.get<Advisory>(`/v1/vulns/${encodeURIComponent(id)}`, { signal })
       );
+
       if (data.id !== id) throw new Error('Unexpected OSV advisory');
 
       return data;

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import type { FetchesResponse } from './index';
 
 import fetches, {
+  create,
   DEFAULT_VALIDATE_STATUS,
   ResponseError,
   toFormData,
@@ -46,6 +47,7 @@ beforeEach(() => {
 describe('Exports and instance', () => {
   it('Should export fetches', () => {
     expect(fetches).toBeDefined();
+    expect(create).toBe(fetches.create);
     expect(typeof fetches.get).toBe('function');
     expect(Fetches).toBeDefined();
   });

@@ -9,6 +9,12 @@ import { createTestApi } from './fixtures/api.mjs';
 const require = createRequire(import.meta.url);
 const cjs = require('@siberiacancode/frost');
 
+test('published runtime dependencies can be installed outside the workspace', () => {
+  const { dependencies } = require('@siberiacancode/frost/package.json');
+  for (const [name, specifier] of Object.entries(dependencies))
+    assert.doesNotMatch(specifier, /^(workspace|link|file):/, name);
+});
+
 const cwd = fileURLToPath(new URL('./fixtures/project', import.meta.url));
 
 test('built ESM and CommonJS packages analyze a project through the public API', async (context) => {

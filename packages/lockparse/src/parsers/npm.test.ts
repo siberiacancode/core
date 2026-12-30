@@ -19,6 +19,9 @@ describe('parseNpm', () => {
     const [lib, alias] = result.root.dependencies;
     expect(lib.dependencies.map((dep) => dep.version)).toEqual(['1.2.0', '2.0.1']);
     expect(alias.name).toBe('@org/helper');
-    expect(result.root.requires[1].range?.raw).toBe('npm:@org/helper@^2');
+    expect(result.root.requires[1]).toMatchObject({
+      alias: 'alias',
+      range: { raw: 'npm:@org/helper@^2', resolved: '^2' }
+    });
   });
 });

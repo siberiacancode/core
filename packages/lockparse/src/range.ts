@@ -3,6 +3,7 @@ import type { VersionRange } from './types';
 // Order matters: longest / most specific prefixes first so `>=` wins over `>`.
 const operatorPrefixes = [
   'npm:',
+  'catalog:',
   'workspace:',
   'file:',
   'link:',

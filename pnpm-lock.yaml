@@ -234,11 +234,11 @@ importers:
   packages/frost:
     dependencies:
       '@siberiacancode/fetches':
-        specifier: workspace:*
-        version: link:../fetches
+        specifier: 1.16.0
+        version: 1.16.0
       '@siberiacancode/lockparse':
-        specifier: workspace:*
-        version: link:../lockparse
+        specifier: 0.0.4
+        version: 0.0.4
       ansis:
         specifier: 4.5.0
         version: 4.5.0
@@ -2675,6 +2675,12 @@ packages:
 
   '@siberiacancode/fetches@1.15.0':
     resolution: {integrity: sha512-UCrdx4mCv1ay+KF8x+cc4TREQ33V9hfmB1ouAjav8T4SxxX/u41wngG0z1zOfpbSAPuo4dAf6jqcg2jNrYwK0A==}
+
+  '@siberiacancode/fetches@1.16.0':
+    resolution: {integrity: sha512-JHEa3C99jszG5aX4WogpV6OoipfltHGoyj6lODK1NCdtQ9FG4gYzOd2xvkxnWP2dKELaZFgOIO11Ku0izEBV7w==}
+
+  '@siberiacancode/lockparse@0.0.4':
+    resolution: {integrity: sha512-laeO4/PdVTY19cPGl16i9zCPvmEos93gfqLXyfmV0uDwlH9cbvRrE8YN6SxLj0M+Aiy0dWv8Ddx5bV9exw0FHw==}
 
   '@siberiacancode/oxfmt@1.0.1':
     resolution: {integrity: sha512-UV7EI4DXtPsm8AfecO4P1urCL07zT5xanppUxqs7n8IC4HO9x+dc05bGvS4dfsv14JohWxAeLCea1btq9PsvZA==}
@@ -10438,6 +10444,10 @@ snapshots:
       - vitest
 
   '@siberiacancode/fetches@1.15.0': {}
+
+  '@siberiacancode/fetches@1.16.0': {}
+
+  '@siberiacancode/lockparse@0.0.4': {}
 
   '@siberiacancode/oxfmt@1.0.1(oxfmt@0.81.0)':
     dependencies:

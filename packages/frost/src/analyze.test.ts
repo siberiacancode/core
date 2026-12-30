@@ -23,6 +23,72 @@ describe('analyze', () => {
     expect(JSON.parse(JSON.stringify(report))).toEqual(report);
   });
 
+  it('Should scan a pnpm workspace when the root has no dependencies', async () => {
+    const report = await analyze({
+      ...api,
+      packageJson: {},
+      lockFileName: 'pnpm-lock.yaml',
+      lockFile: `lockfileVersion: '9.0'
+importers:
+  .: {}
+  packages/app:
+    dependencies:
+      lib:
+        specifier: ^1.0.0
+        version: 1.0.0`
+    });
+    expect(report.errors).toEqual([]);
+    expect(report.summary.dependencies).toMatchObject({ workspaces: 1, total: 1, direct: 1 });
+    expect(report.dependencies.packages[0].path).toEqual(['packages/app', 'lib@1.0.0']);
+  });
+
+  it('Should check the resolved npm override and apply each catalog range separately', async () => {
+    const report = await analyze({
+      ...api,
+      packageJson: { dependencies: { old: '^3', lib: 'catalog:' } },
+      lockFileName: 'pnpm-lock.yaml',
+      lockFile: `lockfileVersion: '9.0'
+catalogs:
+  default:
+    lib:
+      specifier: ^1.0.0
+      version: 1.0.0
+  legacy:
+    lib:
+      specifier: ~1.0.0
+      version: 1.0.0
+overrides:
+  old: npm:lib@1.0.0
+importers:
+  .:
+    dependencies:
+      old:
+        specifier: npm:lib@1.0.0
+        version: lib@1.0.0
+      lib:
+        specifier: 'catalog:'
+        version: 1.0.0
+  packages/app:
+    dependencies:
+      lib:
+        specifier: catalog:legacy
+        version: 1.0.0`
+    });
+    expect(report.errors).toEqual([]);
+    expect(report.summary.vulnerabilities.scanned).toBe(1);
+    expect(report.freshness).toMatchObject([
+      {
+        name: 'lib',
+        current: '1.0.0',
+        declarations: [
+          { workspace: '.', range: '1.0.0', wanted: '1.0.0', recommended: '1.0.0' },
+          { workspace: '.', range: '^1.0.0', wanted: '1.1.0', recommended: '1.1.0' },
+          { workspace: 'packages/app', range: '~1.0.0', wanted: '1.0.1', recommended: '1.0.1' }
+        ]
+      }
+    ]);
+  });
+
   it('Should keep freshness results when OSV is unavailable', async () => {
     const report = await analyze({ ...files, ...api, osvUrl: `${api.osvUrl}/unavailable` });
     expect(report.errors).toMatchObject([{ source: 'osv' }]);

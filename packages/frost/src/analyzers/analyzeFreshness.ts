@@ -14,7 +14,9 @@ type VersionDrift = 'major' | 'minor' | 'none' | 'other' | 'patch';
 const getVersionDrift = (current: string, latest: string): VersionDrift => {
   if (current === latest) return 'none';
   if (gt(current, latest)) return 'other';
+
   const change = diff(current, latest)?.replace(/^pre/, '');
+
   return change === 'major' || change === 'minor' || change === 'patch' ? change : 'other';
 };
 
@@ -26,21 +28,28 @@ function getPackageFreshness(
 ) {
   const { name, version: current, direct } = dependency;
   const latest = metadata['dist-tags'].latest;
+
   if (!valid(latest) || !metadata.versions[latest] || !metadata.versions[current])
     throw new Error('Missing version metadata');
+
   const versions = Object.keys(metadata.versions).filter((v) => valid(v) && !prerelease(v));
   const published = (v: string) => Date.parse(metadata.time?.[v] ?? '');
+
   const compatible = (v: string) => {
     const range = metadata.versions[v].engines?.node;
+
     return !range || satisfies(options.nodeVersion ?? process.versions.node, range);
   };
+
   const eligible = versions.filter(
     (v) =>
       !metadata.versions[v].deprecated &&
       compatible(v) &&
       (!options.maturityPeriod || published(v) <= now - options.maturityPeriod * DAY)
   );
+
   const delta = published(latest) - published(current);
+
   return {
     name,
     current,
@@ -52,6 +61,7 @@ function getPackageFreshness(
     minor: maxSatisfying(versions, `>=${current} <${major(current) + 1}.0.0`),
     declarations: direct.map((entry) => {
       const range = entry.range;
+
       return {
         ...entry,
         wanted: range ? maxSatisfying(versions, range) : null,
@@ -77,26 +87,33 @@ export async function analyzeFreshness(dependencies: Dependency[], options: Opti
   const client = createRegistryClient(options.registry);
   const errors: AnalysisError[] = [];
   const now = Date.now();
+
   const grouped = Map.groupBy(
     dependencies.filter((dep) => dep.direct.length),
     (dep) => dep.name
   );
+
   const results = await concurrent([...grouped], async ([name, items]) => {
     try {
       const metadata = await client.getPackageMetadata(name);
+
       return items.map((dep) => getPackageFreshness(dep, metadata, options, now));
     } catch (error) {
       errors.push({ source: 'registry', target: name, message: getErrorMessage(error) });
+
       return [];
     }
   });
+
   const packages = results.flat();
   const counts = { major: 0, minor: 0, patch: 0, none: 0, other: 0 };
   let libYear = 0;
+
   for (const entry of packages) {
     counts[entry.drift]++;
     libYear += entry.libYear ?? 0;
   }
+
   return {
     packages,
     errors,

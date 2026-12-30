@@ -1,7 +1,7 @@
 {
   "name": "@siberiacancode/frost",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Dependency health reports for terminals, CI and Node.js",
   "author": {
     "name": "SIBERIA CAN CODE 🧊",
@@ -59,8 +59,8 @@
     "smoke-test": "pnpm build && node --test test/dist.smoke.mjs"
   },
   "dependencies": {
-    "@siberiacancode/fetches": "workspace:*",
-    "@siberiacancode/lockparse": "workspace:*",
+    "@siberiacancode/fetches": "1.16.0",
+    "@siberiacancode/lockparse": "0.0.4",
     "ansis": "4.5.0",
     "semver": "7.7.2",
     "yargs": "^17.7.3"

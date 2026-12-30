@@ -19,5 +19,5 @@ export const LOCK_TYPES = {
 } as const satisfies Record<string, LockFileType>;
 
 export const YAML_PAIR_PATTERN =
-  /^(?<indent> *)(['"](?<quotedKey>[^"']+)["']|(?<key>[^:\s][^:]*)):( (["'](?<quotedValue>[^"']+)["']|(?<value>.+)))?$/;
+  /^(?<indent> *)(['"](?<quotedKey>[^"']+)["']|(?<key>[^:\s].*?)):( (["'](?<quotedValue>[^"']+)["']|(?<value>.+)))?$/;
 export const SPACE_PATTERN = /^(?<spaces> *)[^ ]/;

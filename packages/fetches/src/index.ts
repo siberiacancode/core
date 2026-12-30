@@ -526,6 +526,7 @@ interface Instance extends Fetches {
 const fetches = new Fetches() as Instance;
 fetches.Fetches = Fetches;
 fetches.create = (params?: FetchesParams) => new Fetches(params);
+export const create = fetches.create;
 export type FetchesInstance = ReturnType<typeof fetches.create>;
 
 export default fetches;

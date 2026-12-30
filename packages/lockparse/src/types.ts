@@ -17,6 +17,8 @@ export interface VersionRange {
   operator: string | null;
   /** The raw range string exactly as it appeared in the lockfile. */
   raw: string;
+  /** Effective range from a catalog or npm alias, when available. */
+  resolved?: string;
   /** The version portion with the operator stripped (`1.2.0`). */
   version: string;
 }
@@ -33,6 +35,8 @@ export interface ParsedDependency {
 }
 
 export interface DependencyEdge {
+  /** Declared dependency name when it differs from the resolved package. */
+  alias?: string;
   /** The node that owns this record; never serialised. */
   from: ParsedDependency;
   /** The required package. */
@@ -47,6 +51,8 @@ export interface ParsedLockFile {
   type: LockFileType;
   workspaces?: Record<string, ParsedDependency>;
 }
+
+export type Catalogs = Record<string, Record<string, string>>;
 
 export interface PackageJson {
   dependencies?: Record<string, string>;
