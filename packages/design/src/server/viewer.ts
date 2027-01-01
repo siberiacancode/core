@@ -3,9 +3,11 @@ import type { UserConfig } from 'vite';
 import tailwind from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
+import { styleText } from 'node:util';
 import { build } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
+import packageJson from '../../package.json' with { type: 'json' };
 import { design } from './plugin.ts';
 
 const packageRoot = fileURLToPath(new URL('../../', import.meta.url));
@@ -21,7 +23,24 @@ export const viewerConfig = (
 ): UserConfig => ({
   root: packageRoot,
   base: './',
-  plugins: [design(directory, filename, fonts), react(), tailwind(), !packaged && viteSingleFile()],
+  plugins: [
+    design(directory, filename, fonts),
+    {
+      name: 'core-design:welcome',
+      configureServer({ httpServer, config }) {
+        httpServer?.once('listening', () => {
+          const title = styleText(['bold', 'cyan'], 'Core Design');
+          const version = styleText('dim', `v${packageJson.version}`);
+          config.logger.info(
+            `\n  🧊 ${title} ${version}\n  May your pixels line up on the first try ✨\n`
+          );
+        });
+      }
+    },
+    react(),
+    tailwind(),
+    !packaged && viteSingleFile()
+  ],
   resolve: { alias: { '@': `${packageRoot}src` } },
   server: { host: '127.0.0.1', cors: false },
   build: {

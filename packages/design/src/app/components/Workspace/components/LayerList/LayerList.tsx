@@ -53,6 +53,7 @@ export const LayerList = ({ workspace, closeLeft }: LayerListProps) => {
             n={n}
             pick={functions.pick}
             selected={state.selected}
+            toggleVisibility={functions.toggleVisibility}
           />
         ))}
         {!state.scene.roots.length && (

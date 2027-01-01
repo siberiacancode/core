@@ -140,6 +140,7 @@ export interface Layer {
     string,
     Layer['style'] & { fills?: Paint[]; lineHeightPercentFontSize?: number }
   >;
+  styles?: Record<string, string>;
   type: FigmaNode['type'];
   visible?: boolean;
 }
@@ -147,6 +148,7 @@ export interface FileData {
   document: Layer;
   images?: Record<string, string>;
   name: string;
+  styles?: Record<string, { name: string; styleType?: string; description?: string }>;
 }
 export type Modes = Record<string, string>;
 export function resolveVariable(meta: Variables, id: string, modes: Modes = {}) {
@@ -221,7 +223,11 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
   }
   collect(file.document);
   const pages = file.document.children?.filter((n) => n.type === 'CANVAS') ?? [];
-  const pageScene = (pageId: string, selection: Modes = {}) => {
+  const pageScene = (
+    pageId: string,
+    selection: Modes = {},
+    toggledVisibility?: ReadonlySet<string>
+  ) => {
     const byId = new Map<string, SceneNode>();
     const warnings = new Set<string>();
     const pluginIssues = new Map<string, Issue>();
@@ -292,6 +298,7 @@ export const createDesignProject = (file: FileData, meta: Variables) => {
         if (key === 'characters' && typeof v === 'string') s.characters = v;
         if (key === 'visible' && typeof v === 'boolean') s.visible = v;
       }
+      if (toggledVisibility?.has(id)) s.visible = s.visible === false;
       if (!b && s.type === 'TEXT') measureHugText(s, box);
       const imageKey =
         s.imageKey ?? s.fills?.find((p) => p.visible !== false && p.type === 'IMAGE')?.imageRef;

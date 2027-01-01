@@ -5,6 +5,7 @@ import {
   anchor,
   buildScene,
   commentsSchema,
+  createDesignProject,
   hitTest,
   readDocument,
   resolveVariable,
@@ -45,6 +46,14 @@ test('hit test returns deepest layer, ignores hidden nodes and clips overflow', 
   n.source.visible = false;
   assert.equal(hitTest(scene.roots, p).source.name, 'card');
   assert.equal(hitTest(scene.roots, { x: -5, y: 1 }), undefined);
+});
+test('visibility toggles affect hit testing without changing the original layer', () => {
+  const project = createDesignProject(data, meta);
+  const point = { x: 51, y: 175 };
+  const layer = hitTest(project.pageScene('0:1').roots, point);
+  const hidden = project.pageScene('0:1', {}, new Set([layer.id]));
+  assert.equal(hitTest(hidden.roots, point).source.name, 'card');
+  assert.equal(hitTest(project.pageScene('0:1').roots, point).id, layer.id);
 });
 test('instance expands master into translated children without mutating JSON', () => {
   const snapshot = structuredClone(data);

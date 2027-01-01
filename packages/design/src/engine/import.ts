@@ -10,7 +10,8 @@ export function readDocument(data: unknown): FileData {
     images?: Record<string, string>;
     name?: string;
     document?: Layer;
-    nodes?: Record<string, { document: Layer } | null>;
+    styles?: FileData['styles'];
+    nodes?: Record<string, { document: Layer; styles?: FileData['styles'] } | null>;
   };
   const name = input?.name ?? 'Untitled';
   const roots = input?.document
@@ -44,5 +45,9 @@ export function readDocument(data: unknown): FileData {
     n.children?.forEach(check);
   }
   check(document);
-  return { name, document, images: input.images };
+  const styles = { ...input.styles };
+  for (const node of Object.values(input.nodes ?? {})) {
+    for (const [id, style] of Object.entries(node?.styles ?? {})) styles[id] = style;
+  }
+  return { name, document, images: input.images, styles };
 }

@@ -406,6 +406,7 @@ export const useWorkspace = ({
       jump,
       approve,
       pick,
+      toggleVisibility: (id: string) => functions.toggleVisibility(state.pageId, id),
       comment,
       open,
       dismiss,

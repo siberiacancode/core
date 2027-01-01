@@ -31,8 +31,19 @@ export const usePageScene = ({ project, initialPage }: UsePageSceneParams) => {
   const pending = pages.find((item) => item.id === target)?.id;
   const [, refresh] = useReducer((revision: number) => revision + 1, 0);
   const functions = useMemo(() => {
+    const toggledVisibility = new Set<string>();
     const cache = new Map<string, { scene: Scene; fonts: Set<string> }>();
     return {
+      resetVisibility: (pageId: string) => {
+        if (!toggledVisibility.size) return;
+        toggledVisibility.clear();
+        cache.delete(pageId);
+      },
+      toggleVisibility: (pageId: string, id: string) => {
+        if (!toggledVisibility.delete(id)) toggledVisibility.add(id);
+        cache.delete(pageId);
+        refresh();
+      },
       selectPage: (id: string) => {
         if (cache.has(id)) {
           setTarget(undefined);
@@ -42,7 +53,7 @@ export const usePageScene = ({ project, initialPage }: UsePageSceneParams) => {
       getScene: (id: string) => {
         const cached = cache.get(id);
         if (cached) return cached.scene;
-        const scene = project.pageScene(id);
+        const scene = project.pageScene(id, {}, toggledVisibility);
         cache.set(id, { scene, fonts: measuredFonts(scene) });
         return scene;
       },
@@ -62,6 +73,7 @@ export const usePageScene = ({ project, initialPage }: UsePageSceneParams) => {
   }, [project]);
 
   const pageId = pages.find((item) => item.id === page)?.id ?? pages[0].id;
+  useLayoutEffect(() => () => functions.resetVisibility(pageId), [functions, pageId]);
   useLayoutEffect(() => {
     if (!pending || pending === pageId) return;
     // Paint the previous canvas and progress bar before synchronous layout.

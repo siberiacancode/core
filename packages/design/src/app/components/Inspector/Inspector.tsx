@@ -1,5 +1,5 @@
 import { Button } from '@base-ui/react/button';
-import { Copy, Frame, MessageSquare, Scan } from 'lucide-react';
+import { Copy, Frame, MessageSquare, Scan, Type } from 'lucide-react';
 
 import type { Project, SceneNode } from '@/index';
 
@@ -19,6 +19,9 @@ interface InspectorProps {
 }
 export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
   const s = n.source;
+  const textStyleId = s.styles?.text;
+  const textStyle = textStyleId && p.file.styles?.[textStyleId];
+  const styleName = textStyle && typeof textStyle.name === 'string' && textStyle.name;
   const animation = n.animation;
   const origin = animation?.origin;
   const animationName = origin?.type === 'plugin' ? origin.name : 'motion';
@@ -113,14 +116,29 @@ export const Inspector = ({ n, copy, p, comment }: InspectorProps) => {
           </details>
         </section>
       )}
-      {s.style && (
+      {(s.style || textStyleId) && (
         <section>
           <h3>Typography</h3>
-          {row('Font', s.style.fontFamily)}
-          {row('Size', s.style.fontSize)}
-          {row('Weight', s.style.fontWeight)}
-          {row('Line height', s.style.lineHeightPx)}
-          {s.style.letterSpacing != null &&
+          {textStyleId ? (
+            <Button
+              className='prop fill'
+              title={styleName ? `Copy text style · ${styleName}` : 'Copy text style ID'}
+              onClick={() => copy(styleName || textStyleId)}
+            >
+              <Type className='shrink-0' />
+              <strong className='mx-1 flex-1 text-left font-medium wrap-anywhere'>
+                {styleName || `Missing style · ${textStyleId}`}
+              </strong>
+              <Copy className='shrink-0' />
+            </Button>
+          ) : (
+            <p>No text style</p>
+          )}
+          {row('Font', s.style?.fontFamily)}
+          {row('Size', s.style?.fontSize)}
+          {row('Weight', s.style?.fontWeight)}
+          {row('Line height', s.style?.lineHeightPx)}
+          {s.style?.letterSpacing != null &&
             row('Letter spacing', `${fmt(s.style.letterSpacing)} px`)}
         </section>
       )}

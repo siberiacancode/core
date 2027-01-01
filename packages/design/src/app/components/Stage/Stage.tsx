@@ -34,6 +34,8 @@ export const Stage = (props: UseStageParams) => {
     } × ${Math.round(n.box.height)}${n.source.layoutSizingVertical === 'HUG' ? ' Hug' : ''}`;
   const captionSize = Math.min(11, Math.max(8, 11 * Math.sqrt(state.cam.zoom)));
   const outline = (n: SceneNode, sel: boolean) => {
+    for (let node: SceneNode | undefined = n; node; node = node.parent)
+      if (node.source.visible === false) return null;
     const p = screen(n.box, state.cam);
     return (
       <div

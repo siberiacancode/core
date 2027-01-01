@@ -11,6 +11,7 @@ import type { FlatConfigComposer } from 'eslint-flat-config-utils';
 
 import antfu from '@antfu/eslint-config';
 
+import { designConfig } from './design';
 import { siberiacancodePlugin } from './plugin';
 
 export interface OptionsPlaywright extends OptionsOverrides {
@@ -33,6 +34,7 @@ export interface OptionsTailwind extends OptionsOverrides {
 
 type EslintOptions = OptionsConfig &
   TypedFlatConfigItem & {
+    design?: boolean;
     jsxA11y?: boolean;
     playwright?: boolean | OptionsPlaywright;
     storybook?: boolean;
@@ -49,6 +51,7 @@ export type Eslint = (
 
 export const eslint: Eslint = (inputOptions = {}, ...configs) => {
   const {
+    design = false,
     jsxA11y = false,
     playwright = false,
     storybook = false,
@@ -82,6 +85,8 @@ export const eslint: Eslint = (inputOptions = {}, ...configs) => {
       }
     });
   }
+
+  if (design) configs.unshift(designConfig);
 
   if (jsxA11y) {
     configs.unshift(

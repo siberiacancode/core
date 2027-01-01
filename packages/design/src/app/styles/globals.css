@@ -297,6 +297,19 @@ textarea:focus {
 .layer button:hover {
   background: transparent;
 }
+.layer[data-hidden] .name {
+  opacity: 0.5;
+}
+.layer .visibility {
+  width: 24px;
+  height: 100%;
+  justify-content: center;
+}
+@media (hover: hover) {
+  .layer:not([data-hidden], :hover, :focus-within) .visibility {
+    opacity: 0;
+  }
+}
 .layer button:first-child,
 .indent {
   width: 17px;
@@ -471,6 +484,9 @@ main {
   height: 100%;
   inset: 0;
   touch-action: none;
+}
+.dark .caption:hover {
+  background: transparent;
 }
 .caption {
   position: absolute;
